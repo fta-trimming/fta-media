@@ -88,11 +88,13 @@ with sync_playwright() as p:
         pg.set_content(f"<html><head><style>{CSS}</style></head><body>{html}</body></html>"); pg.wait_for_timeout(120)
         pg.screenshot(path=path, omit_background=True)
     anniv = f"<div class='s'>{CFG['anniv']}</div>" if CFG.get('anniv') else ''
-    shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{CFG['date']}</span></div>"
+    # 11/30 藤原さん「日付は入れないで」: 日付の札は showDate:true のときだけ（PAPAの場所の札など）
+    DATEHDR = f"<div class='hdr'><span class='chip'>{CFG['date']}</span></div>" if CFG.get('showDate') and CFG.get('date') else ''
+    shot(f"<div class='top'></div>{deco()}{DATEHDR}"
          f"<div class='ttlcard'>{("<span class='k'>" + CFG.get('kLabel', SEASON['word']) + '</span>') if CFG.get('kLabel', SEASON['word']) else ''}<div class='t'>{TXT['title']}</div><div class='s'>{CFG.get('brandLine', 'Dog salon OLLIE MAGIC')}</div>{anniv}</div>", f'{OUT}/o_title.png')
     for i in range(N):
         shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{TXT['chip']}</span><span class='cnt'>{i+1} / {N}</span></div>", f'{OUT}/o_{i}.png')
-    shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{CFG['date']}</span></div>"
+    shot(f"<div class='top'></div>{deco()}{DATEHDR}"
          f"<div class='thanks'><div class='t'>{TXT['thanks']}</div><div class='s'>{TXT['sub']}</div></div>", f'{OUT}/o_thanks.png')
     b.close()
 
