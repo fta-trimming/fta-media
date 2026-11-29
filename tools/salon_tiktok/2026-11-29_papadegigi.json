@@ -1,0 +1,109 @@
+{
+ "out": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/TikTok_PAPA_1129.mp4",
+ "size": [
+  720,
+  1280
+ ],
+ "crf": 13,
+ "brand": "dog care salon PAPA de GIGI",
+ "tag": "泡でこすらないシャンプーをするサロン",
+ "color": {
+  "card": "rgba(108,88,138,.84)",
+  "pill": "rgba(108,88,138,.92)",
+  "lab": "#ece4f4",
+  "labfg": "#5f4b80",
+  "hl": "#ece4f4",
+  "hlfg": "#56427a"
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "y": 1260,
+   "html": "<div style='font-size:96px;font-weight:700'><span style='background:rgba(108,88,138,.84);padding:4px 26px;border-radius:18px'>スタッフの</span></div><div style='font-size:104px;font-weight:700;margin-top:14px'><span class=hl>ふだんの様子</span></div><div style='margin-top:26px'><span class=pill>泡でこすらないシャンプーをするサロン</span></div>",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/src/p14.mp4",
+    "start": 0.3
+   },
+   "min": 3.8,
+   "voice": "スタッフの、ふだんの様子をご紹介します。"
+  },
+  {
+   "type": "end",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/m/gaikan_seg.mp4",
+    "start": 0,
+    "speed": 0.97
+   },
+   "min": 3.8,
+   "pad": 0.4,
+   "voice": "もりおか、さいえんの、ぱぱでじじです。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "ふれあい",
+   "text": "目線を合わせて<br>ゆっくりふれあいます",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/src/p14.mp4",
+    "start": 5.0
+   },
+   "voice": "ワンコと目線を合わせて、ゆっくり、ふれあいます。"
+  },
+  {
+   "type": "card",
+   "num": 2,
+   "y": 1380,
+   "lab": "だっこ",
+   "text": "だっこは<br>ひざの上でやさしく",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/src/p13.mp4",
+    "start": 7.6
+   },
+   "voice": "だっこは、ひざの上で、やさしく。"
+  },
+  {
+   "type": "card",
+   "num": 3,
+   "y": 520,
+   "lab": "ブラッシング",
+   "text": "ドライヤーをあてながら<br>ブラシでとかします",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/src/p05.mp4",
+    "start": 9.0
+   },
+   "voice": "ドライヤーをあてながら、ブラシで、ていねいにとかします。"
+  },
+  {
+   "type": "card",
+   "num": 4,
+   "y": 1380,
+   "lab": "ご相談",
+   "text": "はじめての子も<br><span class=hl>お気軽に</span>どうぞ",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/src/p14.mp4",
+    "start": 14.5
+   },
+   "voice": "はじめての子も、気になることがあれば、お気軽にご相談ください。"
+  },
+  {
+   "type": "end",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/4ce38579-a8bd-57af-beb0-2c61629302c0/scratchpad/papa/m/end_p1129.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.0001
+   },
+   "pad": 0.6,
+   "voice": "ご予約は、プロフィールのラインから、どうぞ。"
+  }
+ ],
+ "note": "11/29 PAPA スタッフ紹介「スタッフの ふだんの様子」。素材 2026-11-18_papa_pool の _14（ジャック・ラッセルと床で）・_13（茶色の子を抱っこ）・_5（ドライとブラッシング）。11/18 藤原さん「全て承諾済の動画なので顔出しで使っていいです」。ドライブから取得。外観は 11/19 v6 の外観の場面（5.02〜8.98秒）。最後の画面の写真は _14 の15秒のコマ（その子）。名前などスタッフの事実は書かない（藤原さんのメモに無いため）"
+}
