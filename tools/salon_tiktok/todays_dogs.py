@@ -71,12 +71,14 @@ body{width:1080px;height:1920px;background:transparent;font-family:'Noto Serif C
 .cnt{font-size:34px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .ttlcard{position:absolute;left:70px;right:70px;top:1120px;background:PALCARD;border-radius:36px;padding:46px 40px 50px;text-align:center}
 .ttlcard .k{display:inline-block;background:PALK;color:PALKFG;font-family:'Noto Sans CJK JP',sans-serif;font-weight:700;font-size:36px;border-radius:999px;padding:8px 28px}
-.ttlcard .t{font-size:104px;font-weight:700;margin-top:18px;line-height:1.2}
+.ttlcard .t{font-size:TTLSIZEpx;font-weight:700;margin-top:18px;line-height:1.2}
 .ttlcard .s{font-size:40px;margin-top:16px;font-family:'Noto Sans CJK JP',sans-serif}
 .thanks{position:absolute;left:70px;right:70px;top:1200px;background:PALCARD;border-radius:36px;padding:44px 40px;text-align:center}
 .thanks .t{font-size:70px;font-weight:700;line-height:1.35}
 .thanks .s{font-size:38px;margin-top:18px;font-family:'Noto Sans CJK JP',sans-serif;line-height:1.5}
 """
+# 11/29 藤原さん「オーリー写真館 仕上げのマジックコレクションVol〇〇」→ 題の大きさ・札・ブランド行を設定で変えられる
+CSS = CSS.replace("TTLSIZE", str(CFG.get('titleSize', 104)))
 CSS = CSS.replace("PALCHIP", PAL["chip"]).replace("PALCARD", PAL["card"]).replace("PALKFG", PAL["kfg"]).replace("PALK", PAL["k"]).replace("PALSHADE", PAL["shade"])
 
 photos = CFG['photos']; N = len(photos)
@@ -87,7 +89,7 @@ with sync_playwright() as p:
         pg.screenshot(path=path, omit_background=True)
     anniv = f"<div class='s'>{CFG['anniv']}</div>" if CFG.get('anniv') else ''
     shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{CFG['date']}</span></div>"
-         f"<div class='ttlcard'><span class='k'>{SEASON['word']}</span><div class='t'>{TXT['title']}</div><div class='s'>Dog salon OLLIE MAGIC</div>{anniv}</div>", f'{OUT}/o_title.png')
+         f"<div class='ttlcard'><span class='k'>{CFG.get('kLabel', SEASON['word'])}</span><div class='t'>{TXT['title']}</div><div class='s'>{CFG.get('brandLine', 'Dog salon OLLIE MAGIC')}</div>{anniv}</div>", f'{OUT}/o_title.png')
     for i in range(N):
         shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{TXT['chip']}</span><span class='cnt'>{i+1} / {N}</span></div>", f'{OUT}/o_{i}.png')
     shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{CFG['date']}</span></div>"
@@ -133,15 +135,17 @@ dT = max(3.2, 0.3 + dur(v1) + 0.6); dK = max(2.8, 0.3 + dur(f'{OUT}/v_thanks.wav
 parts = []
 # 題の背景：今日の子を全員並べた写真（同じ子が2回続かないように）
 from PIL import Image, ImageOps
-cols = 3; rows = (N + cols - 1) // cols
-cw, ch = 2160 // cols, 3840 // rows
+# 11/29：題の札で下の段の子がかくれないように、全員を札より上（縦 250〜1110px）に並べる
+cols = 3 if N <= 6 else (4 if N <= 12 else 5); rows = (N + cols - 1) // cols
+GY0, GH = 500, 1720
+cw, ch = 2160 // cols, GH // rows
 col = Image.new('RGB', (2160, 3840), PAL['bg'])
 for i, f in enumerate(photos):
     im = ImageOps.fit(Image.open(f).convert('RGB'), (cw - 12, ch - 12), Image.LANCZOS, centering=(0.5, 0.4))
     r, c = divmod(i, cols)
     cnt = cols if r < rows - 1 else N - cols * (rows - 1)          # 11/20 11:58 藤原さん：下の列が足りないときは真ん中によせる
     xo = (cols - cnt) * cw // 2
-    col.paste(im, (xo + c * cw + 6, r * ch + 6))
+    col.paste(im, (xo + c * cw + 6, GY0 + r * ch + 6))
 if N % cols:
     # あまった枠はロゴの色の地に店名
     pass
