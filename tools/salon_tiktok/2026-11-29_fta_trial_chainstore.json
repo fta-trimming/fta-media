@@ -108,7 +108,25 @@
    },
    "voice": "担当が変わっても、同じ仕上がりになります。2人目、2店目を考えるお店の、土台です。",
    "min": 4.4,
-   "pad": 0.8,
+   "pad": 0.6,
+   "pop": true,
+   "punch": true
+  },
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "まとめ",
+   "text": "決める人は<span class=hl>ミリと順番</span><br>切る人は<span class=hl>施術に集中</span>",
+   "sm": "💾 保存して、スタッフと話してみてね",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/note.png",
+    "zoom": 0
+   },
+   "voice": "決める人が、ミリと順番を決めて、切る人は、施術に集中する。保存して、スタッフさんと、話してみてね。",
+   "min": 5.0,
+   "pad": 1.4,
    "pop": true,
    "punch": true
   }
