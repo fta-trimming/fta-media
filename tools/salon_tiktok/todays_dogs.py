@@ -201,11 +201,11 @@ pr.stdin.close(); pr.wait()
 parts.append((f'{OUT}/c_thanks.mp4', dK))
 
 # 最後の画面：end_ollie.jpg の枠（597×597）に、その日の子みんなを並べる（1頭だけにしない）
-end = Image.open(os.path.join(HERE, 'end_ollie.jpg')).convert('RGBA')
+end = Image.open(os.path.join(HERE, CFG.get('endImage', 'end_ollie.jpg'))).convert('RGBA')
 box = Image.new('RGBA', (597, 597), (255, 255, 255, 255))
 for f, (x, y, tw, th) in zip(photos, tiles_layout(N, 6, 6, 585, 585, 6)):
     box.alpha_composite(tile_img(f, tw, th, 12, border=3), (int(x), int(y)))
-end.alpha_composite(box, (242, 511)); end = end.convert('RGB')
+end.alpha_composite(box, tuple(CFG.get('endBox', (242, 511)))); end = end.convert('RGB')
 end.save(f'{OUT}/end.png')
 run(f"ffmpeg -v error -y -loop 1 -i {OUT}/end.png -vf format=yuv444p -t {dE} -r {FPS} -c:v libx264 -qp 0 -preset ultrafast {OUT}/c_end.mp4")
 parts.append((f'{OUT}/c_end.mp4', dE))
