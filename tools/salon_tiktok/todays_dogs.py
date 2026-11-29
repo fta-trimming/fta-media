@@ -89,7 +89,7 @@ with sync_playwright() as p:
         pg.screenshot(path=path, omit_background=True)
     anniv = f"<div class='s'>{CFG['anniv']}</div>" if CFG.get('anniv') else ''
     shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{CFG['date']}</span></div>"
-         f"<div class='ttlcard'><span class='k'>{CFG.get('kLabel', SEASON['word'])}</span><div class='t'>{TXT['title']}</div><div class='s'>{CFG.get('brandLine', 'Dog salon OLLIE MAGIC')}</div>{anniv}</div>", f'{OUT}/o_title.png')
+         f"<div class='ttlcard'>{("<span class='k'>" + CFG.get('kLabel', SEASON['word']) + '</span>') if CFG.get('kLabel', SEASON['word']) else ''}<div class='t'>{TXT['title']}</div><div class='s'>{CFG.get('brandLine', 'Dog salon OLLIE MAGIC')}</div>{anniv}</div>", f'{OUT}/o_title.png')
     for i in range(N):
         shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{TXT['chip']}</span><span class='cnt'>{i+1} / {N}</span></div>", f'{OUT}/o_{i}.png')
     shot(f"<div class='top'></div>{deco()}<div class='hdr'><span class='chip'>{CFG['date']}</span></div>"
