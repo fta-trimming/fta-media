@@ -1,0 +1,163 @@
+{
+ "out": "/tmp/claude-0/-home-claude/ce93028b-f2d3-5a2d-b5c7-9abb29c3fbe8/scratchpad/papa29/PAPA_1129_teddy_story_raw.mp4",
+ "brand": "dog care salon PAPA de GIGI",
+ "tag": "泡でこすらないシャンプーをするサロン",
+ "color": {
+  "card": "rgba(108,88,138,.84)",
+  "pill": "rgba(108,88,138,.92)",
+  "lab": "#ece4f4",
+  "labfg": "#5f4b80",
+  "hl": "#ece4f4",
+  "hlfg": "#56427a"
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "y": 1180,
+   "html": "<div style='font-size:64px;font-weight:700'>PAPAdeGIGI写真館</div><div style='font-size:92px;font-weight:700;margin-top:18px'>ボサボサさんが</div><div style='font-size:96px;font-weight:700;margin-top:8px'><span class=hl>テディベアに</span></div>",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4658.mov",
+    "start": 0.5,
+    "speed": 1.0
+   },
+   "min": 3.6,
+   "voice": "ボサボサさんが、ふわふわの、テディベアに、なるまで。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "ようこそ",
+   "text": "PAPAdeGIGIへ<br>いらっしゃい",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4754.mov",
+    "start": 11.0,
+    "speed": 1.0
+   },
+   "min": 2.6,
+   "pad": 0.5,
+   "voice": "ぱぱでじじへ、ようこそ。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "シャンプー",
+   "text": "泡でこすらず<br>やさしく洗います",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4709.mov",
+    "start": 1.0,
+    "speed": 1.4
+   },
+   "pad": 0.5,
+   "voice": "あわで、こすらずに、やさしく、洗います。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "シャンプー",
+   "text": "毛の奥まで<br>泡がとどきます",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4716.mov",
+    "start": 4.0,
+    "speed": 1.3
+   },
+   "pad": 0.5,
+   "voice": "けの奥まで、あわが、とどきます。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "お顔まわり",
+   "text": "目のまわりも<br>ていねいに",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4726.mov",
+    "start": 26.0,
+    "speed": 1.3
+   },
+   "pad": 0.5,
+   "voice": "目のまわりも、ていねいに。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "タオル",
+   "text": "タオルで<br>しっかり水気をとります",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4727.mov",
+    "start": 15.5,
+    "speed": 1.2
+   },
+   "pad": 0.5,
+   "voice": "タオルで、しっかり、水気をとります。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "ドライ",
+   "text": "ブラシで<br>ふんわり乾かします",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4752.mov",
+    "start": 9.5,
+    "speed": 1.4
+   },
+   "pad": 0.5,
+   "voice": "ブラシで、ふんわり、乾かします。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "ドライ",
+   "text": "お顔まわりも<br>ふわふわに",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4779.mov",
+    "start": 5.5,
+    "speed": 1.3
+   },
+   "pad": 0.5,
+   "voice": "お顔まわりも、ふわふわに。"
+  },
+  {
+   "type": "big",
+   "y": 1330,
+   "html": "<div style='position:relative'><div style='position:absolute;left:0;right:0;top:-40px;height:560px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.35),rgba(0,0,0,0))'></div><div style='position:relative'><div style='font-size:110px;font-weight:700;letter-spacing:.08em'>AFTER</div><div style='font-size:84px;font-weight:700;margin-top:10px'><span class=hl>テディベアの</span></div><div style='font-size:84px;font-weight:700;margin-top:6px'>できあがり</div></div></div>",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4810.mov",
+    "start": 8.0,
+    "speed": 1.0
+   },
+   "min": 3.6,
+   "voice": "テディベアの、できあがりです。"
+  },
+  {
+   "type": "card",
+   "y": 1420,
+   "lab": "ご予約",
+   "text": "プロフィールの<br>LINEからどうぞ",
+   "sm": "dog care salon PAPA de GIGI",
+   "bg": {
+    "kind": "video",
+    "file": "/mnt/user-data/uploads/IMG_4815.mov",
+    "start": 1.5,
+    "speed": 1.0
+   },
+   "min": 4.0,
+   "pad": 0.8,
+   "voice": "ご予約は、プロフィールのラインから、どうぞ。"
+  }
+ ]
+}
