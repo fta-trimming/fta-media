@@ -1,0 +1,60 @@
+{
+ "out": "FTA_2026-11-30_w1130_ytlast.mp4",
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "押さえるのも、一人で最後まで",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/clock.png",
+    "zoom": 0
+   },
+   "voice": "押さえるのも、一人で最後まで。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720
+  }
+ ],
+ "noAnim": true,
+ "meta": {
+  "kind": "reel",
+  "cat": "tech",
+  "head": "爪切りで手が止まるのは、押さえ方に慣れていないから。",
+  "gift": [
+   "hitori_kit",
+   "一人でできる？ 嫌がる作業チェック表"
+  ],
+  "footage": [
+   "a261106_5.mp4",
+   8.0,
+   "足先をハサミで整える手元（ワンコの足を片手で押さえている）・LINE_ALBUM_SNS素材_261106_5（11/6撮影）"
+  ]
+ },
+ "ytNote": "11/30 YouTube用：最後の場面だけ保存の呼びかけに。最初の場面の元動画がこの作業場に無いため、インスタの本番（f1c44c6 2026-11-30_v2.mp4）の0〜806コマ目に、この設定の最後の場面だけを作ってつないだ",
+ "numTotal": 5
+}
