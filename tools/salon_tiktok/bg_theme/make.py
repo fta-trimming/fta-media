@@ -38,7 +38,7 @@ bgs['search']=page(
 bgs['booking']=page(
   f"<circle cx='120' cy='150' r='200' fill='#f3e8c9'/><circle cx='1000' cy='1750' r='260' fill='#f3e8c9'/>"
   +phone(620,1300,0.86,booking_screen())
-  +f"<g transform='translate(90,1440)'><rect width='420' height='360' rx='26' fill='#fff' stroke='#e6dcc2' stroke-width='4'/><rect width='420' height='80' rx='26' fill='{LG}'/>"+t(210,55,'11月',38,'#fff')
+  +f"<g transform='translate(90,1440)'><rect width='420' height='360' rx='26' fill='#fff' stroke='#e6dcc2' stroke-width='4'/><rect width='420' height='80' rx='26' fill='{LG}'/>"+t(210,55,'12月',38,'#fff')
   +"".join(f"<rect x='{30+c*55}' y='{110+r*58}' width='44' height='44' rx='8' fill='{'#f6d77a' if (r,c) in [(1,2),(3,4)] else '#f2f4f2'}'/>" for r in range(4) for c in range(7))+"</g>",
   '#fbf7ec')
 # 育成1：トリミング台と道具（ワンコの絵）
