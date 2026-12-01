@@ -7,7 +7,7 @@ F = "font-family='Noto Sans CJK JP' font-weight='700'"
 G = '#24402f'; Y = '#f6d77a'; R = '#e0412f'; LG = '#3d7a55'; GR = '#666'
 def svg(b): return f"<svg width='860' height='654' viewBox='0 0 920 700' xmlns='http://www.w3.org/2000/svg'>{b}</svg>"
 import base64 as _b64
-_HEAD = _b64.b64encode(open(os.path.join(HERE, 'nanmo', 'nanmo_head.png'), 'rb').read()).decode()
+_HEAD = _b64.b64encode(open(os.path.join(HERE, 'schna', 'schna_head.png'), 'rb').read()).decode()
 def t(x, y, s, size=38, col=G, a='middle'):
     # 12/1 藤原さん：絵の犬はナンモくんに（🐶の絵文字も顔の絵に置きかえる）
     if s == '🐶':
