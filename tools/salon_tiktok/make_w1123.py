@@ -6,7 +6,14 @@ dog = open(os.path.join(HERE, 'dog_frag.svg')).read()
 F = "font-family='Noto Sans CJK JP' font-weight='700'"
 G = '#24402f'; Y = '#f6d77a'; R = '#e0412f'; LG = '#3d7a55'; GR = '#666'
 def svg(b): return f"<svg width='860' height='654' viewBox='0 0 920 700' xmlns='http://www.w3.org/2000/svg'>{b}</svg>"
-def t(x, y, s, size=38, col=G, a='middle'): return f"<text x='{x}' y='{y}' {F} font-size='{size}' fill='{col}' text-anchor='{a}'>{s}</text>"
+import base64 as _b64
+_HEAD = _b64.b64encode(open(os.path.join(HERE, 'nanmo', 'nanmo_head.png'), 'rb').read()).decode()
+def t(x, y, s, size=38, col=G, a='middle'):
+    # 12/1 藤原さん：絵の犬はナンモくんに（🐶の絵文字も顔の絵に置きかえる）
+    if s == '🐶':
+        z = size * 1.7
+        return f"<image href='data:image/png;base64,{_HEAD}' x='{x - z / 2}' y='{y - z * 0.78}' width='{z}' height='{z}'/>"
+    return f"<text x='{x}' y='{y}' {F} font-size='{size}' fill='{col}' text-anchor='{a}'>{s}</text>"
 def D(x, y, s): return f"<g transform='translate({x},{y}) scale({s})'>{dog}</g>"
 def box(x, y, w, h, fill='#eef5f0', stroke='none', sw=0, r=24): return f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='{r}' fill='{fill}' stroke='{stroke}' stroke-width='{sw}'/>"
 def arrow(x1, y1, x2, y2, col=G, w=10): return f"<defs><marker id='m{x1}{y1}' markerWidth='5' markerHeight='5' refX='2.5' refY='2.5' orient='auto'><path d='M0 0 L5 2.5 L0 5z' fill='{col}'/></marker></defs><line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='{col}' stroke-width='{w}' marker-end='url(#m{x1}{y1})'/>"
