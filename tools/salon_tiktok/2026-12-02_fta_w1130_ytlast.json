@@ -1,0 +1,58 @@
+{
+ "out": "FTA_2026-12-02_w1130_ytlast.mp4",
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "時間の目安を決めれば、終わりが見える",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/clock.png",
+    "zoom": 0
+   },
+   "voice": "時間の目安を決めれば、終わりが見えます。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720
+  }
+ ],
+ "noAnim": true,
+ "meta": {
+  "kind": "reel",
+  "cat": "staff",
+  "head": "終わりが見えないなら、時間の目安を決める。",
+  "gift": [
+   "meyasu_kit",
+   "終わりが見える 1頭の時間の目安シート"
+  ],
+  "footage": [
+   "a261105_7.mp4",
+   1.5,
+   "顔まわりをストレートのハサミで切る手元・LINE_ALBUM_SNS素材_261105_7（11/5撮影）"
+  ]
+ }
+}
