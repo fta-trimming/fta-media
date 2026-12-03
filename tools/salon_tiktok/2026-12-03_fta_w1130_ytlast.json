@@ -1,0 +1,58 @@
+{
+ "out": "FTA_2026-12-03_w1130_ytlast.mp4",
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "強みを1つにしぼれば、伝わる",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/booking.png",
+    "zoom": 0
+   },
+   "voice": "強みを1つにしぼれば、伝わります。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720
+  }
+ ],
+ "noAnim": true,
+ "meta": {
+  "kind": "biz",
+  "cat": "new",
+  "head": "「だれでも来てほしい」をやめて、強みを1つにしぼる。",
+  "gift": [
+   "tsuyomi_kit",
+   "強みを1つにしぼる メモ"
+  ],
+  "footage": [
+   "a261105_6.mp4",
+   1.0,
+   "シャンプーのすすぎの手元・LINE_ALBUM_SNS素材_261105_6（11/5撮影）"
+  ]
+ }
+}
