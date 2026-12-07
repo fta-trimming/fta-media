@@ -1,0 +1,60 @@
+{
+ "out": "FTA_2026-12-07_goal_ytlast.mp4",
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "meta": {
+  "kind": "reel",
+  "cat": "staff",
+  "head": "毎日学んでも前に進めないのは、ゴールが見えていないから。",
+  "gift": [
+   "goal_kit",
+   "ゴールが見える表"
+  ],
+  "footage": [
+   "reel_30s_hq.mp4",
+   21.8,
+   "ハサミで前肢を整える手元（11/7 リアルのリールの、文字が入っていない所）"
+  ]
+ },
+ "numTotal": 5,
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "ゴールを紙に書いて、みんなで見る",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/note.png",
+    "zoom": 0
+   },
+   "voice": "ゴールを紙に書いて、みんなで見る。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ]
+}
