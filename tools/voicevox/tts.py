@@ -19,6 +19,9 @@ import re
 text = re.sub(r'(しい|たい)方(は|へ|に|も)', r'\1かた\2', text)  # 11/14 藤原さんの指示：「ほしい方は」が「ほう」と読まれるので「かた」に（今後も変えない）
 text = text.replace('施術', 'せじゅつ')  # 11/14 藤原さんの指示：施術が「しじゅつ」と読まれるので（今後も変えない）
 text = text.replace('毛', 'け')  # 11/2 藤原さんの指示：毛は「もう」と読まれるので必ず「け」（今後も変えない）
+text = text.replace('何分', 'なんぷん')  # 12/8 藤原さんの指示：何分が「なにぶん」と読まれるので（今後も変えない）
+text = text.replace('台', 'だい')  # 12/8 藤原さんの指示：台（トリミング台）が「たい」と読まれるので（今後も変えない）
+text = text.replace('後肢', 'こうし').replace('前肢', 'ぜんし')  # 12/8：後肢が「あとあし」と読まれたので
 q = syn.create_audio_query(text, SID)
 q.speed_scale = float(sys.argv[3]) if len(sys.argv) > 3 else 1.1
 open(out, 'wb').write(syn.synthesis(q, SID))
