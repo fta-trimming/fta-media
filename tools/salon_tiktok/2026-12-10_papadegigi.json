@@ -1,0 +1,141 @@
+{
+ "out": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/../TikTok_PAPA_1210.mp4",
+ "size": [
+  720,
+  1280
+ ],
+ "crf": 13,
+ "brand": "dog care salon PAPA de GIGI",
+ "tag": "泡でこすらないシャンプーをするサロン",
+ "color": {
+  "card": "rgba(108,88,138,.84)",
+  "pill": "rgba(108,88,138,.92)",
+  "lab": "#ece4f4",
+  "labfg": "#5f4b80",
+  "hl": "#ece4f4",
+  "hlfg": "#56427a"
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "y": 1240,
+   "html": "<div style='font-size:96px;font-weight:700'><span style='background:rgba(108,88,138,.84);padding:4px 26px;border-radius:18px'>トイプードルの</span></div><div style='font-size:112px;font-weight:700;margin-top:14px'><span class=hl>泡シャンプー</span></div><div style='margin-top:26px'><span class=pill>泡でこすらないシャンプーをするサロン</span></div>",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/p1.jpg",
+    "x": 0.45,
+    "y": 0.25,
+    "zoom": 0.06
+   },
+   "min": 3.8,
+   "voice": "トイプードルの泡シャンプーを、お見せします。"
+  },
+  {
+   "type": "end",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/gaikan_seg.mp4",
+    "start": 0,
+    "speed": 0.97
+   },
+   "min": 3.8,
+   "pad": 0.4,
+   "voice": "もりおか、さいえんの、ぱぱでじじです。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1380,
+   "lab": "シャンプー前",
+   "text": "今日は<br>この姿からスタート",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/p4.jpg",
+    "x": 0.5,
+    "y": 0.35,
+    "zoom": 0.05
+   },
+   "voice": "今日は、この姿からスタート。"
+  },
+  {
+   "type": "card",
+   "num": 2,
+   "y": 1380,
+   "lab": "シャワー",
+   "text": "シャワーで<br>全身をぬらします",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/v19.mp4",
+    "start": 0.0
+   },
+   "voice": "まずはシャワーで、全身をぬらします。"
+  },
+  {
+   "type": "card",
+   "num": 3,
+   "y": 1380,
+   "lab": "泡シャンプー",
+   "text": "たっぷりの泡で<br>こすらずに洗います",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/v18.mp4",
+    "start": 7.0
+   },
+   "voice": "こすらずに、たっぷりの泡で、やさしく洗うのが、当店のやり方です。"
+  },
+  {
+   "type": "card",
+   "num": 4,
+   "y": 1380,
+   "lab": "泡のお風呂",
+   "text": "体のすみずみまで<br>泡で包みます",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/v17.mp4",
+    "start": 8.0
+   },
+   "voice": "泡のお風呂で、体のすみずみまで包みこみます。"
+  },
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1380,
+   "lab": "ドライ",
+   "text": "ドライヤーとブラシで<br>ていねいに乾かします",
+   "bg": {
+    "kind": "video",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/v16.mp4",
+    "start": 2.0
+   },
+   "voice": "乾かすときは、ドライヤーとブラシで、ていねいに。"
+  },
+  {
+   "type": "card",
+   "num": 6,
+   "y": 1380,
+   "lab": "仕上がり",
+   "text": "今日もよくがんばって<br><span class=hl>まんまる</span>に仕上がりました",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/p1.jpg",
+    "x": 0.45,
+    "y": 0.55,
+    "zoom": 0.04
+   },
+   "voice": "今日もよくがんばって、まんまるのお顔に仕上がりました。"
+  },
+  {
+   "type": "end",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/50ad36c6-0f31-5503-9949-4d7eb7eded1c/scratchpad/p1210/m/end_p1210.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.0001
+   },
+   "pad": 0.6,
+   "voice": "ご予約は、プロフィールのラインから、どうぞ。"
+  }
+ ],
+ "note": "12/10 PAPA シャンプー「トイプードルの泡シャンプー」。素材 2026-11-18_papa_pool の茶色のトイプードル（オレンジの首輪・同じ子）：_4.jpg（シャンプー前）・_19（シャワー）・_18（泡シャンプー）・_17（泡のお風呂）・_16（ドライとブラシ）・_1.jpg（仕上がり・題・最後の写真）。ドライブ（Googleドライブのつながり）から取得。_15（体の仕上がり）は10MBをこえて取れなかった。外観は 11/29 の動画の外観の場面（5.02〜8.98秒）。前の3回（11/19・11/23・11/29）と同じ場面は使っていない"
+}
