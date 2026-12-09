@@ -18,7 +18,7 @@
   "hlfg": "#24402f"
  },
  "noAnim": true,
- "out": "FTA_2026-12-15_w1214.mp4",
+ "out": "FTA_2026-12-15_w1214_v2.mp4",
  "scenes": [
   {
    "type": "title",
@@ -28,7 +28,7 @@
    "html": "<div style='font-family:Noto Sans CJK JP;font-size:72px;font-weight:900;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke'>「あの人しか切れない…」</div><div style='font-family:Noto Sans CJK JP;font-size:124px;font-weight:900;line-height:1.15;margin-top:18px;color:#f6d77a;-webkit-text-stroke:6px #1b2e22;paint-order:stroke'>誰でもできる</div><div style='display:inline-block;margin-top:24px;background:#e0412f;color:#fff;font-family:Noto Sans CJK JP;font-weight:900;font-size:56px;padding:8px 30px;border-radius:14px'>やり方に決め直す</div>",
    "bg": {
     "kind": "video",
-    "file": "/mnt/user-data/uploads/指令室の素材/素材動画/2026-11-29_トイプードル2頭/IMG_4787.mov",
+    "file": "/mnt/user-data/uploads/マイドライブ/FTA保管/指令室の素材/素材動画/2026-11-29_トイプードル2頭/IMG_4787.mov",
     "start": 3.0,
     "speed": 1.0
    },
@@ -82,7 +82,7 @@
    "type": "card",
    "num": 3,
    "y": 1070,
-   "lab": "チェーン店は",
+   "lab": "チェーンストア理論",
    "text": "本部が<br><span class=hl>やり方を決める</span>",
    "sm": "マニュアルで、どの店も同じ品質に",
    "bg": {
@@ -90,7 +90,7 @@
     "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/table.png",
     "zoom": 0
    },
-   "voice": "チェーンストアでは、本部がやり方を決めて、マニュアルにして、どの店でも、同じ品質にします。",
+   "voice": "チェーンストア理論では、本部がやり方を決めて、マニュアルにして、どの店でも、同じ品質にします。",
    "min": 4.2,
    "pad": 0.7,
    "pop": true,
