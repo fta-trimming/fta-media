@@ -18,7 +18,7 @@
   "hlfg": "#24402f"
  },
  "noAnim": true,
- "out": "FTA_2026-12-17_w1214.mp4",
+ "out": "FTA_2026-12-17_w1214_v2.mp4",
  "scenes": [
   {
    "type": "title",
@@ -28,7 +28,7 @@
    "html": "<div style='font-family:Noto Sans CJK JP;font-size:72px;font-weight:900;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke'>「見られてるのに来ない…」</div><div style='font-family:Noto Sans CJK JP;font-size:132px;font-weight:900;line-height:1.15;margin-top:18px;color:#f6d77a;-webkit-text-stroke:6px #1b2e22;paint-order:stroke'>最初の返事</div><div style='display:inline-block;margin-top:24px;background:#e0412f;color:#fff;font-family:Noto Sans CJK JP;font-weight:900;font-size:56px;padding:8px 30px;border-radius:14px'>に料金・時間・空き日</div>",
    "bg": {
     "kind": "video",
-    "file": "/mnt/user-data/uploads/指令室の素材/素材動画/2026-11-29_トイプードル2頭/IMG_4766.mov",
+    "file": "/mnt/user-data/uploads/マイドライブ/FTA保管/指令室の素材/素材動画/2026-11-29_トイプードル2頭/IMG_4766.mov",
     "start": 7.5,
     "speed": 1.0
    },
@@ -63,18 +63,18 @@
    "y": 1070,
    "lab": "むずかしい言葉",
    "text": "最初の返事が<br><span style='color:#ff7a66'>ボトルネック</span>",
-   "sm": "ボトルネック＝流れがつまる所",
+   "sm": "ボトルネック＝つまり、機会損失（来るはずのお客様を逃すこと）",
    "bg": {
     "kind": "image",
     "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/search.png",
     "zoom": 0
    },
-   "voice": "予約までの流れで、最初の返事が、ボトルネック。つまり、流れがつまる所になりやすいです。",
+   "voice": "最初の返事が、ボトルネック。つまり、機会損失。来るはずのお客様を、逃してしまいます。",
    "min": 4.2,
    "pad": 0.7,
    "pop": true,
    "punch": true,
-   "illus": "<svg width='860' height='654' viewBox='0 0 920 700' xmlns='http://www.w3.org/2000/svg'><rect x='80' y='120' width='760' height='230' rx='24' fill='#fff7dc' stroke='#3d7a55' stroke-width='5'/><text x='460' y='230' font-family='Noto Sans CJK JP' font-weight='700' font-size='76' fill='#24402f' text-anchor='middle'>ボトルネック</text><text x='460' y='300' font-family='Noto Sans CJK JP' font-weight='700' font-size='36' fill='#666' text-anchor='middle'>流れがつまる所</text><text x='460' y='520' font-family='Noto Sans CJK JP' font-weight='700' font-size='38' fill='#e0412f' text-anchor='middle'>聞き返しが続くと、途中で止まる</text></svg>",
+   "illus": "<svg width='860' height='654' viewBox='0 0 920 700' xmlns='http://www.w3.org/2000/svg'><rect x='80' y='120' width='760' height='230' rx='24' fill='#fff7dc' stroke='#3d7a55' stroke-width='5'/><text x='460' y='230' font-family='Noto Sans CJK JP' font-weight='700' font-size='76' fill='#24402f' text-anchor='middle'>ボトルネック</text><text x='460' y='300' font-family='Noto Sans CJK JP' font-weight='700' font-size='36' fill='#666' text-anchor='middle'>つまり、機会損失</text><text x='460' y='520' font-family='Noto Sans CJK JP' font-weight='700' font-size='38' fill='#e0412f' text-anchor='middle'>聞き返しが続くと、途中で止まる</text></svg>",
    "iy": 290,
    "ih": 720
   },
@@ -146,7 +146,7 @@
   "kind": "biz",
   "cat": "new",
   "kw": "返事",
-  "word": "ボトルネック",
+  "word": "ボトルネック（つまり機会損失）",
   "head": "問い合わせの最初の返事に「料金・時間・空いている日」を書くと予約になる。",
   "gift": [
    "henji_kit",
