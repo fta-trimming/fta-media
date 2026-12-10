@@ -3,7 +3,7 @@ import os, asyncio
 from playwright.async_api import async_playwright
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); S = D + '/sel'; OUT = D + '/out'; os.makedirs(OUT, exist_ok=True)
-C = {'2': '#ef4f86', '6': '#4b3ff0', '13': '#f39a1e', '25': '#8f5fe0'}
+C = {'2': '#ef4f86', '6': '#4b3ff0', '13': '#f39a1e', '25': '#29b6f6'}
 
 def ell(cx, cy, rx, ry, lab, lx, ly):
     return (f'<svg class="ov" viewBox="0 0 100 125" preserveAspectRatio="none"><ellipse cx="{cx}" cy="{cy*1.25}" rx="{rx}" ry="{ry*1.25}" '
@@ -17,18 +17,18 @@ def fig(fid, no, name, mm, photo, after, d3, note, mark=''):
 <div class="nt">{note}</div></div>'''
 
 F = [
- fig('f1', '①', '目周り・リップ', '2', 'p1', '目周り・リップ', 's1', '目のまわりと口のまわりは、<b>2mm</b>で短く。顔がすっきり見えます。'),
+ fig('f1', '①', 'ストップ周り・リップ', '2', 'p1', 'ストップ周り・リップ', 's1', '目頭のあたり（ストップ周り）と口のまわりは、<b>2mm</b>で短く。顔がすっきり見えます。'),
  fig('f2', '②', '頭頂部', '25', 'p2', '頭頂部', 's2', '頭のてっぺんは<b>25mm</b>。マッシュの、大きめの頂点になります。',
      ell(50, 37, 44, 12, '頭頂部＝黄色の線', 44, 91)),
- fig('f3', '③', 'ネック', '13', 'p3', 'ネック', 's3', '首まわりは<b>13mm</b>。',
+ fig('f3', '③', 'ネック', '13', 'p3', 'ネック', 's3', '首まわりは<b>13mm</b>。バリカンを上から下へ向けて刈ります。',
      ell(55, 76, 36, 10, 'ネック＝黄色の線', 30, 91)),
  fig('f4', '④', 'あご下', '6', 'p4', 'あご下', 's4', 'あご下は<b>6mm</b>。マッシュのあご下を短く。',
      ell(55, 64, 30, 10, 'あご下＝黄色の線', 28, 85)),
- fig('f5', '⑤', 'マズル・あご下サイド', '13', 'p5', 'マズル・あご下サイド', 's5', 'マズルと、あご下のサイドは<b>13mm</b>。輪郭ができます。'),
+ fig('f5', '⑤', 'マズル・あご下サイド', '13', 'p5', 'マズル・あご下サイド', 's5', 'マズルのあご下サイドは<b>13mm</b>。輪郭ができます。'),
  fig('f6', '⑥', '目の上', '6', 'p6', '目の上', 's6', '目の上は<b>6mm</b>。目にかからない長さにします。'),
 ]
 LEG = ''.join(f'<span><i style="background:{C[m]}"></i>{m}mm　{t}</span>' for m, t in
-              [('2', '目周り・リップ'), ('6', '目の上・あご下'), ('13', 'ネック・マズル・あご下サイド'), ('25', '頭頂部')])
+              [('2', 'ストップ周り・リップ'), ('6', '目の上・あご下'), ('13', 'ネック・マズル・あご下サイド'), ('25', '頭頂部')])
 F7 = f'''<div class="fig" id="f7"><div class="hd"><span class="no">✂</span><b>ハサミで仕上げ</b><span class="mm" style="background:#c9a227">ハサミ</span></div>
 <div class="row"><div class="pan"><img src="sel/p7.png"><div class="lb">実際｜ハサミで仕上げた後</div></div>
 <div class="pan d3"><img src="sel/all.png"><div class="lb">3D｜全体のミリ数</div><div class="sm">模式図</div></div></div>
