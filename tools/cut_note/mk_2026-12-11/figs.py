@@ -12,7 +12,7 @@ def ell(cx, cy, rx, ry, lab, lx, ly):
 def fig(fid, no, name, mm, photo, after, d3, note, mark=''):
     col = C[mm]
     return f'''<div class="fig" id="{fid}"><div class="hd"><span class="no">{no}</span><b>{name}</b><span class="mm" style="background:{col}">{mm}mm</span></div>
-<div class="row"><div class="pan"><img src="sel/{photo}.png">{mark}<div class="lb">実際｜アタッチメントで刈っているところ</div></div>
+<div class="row"><div class="pan"><img src="sel/{photo}.png">{mark}</div>
 <div class="pan d3"><img src="sel/{d3}.png"><div class="lb">3D｜光っている所＝{mm}mm</div><div class="sm">模式図</div></div></div>
 <div class="nt">{note}</div></div>'''
 
@@ -27,7 +27,7 @@ F = [
 LEG = ''.join(f'<span><i style="background:{C[m]}"></i>{m}mm　{t}</span>' for m, t in
               [('2', 'ストップ周り・リップ'), ('6', '目の上・あご下'), ('13', 'フェイクイヤーの境・マズル'), ('25', '頭頂部')])
 F7 = f'''<div class="fig" id="f7"><div class="hd"><span class="no">✂</span><b>ハサミで仕上げ</b><span class="mm" style="background:#c9a227">ハサミ</span></div>
-<div class="row"><div class="pan"><img src="sel/k7.png"><div class="lb">実際｜ハサミで切っているところ</div></div>
+<div class="row"><div class="pan"><img src="sel/k7.png"></div>
 <div class="pan d3"><img src="sel/all.png"><div class="lb">3D｜全体のミリ数</div><div class="sm">模式図</div></div></div>
 <div class="leg">{LEG}</div>
 <div class="nt">目にかかる毛 → マズルは真ん中から分けてコーミング → あご下から切り上げ（幅は目じりが目安）→ 最後にバランス。</div></div>'''
