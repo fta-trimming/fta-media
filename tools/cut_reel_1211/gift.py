@@ -15,7 +15,7 @@ def foot(d,n):
 # page1
 p1=Image.new('RGB',(W,H),CREAM); d=ImageDraw.Draw(p1)
 head(d,'トイプードルのマッシュ','刈り方シート ①アタッチメント（場所ごとのミリ数）')
-rows=[('①','ストップ周り','2mm','目頭のあたりをすっきり'),('②','リップ','2mm','口のまわりを短く'),('③','頭頂部','25mm','マッシュの、大きめの頂点'),('④','ネック','13mm','首まわりを、上から下へ'),('⑤','あご下','6mm','マッシュのあご下'),('⑥','マズル・あご下サイド','13mm','輪郭を作る'),('⑦','マズルサイド','13mm','横から見た丸み'),('⑧','目の上','6mm','目にかからない長さに')]
+rows=[('①','ストップ周り','2mm','目頭のあたりをすっきり'),('②','リップ','2mm','口のまわりを短く'),('③','頭頂部','25mm','マッシュの、大きめの頂点'),('④','フェイクイヤーの境','13mm','首との境目を、上から下へ'),('⑤','あご下','6mm','マッシュのあご下'),('⑥','マズル・あご下サイド','13mm','輪郭を作る'),('⑦','マズルサイド','13mm','横から見た丸み'),('⑧','目の上','6mm','目にかからない長さに')]
 y=480
 for no,pl,mm,memo in rows:
     d.rounded_rectangle((120,y,W-120,y+300),40,fill=(255,255,255))
@@ -46,5 +46,5 @@ for i,(im,lb) in enumerate(zip(ims,lbs)):
     x=120+i*(cw+60); mask=Image.new('L',(cw,ch),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,cw,ch),40,fill=255); p2.paste(m,(x,y0),mask)
     f=F(BK,56); w=tw(d,lb,f)+70; d.rounded_rectangle((x+(cw-w)//2,y0-50,x+(cw+w)//2,y0+40),30,fill=BROWN if i<2 else (240,140,40)); d.text((x+(cw-w)//2+35,y0-45),lb,font=f,fill=(255,255,255))
 foot(d,'2/2')
-p1.save('gift/karikata_mash_v2.pdf',save_all=True,append_images=[p2],resolution=300)
+p1.save('gift/karikata_mash_v3.pdf',save_all=True,append_images=[p2],resolution=300)
 p1.resize((620,877)).save('gift/p1.jpg'); p2.resize((620,877)).save('gift/p2.jpg')

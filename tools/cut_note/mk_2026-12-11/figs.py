@@ -12,25 +12,22 @@ def ell(cx, cy, rx, ry, lab, lx, ly):
 def fig(fid, no, name, mm, photo, after, d3, note, mark=''):
     col = C[mm]
     return f'''<div class="fig" id="{fid}"><div class="hd"><span class="no">{no}</span><b>{name}</b><span class="mm" style="background:{col}">{mm}mm</span></div>
-<div class="row"><div class="pan"><img src="sel/{photo}.png">{mark}<div class="lb">実際｜{after}を刈った後</div></div>
+<div class="row"><div class="pan"><img src="sel/{photo}.png">{mark}<div class="lb">実際｜アタッチメントで刈っているところ</div></div>
 <div class="pan d3"><img src="sel/{d3}.png"><div class="lb">3D｜光っている所＝{mm}mm</div><div class="sm">模式図</div></div></div>
 <div class="nt">{note}</div></div>'''
 
 F = [
- fig('f1', '①', 'ストップ周り・リップ', '2', 'p1', 'ストップ周り・リップ', 's1', '目頭のあたり（ストップ周り）と口のまわりは、<b>2mm</b>で短く。顔がすっきり見えます。'),
- fig('f2', '②', '頭頂部', '25', 'p2', '頭頂部', 's2', '頭のてっぺんは<b>25mm</b>。マッシュの、大きめの頂点になります。',
-     ell(50, 37, 44, 12, '頭頂部＝黄色の線', 44, 91)),
- fig('f3', '③', 'ネック', '13', 'p3', 'ネック', 's3', '首まわりは<b>13mm</b>。バリカンを上から下へ向けて刈ります。',
-     ell(55, 76, 36, 10, 'ネック＝黄色の線', 30, 91)),
- fig('f4', '④', 'あご下', '6', 'p4', 'あご下', 's4', 'あご下は<b>6mm</b>。マッシュのあご下を短く。',
-     ell(55, 64, 30, 10, 'あご下＝黄色の線', 28, 85)),
- fig('f5', '⑤', 'マズル・あご下サイド', '13', 'p5', 'マズル・あご下サイド', 's5', 'マズルのあご下サイドは<b>13mm</b>。輪郭ができます。'),
- fig('f6', '⑥', '目の上', '6', 'p6', '目の上', 's6', '目の上は<b>6mm</b>。目にかからない長さにします。'),
+ fig('f1', '①', 'ストップ周り・リップ', '2', 'k1', 'ストップ周り・リップ', 's1', '目頭のあたり（ストップ周り）と口のまわりは、<b>2mm</b>で短く。顔がすっきり見えます。'),
+ fig('f2', '②', '頭頂部', '25', 'k2', '頭頂部', 's2', '頭のてっぺんは<b>25mm</b>。マッシュの、大きめの頂点になります。'),
+ fig('f3', '③', 'フェイクイヤーの境', '13', 'k3', 'フェイクイヤーの境', 's3', 'フェイクイヤーと首の境目は<b>13mm</b>。バリカンを上から下へ向けて刈ります。'),
+ fig('f4', '④', 'あご下', '6', 'k4', 'あご下', 's4', 'あご下は<b>6mm</b>。マッシュのあご下を短く。'),
+ fig('f5', '⑤', 'マズル・あご下サイド', '13', 'k5', 'マズル・あご下サイド', 's5', 'マズルのあご下サイドは<b>13mm</b>。輪郭ができます。'),
+ fig('f6', '⑥', '目の上', '6', 'k6', '目の上', 's6', '目の上は<b>6mm</b>。目にかからない長さにします。'),
 ]
 LEG = ''.join(f'<span><i style="background:{C[m]}"></i>{m}mm　{t}</span>' for m, t in
-              [('2', 'ストップ周り・リップ'), ('6', '目の上・あご下'), ('13', 'ネック・マズル・あご下サイド'), ('25', '頭頂部')])
+              [('2', 'ストップ周り・リップ'), ('6', '目の上・あご下'), ('13', 'フェイクイヤーの境・マズル'), ('25', '頭頂部')])
 F7 = f'''<div class="fig" id="f7"><div class="hd"><span class="no">✂</span><b>ハサミで仕上げ</b><span class="mm" style="background:#c9a227">ハサミ</span></div>
-<div class="row"><div class="pan"><img src="sel/p7.png"><div class="lb">実際｜ハサミで仕上げた後</div></div>
+<div class="row"><div class="pan"><img src="sel/k7.png"><div class="lb">実際｜ハサミで切っているところ</div></div>
 <div class="pan d3"><img src="sel/all.png"><div class="lb">3D｜全体のミリ数</div><div class="sm">模式図</div></div></div>
 <div class="leg">{LEG}</div>
 <div class="nt">目にかかる毛 → マズルは真ん中から分けてコーミング → あご下から切り上げ（幅は目じりが目安）→ 最後にバランス。</div></div>'''
