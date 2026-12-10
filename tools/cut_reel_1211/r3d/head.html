@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#efe9e1}</style></head><body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const P = new URLSearchParams(location.search);
+const region = P.get('r') || 'none', col = '#' + (P.get('c') || 'f39a1e');
+const view = P.get('v') || 'front';
+const S = 600;
+const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+R.setSize(S, S); R.setPixelRatio(1); R.setClearColor(0xefe9e1, 1);
+document.body.appendChild(R.domElement);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8090, 1.6));
+const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(2, 5, 6); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, 0.5); dl2.position.set(-4, 2, 3); scene.add(dl2);
+const BASE = new THREE.Color('#9a8f9b'), HI = new THREE.Color(col);
+
+// 面ごとに色をぬる（判定は、その部品の中での位置）
+function part(geo, test, mat4) {
+  geo = geo.toNonIndexed(); geo.applyMatrix4(mat4);
+  const pos = geo.attributes.position, n = pos.count, cols = new Float32Array(n * 3);
+  for (let i = 0; i < n; i += 3) {
+    const c = new THREE.Vector3();
+    for (let k = 0; k < 3; k++) c.add(new THREE.Vector3(pos.getX(i + k), pos.getY(i + k), pos.getZ(i + k)));
+    c.multiplyScalar(1 / 3);
+    const on = test(c);
+    const cc = on ? HI : BASE;
+    for (let k = 0; k < 3; k++) { cols[(i + k) * 3] = cc.r; cols[(i + k) * 3 + 1] = cc.g; cols[(i + k) * 3 + 2] = cc.b; }
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors: true, flatShading: true, roughness: .85}));
+  scene.add(m);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 1), new THREE.LineBasicMaterial({color: 0x5f5662, transparent: true, opacity: .35}));
+  scene.add(e);
+}
+const M = (x, y, z, rx = 0, ry = 0, rz = 0, s = [1, 1, 1]) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(...s));
+const HY = 2.3; // 頭の中心の高さ
+const is = (r) => region === r;
+// 頭（中心 0,HY,0 半径1）
+part(new THREE.SphereGeometry(1, 12, 9), (c) => {
+  const x = c.x, y = c.y - HY, z = c.z;
+  if (is('top')) return y > 0.42;
+  if (is('eye')) return z > 0.45 && Math.abs(y - 0.12) < 0.3 && Math.abs(x) < 0.75;
+  if (is('brow')) return z > 0.35 && y > 0.28 && y < 0.7 && Math.abs(x) < 0.7;
+  if (is('chin')) return y < -0.5 && z > -0.3;
+  if (is('mzside')) return y < -0.05 && y > -0.75 && Math.abs(x) > 0.55 && z > 0;
+  return false;
+}, M(0, HY, 0));
+// マズル（前に出た八角柱）
+part(new THREE.CylinderGeometry(0.42, 0.48, 0.75, 8, 2), (c) => {
+  const x = c.x, y = c.y - (HY - 0.32), z = c.z;
+  if (is('lip')) return y < -0.05 && z > 1.0;
+  if (is('mzside') || is('mzside2')) return Math.abs(x) > 0.25;
+  if (is('chin')) return y < -0.3;
+  return false;
+}, M(0, HY - 0.32, 0.95, Math.PI / 2, 0, Math.PI / 8));
+// 鼻・目
+const black = new THREE.MeshStandardMaterial({color: 0x161214, roughness: .4});
+const nose = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), black); nose.position.set(0, HY - 0.2, 1.36); scene.add(nose);
+for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), black); e.position.set(0.34 * s, HY + 0.14, 0.92); scene.add(e); }
+// 耳
+for (const s of [-1, 1]) part(new THREE.ConeGeometry(0.32, 0.6, 7), () => false, M(1.0 * s, HY - 0.1, -0.05, 0, 0, -s * 1.25));
+// 首・体・しっぽ
+part(new THREE.CylinderGeometry(0.62, 0.72, 1.1, 10, 2), (c) => is('neck') && c.z > -0.3, M(0, HY - 1.35, -0.1, 0.15, 0, 0));
+part(new THREE.CylinderGeometry(0.85, 0.8, 2.4, 10, 3), () => false, M(0, 0.55, -1.3, Math.PI / 2 - 0.15, 0, 0));
+part(new THREE.SphereGeometry(0.42, 8, 6), () => false, M(0.1, 1.5, -2.7));
+for (const s of [-1, 1]) for (const zz of [-0.4, -2.2]) part(new THREE.CylinderGeometry(0.26, 0.24, 1.3, 7), () => false, M(0.5 * s, -0.5, zz));
+// 床のマス目
+const grid = new THREE.GridHelper(14, 28, 0xcfc8c0, 0xdcd5cd); grid.position.y = -1.15; scene.add(grid);
+
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+const V = {front: [3.2, 3.3, 7.5, 0, 2.0, 0], up: [2.6, 6.8, 6.2, 0, 2.2, 0], down: [2.4, 0.6, 7.2, 0, 1.7, 0.3], side: [5.8, 2.6, 5.4, 0, 1.9, 0.2], neck: [3.5, 2.6, 7.6, 0, 1.4, 0]};
+const v = V[view]; cam.position.set(v[0], v[1], v[2]); cam.lookAt(v[3], v[4], v[5]);
+R.render(scene, cam);
+document.title = 'done';
+</script></body></html>
