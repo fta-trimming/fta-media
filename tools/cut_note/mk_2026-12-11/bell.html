@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#f3ede3}canvas{display:block}</style></head><body>
+<script src="node_modules/three/build/three.min.js"></script>
+<script>
+// カット 3Dブロックの「マッシュ」（buildBell）と同じ形。刈る場所のマスだけを光らせる
+const P=new URLSearchParams(location.search);
+const LIT=JSON.parse(decodeURIComponent(P.get('lit')||'{}')); // {key:color}
+const NECK=P.get('neck')||'';
+const cam=JSON.parse(P.get('cam')||'[2.2,0.5,7.2]'),tgt=JSON.parse(P.get('tgt')||'[0,-0.25,0.2]');
+const W=900,H=900;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(2);r.setSize(W,H);document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color('#f3ede3');
+const camera=new THREE.PerspectiveCamera(36,1,0.1,100);camera.position.set(...cam);camera.lookAt(new THREE.Vector3(...tgt));
+sc.add(new THREE.HemisphereLight(0xffffff,0x777777,0.8));
+const d1=new THREE.DirectionalLight(0xffffff,0.5);d1.position.set(3,5,6);sc.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,0.25);d2.position.set(-4,-2,3);sc.add(d2);
+const BASE='#e4d2b8';
+const st={rings:[{y:1.28,rx:0.82,f:0.6,b:0.66},{y:0.78,rx:1.36,f:0.95,b:1.06},{y:0.32,rx:1.4,f:1.0,b:1.12},{y:-0.12,rx:1.44,f:1.0,b:1.12},{y:-0.55,rx:1.46,f:0.98,b:1.1},{y:-0.85,rx:1.14,f:0.8,b:0.9},{y:-1.12,rx:0.8,f:0.6,b:0.68}],
+ muz:{y:-0.436,out:0.3,tip:0.14,w:0.55,h:0.44,w2:0.48,h2:0.38},eye:{y:0.08,x:0.4}};
+const G=new THREE.Group();sc.add(G);G.position.y=0.1;
+function face(pts,key){const pos=[];for(let i=1;i<pts.length-1;i++)[pts[0],pts[i],pts[i+1]].forEach(p=>pos.push(p.x,p.y,p.z));
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+ const lit=LIT[key];const m=new THREE.MeshLambertMaterial({color:lit||BASE,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+ if(!lit){m.transparent=false;}
+ const me=new THREE.Mesh(g,m);G.add(me);
+ G.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,1),new THREE.LineBasicMaterial({color:0x5a4a3c,transparent:true,opacity:lit?.45:.25})));}
+const R=st.rings;
+const V=(q,deg)=>{const a=deg*Math.PI/180,c=Math.cos(a);return new THREE.Vector3(q.rx*Math.sin(a),q.y,(c>=0?q.f:q.b)*c);};
+{const ring=[];for(let s=0;s<8;s++)ring.push(V(R[0],s*45-22.5));face(ring,'top');}
+for(let i=0;i<R.length-1;i++)for(let s=0;s<8;s++){const a=s*45-22.5,b=s*45+22.5;face([V(R[i],a),V(R[i+1],a),V(R[i+1],b),V(R[i],b)],`b${i}_${s}`);}
+{const ring=[];for(let s=0;s<8;s++)ring.push(V(R[R.length-1],s*45-22.5));face(ring,'bot');}
+const frontZ=y=>{for(let i=0;i<R.length-1;i++){const a=R[i],b=R[i+1];if(y<=a.y&&y>=b.y){const t=(a.y-y)/(a.y-b.y);const za=V(a,22.5).z,zb=V(b,22.5).z;return za+(zb-za)*t;}}return 0;};
+const eyeM=new THREE.MeshPhongMaterial({color:0x1a1a1a,shininess:80});
+[-1,1].forEach(sg=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.075,20,14),eyeM);e.scale.set(1,1,0.4);const y=st.eye.y;e.position.set(sg*st.eye.x,y,frontZ(y)+0.005);G.add(e);});
+const M0=st.muz;const M={y:M0.y,w:M0.w,h:M0.h,w2:M0.w2,h2:M0.h2};const fz=frontZ(M.y);M.z0=fz-0.35;M.z1=fz+M0.out-M0.tip;M.z2=M.z1+M0.tip;
+const ov=(z,w,h,ang)=>{const a=ang*Math.PI/180;return new THREE.Vector3(w*Math.sin(a),M.y+h*Math.cos(a),z);};
+for(let k=0;k<8;k++){const a=k*45-22.5,b=k*45+22.5;
+ face([ov(M.z0,M.w,M.h,a),ov(M.z0,M.w,M.h,b),ov(M.z1,M.w,M.h,b),ov(M.z1,M.w,M.h,a)],`m_${k}`);
+ face([ov(M.z1,M.w,M.h,a),ov(M.z1,M.w,M.h,b),ov(M.z2,M.w2,M.h2,b),ov(M.z2,M.w2,M.h2,a)],`c_${k}`);}
+{const ring=[];for(let k=0;k<8;k++)ring.push(ov(M.z2,M.w2,M.h2,k*45-22.5));face(ring,'mf');}
+const nose=new THREE.Mesh(new THREE.SphereGeometry(0.1,20,14),eyeM);nose.scale.set(1.25,0.95,0.8);nose.position.set(0,M.y+0.04,M.z2+0.02);G.add(nose);
+// 首（模式）：頭の下につづく筒
+{const g=new THREE.CylinderGeometry(0.62,0.74,1.1,8,1,true);const m=new THREE.MeshLambertMaterial({color:NECK||'#d9ccb9',side:THREE.DoubleSide,transparent:!NECK,opacity:NECK?1:0.55});
+ const n=new THREE.Mesh(g,m);n.position.set(0,-1.55,-0.25);n.rotation.y=Math.PI/8;G.add(n);
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,1),new THREE.LineBasicMaterial({color:0x5a4a3c,transparent:true,opacity:.3}));e.position.copy(n.position);e.rotation.copy(n.rotation);G.add(e);}
+r.render(sc,camera);window.DONE=true;
+</script></body></html>
