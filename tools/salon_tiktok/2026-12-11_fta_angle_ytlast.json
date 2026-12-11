@@ -1,0 +1,62 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-11_w1207_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "台の上の時間は、短いほど楽",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/clock.png",
+    "zoom": 0
+   },
+   "voice": "台の上の時間は、短いほど楽。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "reel",
+  "cat": "angle",
+  "kw": "台の上",
+  "head": "ワンコから見ると、台の上の時間は短いほど楽。",
+  "gift": [
+   "dainoue_kit",
+   "ワンコが楽になる 台の上の時間メモ"
+  ],
+  "footage": [
+   "cut/2026-11-27/teddy_face_reel_v3.mp4",
+   74.2,
+   "仕上がったトイプードルの顔（11/27 カット中心の顔カットの仕上がりの場面）"
+  ],
+  "why": "12/4 藤原さん「テーマが同じようなものが続く→斬新な切り口から」→「ワンコ側から見る時短」"
+ },
+ "numTotal": 5
+}
