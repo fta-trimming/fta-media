@@ -1,0 +1,60 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-12_w1207_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "残業は、決めればなくせます",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/clock.png",
+    "zoom": 0
+   },
+   "voice": "残業は、決めればなくせます。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720
+  }
+ ],
+ "meta": {
+  "kind": "biz",
+  "cat": "time",
+  "kw": "残業",
+  "head": "残業は、最後の1頭の受付時刻で決まる。",
+  "gift": [
+   "zangyo_kit",
+   "最後の1頭 受付時刻の計算メモ"
+  ],
+  "footage": [
+   "cut815213968.mp4",
+   125.0,
+   "仕上げのハサミの手元（最後の1頭の仕上げ）"
+  ]
+ },
+ "numTotal": 5
+}
