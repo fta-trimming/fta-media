@@ -1,0 +1,62 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  1080,
+  1920
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-14_w1214_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "教えるときは、「次」も伝える",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/note.png",
+    "zoom": 0
+   },
+   "voice": "教えるときは、次も伝える。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "reel",
+  "cat": "staff",
+  "kw": "段取り",
+  "word": "段取り",
+  "head": "新人さんには、切り方と一緒に「次はどこにつながるか」を教える。",
+  "gift": [
+   "sakiyomi_kit",
+   "2〜3手先を伝える 教え方メモ"
+  ],
+  "footage": [
+   "IMG_4860.mov",
+   6.0,
+   "スタッフがハサミで白いワンコを整えている場面（11/29 IMG_4860・横から）"
+  ]
+ },
+ "numTotal": 5
+}
