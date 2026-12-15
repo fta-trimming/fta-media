@@ -1,0 +1,63 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  1080,
+  1920
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-15_w1214_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "マニュアルは、誰でもできるやり方に",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/table.png",
+    "zoom": 0
+   },
+   "voice": "マニュアルは、誰でもできるやり方に。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "biz",
+  "cat": "chainstore",
+  "kw": "マニュアル",
+  "word": "属人化",
+  "head": "マニュアルは「できる人のやり方」ではなく「誰でもできるやり方」に決め直す。",
+  "gift": [
+   "manual_kit",
+   "誰でもできるやり方 書き直しシート"
+  ],
+  "series": "チェーンストア理論（マニュアルづくり）",
+  "footage": [
+   "IMG_4787.mov",
+   3.0,
+   "スタッフがバリカンで刈っている手元（11/29 IMG_4787・横から）"
+  ]
+ },
+ "numTotal": 5
+}
