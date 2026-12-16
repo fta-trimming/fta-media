@@ -4,12 +4,14 @@
 #  画像が2枚ならBEFORE/AFTERを並べる。1枚なら大きく1枚。0枚なら文字だけ。
 import sys, subprocess, tempfile, os, base64
 acc, tag, t1, t2, out = sys.argv[1:6]; imgs = sys.argv[6:8]
+# 12/16：前後ではなく「2つのやり方くらべ」の回は、8つ目・9つ目に札の文字を入れる（無ければ BEFORE / AFTER）
+l1, l2 = (sys.argv[8:10] + ['BEFORE', 'AFTER'])[:2] if len(sys.argv) >= 10 else ('BEFORE', 'AFTER')
 bg, ac = ('#231a17', '#f2d27a') if acc == 'cut' else ('#24402f', '#f6d77a')
 def uri(p): return 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 if len(imgs) == 2:
     pics = f"""<div style='display:flex;gap:24px;margin-top:70px'>
-<div class=p><img src='{uri(imgs[0])}'><div class=l style='background:#fff;color:#1d3a2a'>BEFORE</div></div>
-<div class=p><img src='{uri(imgs[1])}'><div class=l style='background:{ac};color:{bg}'>AFTER</div></div></div>"""
+<div class=p><img src='{uri(imgs[0])}'><div class=l style='background:#fff;color:#1d3a2a'>{l1}</div></div>
+<div class=p><img src='{uri(imgs[1])}'><div class=l style='background:{ac};color:{bg}'>{l2}</div></div></div>"""
 elif len(imgs) == 1:
     pics = f"<div class=p style='width:900px;height:980px;margin-top:70px'><img src='{uri(imgs[0])}'></div>"
 else:

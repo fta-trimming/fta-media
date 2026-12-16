@@ -1,0 +1,63 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  1080,
+  1920
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-16_w1214_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "見える形にすると、新人さんは動けます",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/table.png",
+    "zoom": 0
+   },
+   "voice": "見える形にすると、新人さんは動けます。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "reel",
+  "cat": "staff",
+  "kw": "見える",
+  "word": "可視化",
+  "head": "新人さんは目に見えるものだけで動く。だからマニュアルは「見える形」に。",
+  "gift": [
+   "mieru_kit",
+   "見えない所を見える形にする手順書の見本"
+  ],
+  "series": "チェーンストア理論（マニュアルづくり）",
+  "footage": [
+   "IMG_4752.mov",
+   4.0,
+   "スタッフがブラシとドライヤーでワンコの後ろ側を乾かしている場面（11/29 IMG_4752・後ろから）"
+  ]
+ },
+ "numTotal": 5
+}
