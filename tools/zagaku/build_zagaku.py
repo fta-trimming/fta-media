@@ -28,14 +28,15 @@ for i, s in enumerate(cfg['scenes']):
     js = f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1080,height:1920}}}});await p.goto('file://{hp}');await p.waitForTimeout(200);await p.screenshot({{path:'{png}',omitBackground:true}});await b.close()}})();"
     jp = os.path.join(tmp, 'o.js'); open(jp, 'w').write(js); run(['node', jp])
     seg = os.path.join(tmp, f's{i}.mp4'); fd = 0.25
+    fin = '' if i == 0 else f'fade=in:0:{int(fd*30)},'  # 12/16：0秒のコマから題を出す（coverTitle1209）
     if s['kind'] == 'video':
         sp = s.get('speed', 1.0); cy = s.get('cy', 420)
         vf = (f"[0:v]trim=start={s['start']}:duration={d*sp:.3f},setpts=(PTS-STARTPTS)/{sp},crop=1080:1080:0:{cy},"
-              f"pad=1080:1920:0:{MY}:color=0x1c1512,fps=30[v];[v][1:v]overlay=0:0,fade=in:0:{int(fd*30)},fade=out:st={d-fd:.3f}:d={fd}[o]")
+              f"pad=1080:1920:0:{MY}:color=0x1c1512,fps=30[v];[v][1:v]overlay=0:0,{fin}fade=out:st={d-fd:.3f}:d={fd}[o]")
         run(['ffmpeg', '-v', 'error', '-y', '-i', s['file'], '-loop', '1', '-i', png, '-i', wav, '-filter_complex', vf + f";[2:a]apad,atrim=0:{d:.3f}[a]",
              '-map', '[o]', '-map', '[a]', '-t', f'{d:.3f}', '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', '-c:a', 'pcm_s16le', '-ar', '44100', seg])
     else:
-        vf = f"[0:v]fps=30,fade=in:0:{int(fd*30)},fade=out:st={d-fd:.3f}:d={fd}[o]"
+        vf = f"[0:v]fps=30,{fin}fade=out:st={d-fd:.3f}:d={fd}[o]"
         run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', png, '-i', wav, '-filter_complex', vf + f";[1:a]apad,atrim=0:{d:.3f}[a]",
              '-map', '[o]', '-map', '[a]', '-t', f'{d:.3f}', '-c:v', 'libx264', '-qp', '0', '-preset', 'ultrafast', '-pix_fmt', 'yuv444p', '-c:a', 'pcm_s16le', '-ar', '44100', seg])
     segs.append(seg); print('scene', i, round(d, 2), flush=True)
