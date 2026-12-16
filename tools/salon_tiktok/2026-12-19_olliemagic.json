@@ -1,0 +1,150 @@
+{
+ "out": "TikTok_OLLIE_1219.mp4",
+ "brand": "Dog salon OLLIE MAGIC",
+ "tag": "泡でこすらないシャンプーをするサロン",
+ "color": {
+  "card": "rgba(122,78,62,.84)",
+  "pill": "rgba(122,78,62,.92)",
+  "lab": "#f1e1d8",
+  "labfg": "#7a4e3e",
+  "hl": "#f1e1d8",
+  "hlfg": "#6b4334"
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "y": 1250,
+   "html": "<div style='font-size:84px;font-weight:700'>お店で買える</div><div style='font-size:104px;font-weight:700;margin-top:10px'><span class=hl>おやつ・フード</span></div><div style='margin-top:26px'><span class=pill>こすらないシャンプーをするサロン</span></div>",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c1.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "min": 3.8,
+   "voice": "お店で買える、おやつとフードを、ご紹介します。"
+  },
+  {
+   "type": "title",
+   "y": 330,
+   "html": "<div style='font-size:64px;font-weight:700'><span class=hl>北上市</span>の Dog salon</div><div style='font-size:100px;font-weight:700;margin-top:12px'>OLLIE MAGIC</div>",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/ext.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.0001
+   },
+   "min": 3.6,
+   "voice": "きたかみしのドッグサロン、オーリーマジックです。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1430,
+   "lab": "店内の棚",
+   "text": "シャンプーやカットの<br>ついでにどうぞ",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c3.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "pad": 0.8,
+   "voice": "シャンプーやカットでお越しのときは、店内の棚も、ゆっくりご覧ください。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1430,
+   "lab": "おやつ",
+   "text": "小型犬向けの<br>食べきりサイズ",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c4.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "pad": 0.8,
+   "voice": "まずは、小型けん向けのおやつ。食べきりサイズなので、お出かけにも。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1430,
+   "lab": "鹿肉・馬肉",
+   "text": "鹿肉や馬肉を<br>使ったものも",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c5.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "pad": 0.8,
+   "voice": "鹿肉や馬肉を使ったものも、そろえています。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 1430,
+   "lab": "ドライフード",
+   "text": "お肉の種類で選べる<br>小粒タイプ",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c6.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "pad": 0.8,
+   "voice": "ドライフードは、ポークやゴートなど、お肉の種類で選べます。"
+  },
+  {
+   "type": "card",
+   "num": 1,
+   "y": 360,
+   "lab": "ウェットフード",
+   "text": "成犬用と<br>シニア犬用",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c7.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "pad": 0.8,
+   "voice": "ウェットフードは、成犬用と、シニアけん用があります。"
+  },
+  {
+   "type": "big",
+   "num": 1,
+   "y": 1440,
+   "html": "<span class=pill>ご来店のときに</span><div style='font-size:96px;font-weight:700;margin-top:14px'><span class=hl>お店で買えます</span></div>",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/c8.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.04
+   },
+   "voice": "気になるものがあれば、ご来店のときに、お気軽にどうぞ。"
+  },
+  {
+   "type": "end",
+   "bg": {
+    "kind": "photo",
+    "file": "/tmp/claude-0/-home-claude-fta-media/26bafdeb-5a52-55dc-9820-4f00282c2aba/scratchpad/mat/end.png",
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 0.0001
+   },
+   "pad": 0.6,
+   "voice": "ご予約は、プロフィールのラインから、どうぞ。"
+  }
+ ],
+ "note": "12/16 作成。商品紹介（おやつ・フード）。材料は 10/18 の IMG_3623・IMG_3624（4284×5712・Googleドライブ）を切りぬき（引きのばしなし・値段の札はぼかし、ハロウィンの飾りは外した）。外観は 11/14 の動画の文字の無いコマ。商品の言葉は写真の袋と札に書いてあることだけ"
+}
