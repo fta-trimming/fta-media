@@ -82,8 +82,11 @@ def panel_end(lp, rp):
     fh = F(BK, 52); h = 'バリカン主体 vs ハサミだけ'; w = text_w(d, h, fh); d.text(((big.width-w)//2, 215), h, font=fh, fill=BROWN)
     cw = (big.width-80-22)//2; ch = int(cw*1.45); y0 = 340
     for i, (p, lb) in enumerate(zip([lp, rp], ['バリカン主体', 'ハサミだけ'])):
-        im = Image.open(p).convert('RGB'); hh = int(im.width*ch/cw); cy = (500, 400)[i]
-        top = max(0, min(im.height-hh, cy-hh//2)); im = im.crop((0, top, im.width, top+hh)).resize((cw, ch), Image.LANCZOS)  # つぶさずに切りぬく
+        # 12/16 13:45 藤原さん「最後の比較の画像が位置が真ん中じゃ無い」→ 元の動画から、足をまん中に同じ大きさで切りぬく
+        src, t, cx, cy = (('L', 132.0, 195, 440), ('R', 191.0, 405, 475))[i]
+        cap = cv2.VideoCapture(V[src]); cap.set(cv2.CAP_PROP_POS_FRAMES, int(round(t*30))); ok, fr = cap.read()
+        cw0 = 420; ch0 = int(cw0*ch/cw); x0 = max(0, min(720-cw0, cx-cw0//2)); y0c = max(0, min(1280-ch0, cy-ch0//2))
+        im = Image.fromarray(cv2.cvtColor(fr[y0c:y0c+ch0, x0:x0+cw0], cv2.COLOR_BGR2RGB)).resize((cw, ch), Image.LANCZOS)
         mask = Image.new('L', (cw, ch), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw, ch), 18, fill=255)
         x = 40+i*(cw+22); big.paste(im, (x, y0), mask)
         fl = F(BK, 30); lw = text_w(d, lb, fl)+40
@@ -101,7 +104,10 @@ def panel_end(lp, rp):
     d.rounded_rectangle((bx, y, bx+bw, y+100), 18, fill=WHITE)
     d.rounded_rectangle((bx+18, y+22, bx+74, y+78), 14, fill=(214, 41, 118)); d.rounded_rectangle((bx+30, y+34, bx+62, y+66), 9, outline=WHITE, width=4); d.ellipse((bx+38, y+42, bx+54, y+58), outline=WHITE, width=4)
     d.text((bx+92, y+12), t1, font=fb, fill=BROWN); d.text((bx+92, y+52), t2, font=F(BK, 28), fill=(214, 41, 118))
-    return big.resize((W, H), Image.LANCZOS)
+    # 画面の上下まん中にそろえる
+    top_, bot_ = 70, y+100; off = (big.height - bot_ - top_)//2
+    nb = Image.new('RGB', big.size, CREAM); nb.paste(big.crop((0, 0, big.width, bot_+10)), (0, off))
+    return nb.resize((W, H), Image.LANCZOS)
 
 # (種類, 左(開始,終わり,速さ,x,y), 右(…), 工程, 左のひとこと, 右のひとこと, 声)
 SC = [
