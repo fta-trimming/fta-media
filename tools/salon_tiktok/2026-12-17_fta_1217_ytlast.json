@@ -1,0 +1,62 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-17_1217_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "聞いてから案内すると、安心して予約できます",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/booking.png",
+    "zoom": 0
+   },
+   "voice": "聞いてから案内すると、安心して予約できます。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "biz",
+  "cat": "new",
+  "kw": "返事",
+  "word": "ヒアリング",
+  "head": "初めての問い合わせには、いきなり料金・空き日ではなく、安心の一言とヒアリングから返す。",
+  "gift": [
+   "henji_kit_v3",
+   "初めての問い合わせ 返事の見本"
+  ],
+  "footage": [
+   "v-mimi-front.mp4",
+   0.3,
+   "仕上がったトイプードルが正面を向いている（OLLIE MAGIC のホームページ用の動画）"
+  ]
+ },
+ "numTotal": 5
+}
