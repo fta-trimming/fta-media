@@ -21,16 +21,17 @@ rows=[('①','後ろ','上側を整える','座骨端（ざこったん＝お尻
       ('②','後ろ','内側を丸く','毛を手前にかき出し、真ん中から飛節へ','反対側も同じように'),
       ('③','横','アンダーライン','目線を下げ、アンダーが見える位置で切る','後肢から前胸へ1本のライン'),
       ('④','前肢','およそ45度','足を持ち、足先から肘へ広がるように','後肢と太さをそろえる'),
-      ('⑤','前胸','いちばん高く','胸の骨のいちばん前をいちばん高くする','アンダーまでつなげる')]
-y=460; rh=500
+      ('⑤','前胸','境を決める','耳から前肢を結んだところを境にする','反対側も同じ位置から'),
+      ('⑥','前胸','いちばん高く','胸の骨のいちばん前をいちばん高くする','アンダーまでつなげる')]
+y=430; rh=470
 for no,pl,what,how,pt in rows:
     d.rounded_rectangle((120,y,W-120,y+rh-40),40,fill=WHITE)
     d.ellipse((160,y+60,320,y+220),fill=YEL); d.text((240-tw(d,no,F(BK,100))//2,y+70),no,font=F(BK,100),fill=BROWN)
-    d.text((170,y+260),pl,font=F(BK,70),fill=BROWN)
+    d.text((170,y+245),pl,font=F(BK,64),fill=BROWN)
     d.text((400,y+50),what,font=F(BK,80),fill=BROWN)
-    d.text((400,y+175),how,font=F(MD,50),fill=GREY)
-    d.rounded_rectangle((400,y+275,400+tw(d,'POINT  '+pt,F(BD,52))+60,y+365),30,fill=(252,244,214))
-    d.text((430,y+285),'POINT  '+pt,font=F(BD,52),fill=BROWN)
+    d.text((400,y+165),how,font=F(MD,50),fill=GREY)
+    d.rounded_rectangle((400,y+255,400+tw(d,'POINT  '+pt,F(BD,52))+60,y+345),30,fill=(252,244,214))
+    d.text((430,y+265),'POINT  '+pt,font=F(BD,52),fill=BROWN)
     y+=rh
 foot(d,'1/2')
 p2=Image.new('RGB',(W,H),CREAM); d=ImageDraw.Draw(p2)
