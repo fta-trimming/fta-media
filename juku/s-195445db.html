@@ -113,9 +113,18 @@ h2 em{font-style:normal;color:var(--gold2)}
 .price td:last-child{text-align:right;font-weight:700}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
 .sem .note{color:#cdbfae}
+.shop{position:relative;margin:30px 16px 0;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#fff8e6,#f6e7c4);border:2px solid var(--gold2);box-shadow:0 10px 26px rgba(35,26,23,.15);padding:30px 20px 24px;text-align:center}
+.shop .open{display:inline-block;background:linear-gradient(90deg,#d9592a,#e9932f);color:#fff;font-weight:900;font-size:13px;letter-spacing:.1em;padding:4px 16px;border-radius:999px}
+.shop h2{margin:10px 0 6px;font-size:28px}
+.shop .soon{font-size:30px;font-weight:900;color:#d9592a;line-height:1.2}
+.shop p{font-size:14px;color:var(--ink2)}
+.juku{margin:26px 16px 0;border-radius:18px;background:var(--ink);color:#fff;padding:24px 20px;text-align:center;border:1.5px solid var(--gold2)}
+.juku .tag{display:inline-block;font-size:12px;font-weight:900;color:var(--ink);background:var(--goldL);border-radius:4px;padding:2px 10px}
+.juku h3{font-size:21px;margin:10px 0 6px;line-height:1.5}
+.juku p{font-size:13px;color:#e8dccb}
 /* profile */
 .prof{display:flex;gap:14px;align-items:center}
-.prof .mk{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--goldL);display:grid;place-items:center;font-weight:900;font-size:20px;border:2px solid var(--gold2)}
+.prof .mk{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--gold2)}.prof .mk img{width:100%;height:100%;object-fit:cover;display:block}
 .prof b{font-size:18px}
 .prof ul{list-style:none;font-size:13px;color:var(--sub)}
 .word{text-align:center;margin-top:14px;font-size:22px;font-weight:900}
@@ -143,7 +152,7 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:26px 16px 10px}
   <h1 class="mincho"><span class="gold-t">セミナー動画 2本</span><small>カットも、お店づくりも。まるごとお届け</small></h1>
   <div class="medals">
     <div class="medal"><i>カット</i><b>60分</b><span>アタッチメント<br>セミナー</span></div>
-    <div class="medal g"><i>経営</i><b>まるごと</b><span>生産性向上<br>セミナー</span></div>
+    <div class="medal g"><i>経営</i><b>90分</b><span>生産性向上<br>セミナー</span></div>
   </div>
   <p class="lead">誰がやっても、同じ仕上がりへ。<br>その仕組みが、お店のゆとりになります。</p>
   <video class="loop" src="cut_loop.mp4" poster="cut_loop.jpg" autoplay muted loop playsinline preload="metadata"></video>
@@ -196,7 +205,7 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:26px 16px 10px}
     <div class="head">
       <span class="pno">PRESENT 02｜経営</span>
       <h3 class="mincho">トリミングの生産性向上｜<br>アタッチメントで仕組み化戦略</h3>
-      <div class="meta">FTA経営セミナー（2026.11.24）のフル動画</div>
+      <div class="meta">90分のフル動画｜FTA経営セミナー（2026.11.24）</div>
     </div>
     <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/AZc0Bcnc718?rel=0" title="FTA経営セミナー トリミングの生産性向上" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
     <ul>
@@ -286,12 +295,28 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:26px 16px 10px}
   <p class="note" style="text-align:center;margin-top:14px">日程・内容・費用のご相談からで大丈夫です。</p>
 </div>
 
+
+<div class="shop" id="shop">
+  <span class="open">GRAND OPEN</span>
+  <h2 class="mincho">F grooming SHOP</h2>
+  <div class="soon">2027年1月 オープン</div>
+  <p style="margin-top:10px">トリマーさんとサロンのためのお店です。<br>セミナーでお伝えしている考え方を、<br>お店ですぐ使える形にしてお届けします。</p>
+  <a class="cta" href="https://f-grooming-shop.com/" target="_blank" rel="noopener">F grooming SHOP を見る<span class="badge">1月<br>OPEN</span></a>
+  <p class="note">オープンのお知らせは、このLINEでいちばん先にお送りします。</p>
+</div>
+
+<div class="juku">
+  <span class="tag">COMING SOON</span>
+  <h3 class="mincho">カットと経営を学ぶ<br>「藤原アタッチメント塾」<br>開講準備中</h3>
+  <p>動画の続きを、もっとくわしく。<br>開講のお知らせも、このLINEでお届けします。</p>
+</div>
+
 <section id="profile">
   <span class="eyebrow">PROFILE</span>
   <h2>講師</h2>
   <div class="card">
     <div class="prof">
-      <div class="mk mincho">藤原</div>
+      <div class="mk"><img src="icon_fta.png" alt="藤原とりみんぐ堂"></div>
       <div><b>藤原 直英</b>
         <ul><li>JKC A級トリマー</li><li>トリミングコンテスト審査員</li><li>FTA 代表</li><li>Dog salon OLLIE MAGIC オーナー</li></ul>
       </div>
