@@ -9,13 +9,21 @@
 :root{--brown:#231a17;--brown2:#3a271d;--yellow:#f6d77a;--cream:#f3ede3;--ink:#2a1b14;--sub:#6b5a4f}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--cream);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
-.top{background:var(--brown);color:#fff;padding:28px 20px 34px;text-align:center}
-.brand{display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--yellow);border:1px solid rgba(246,215,122,.55);border-radius:999px;padding:4px 14px;margin-bottom:18px}
-.gift{font-size:15px;font-weight:700;color:var(--yellow);margin-bottom:6px}
-h1{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;font-weight:900;font-size:27px;line-height:1.45}
-h1 small{display:block;font-size:17px;font-weight:700;margin-top:8px;color:#efe6d8}
+.top{background:radial-gradient(ellipse at 50% 20%,#4a3326 0%,#2a1b14 60%,#1a120f 100%);color:#fff;padding:26px 18px 40px;text-align:center;position:relative}
+.top:before{content:"";position:absolute;inset:10px;border:2px solid #c9973a;border-radius:18px;pointer-events:none}
+.brand{display:block;font-size:13px;letter-spacing:.2em;color:#f3ede3;margin:6px 0 14px;font-weight:700}
+.ribbon{display:inline-block;background:linear-gradient(180deg,#fbe7a6,#e9bf55 55%,#b8852c);color:#231a17;font-weight:900;font-size:18px;letter-spacing:.06em;padding:8px 26px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.gold{background:linear-gradient(180deg,#fff3c8 0%,#f6d77a 35%,#c9973a 70%,#f2d06b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;font-weight:900;font-size:30px;line-height:1.35;margin-top:16px}
+h1 .f{display:block;font-size:46px;margin-top:2px}
+h1 .f em{font-style:normal;font-size:22px;color:#f3ede3;margin-left:6px}
+h1 small{display:block;font-size:16px;font-weight:700;margin-top:10px;color:#efe6d8}
+.medal{position:absolute;right:12px;bottom:-60px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c8,#f6d77a 40%,#c9973a 80%,#a87526);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,255,255,.35);color:#231a17;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.medal b{font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif;font-size:40px;line-height:.95;font-weight:900}
+.medal b small{font-size:18px}
+.medal span{font-size:13px;font-weight:900}
 main{max-width:720px;margin:0 auto;padding:0 16px 40px}
-.loop{display:block;width:100%;max-width:330px;margin:-18px auto 0;border-radius:14px;box-shadow:0 10px 30px rgba(35,26,23,.25);background:#2a1b14}
+.loop{display:block;width:100%;max-width:330px;margin:18px auto 0;border-radius:14px;border:3px solid #e9bf55;box-shadow:0 10px 30px rgba(35,26,23,.25);background:#2a1b14}
 .loopcap{text-align:center;font-size:13px;color:var(--sub);margin-top:8px}
 .video{position:relative;margin:10px 0 0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(35,26,23,.25);aspect-ratio:16/9}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -23,7 +31,9 @@ main{max-width:720px;margin:0 auto;padding:0 16px 40px}
 .who .mark{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brown);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:20px}
 .who b{font-size:17px}
 .who p{font-size:13px;color:var(--sub)}
-h2{font-size:18px;margin:30px 0 12px;padding-left:12px;border-left:5px solid var(--yellow)}
+h2{font-size:18px;margin:30px 0 12px;padding-left:12px;border-left:5px solid #c9973a}
+.video{border:3px solid #e9bf55}
+.gbtn{display:block;text-align:center;background:linear-gradient(180deg,#fff0bd,#f6d77a 45%,#d6a640);color:#231a17;font-weight:900;text-decoration:none;border-radius:999px;padding:15px;margin-top:14px;font-size:17px;box-shadow:0 5px 0 #8f6420}
 ol{list-style:none;counter-reset:n}
 ol li{counter-increment:n;position:relative;background:#fff;border-radius:12px;padding:14px 14px 14px 56px;margin-bottom:10px;font-size:15px}
 ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:14px;top:13px;font-weight:900;color:var(--brown);background:var(--yellow);border-radius:8px;width:32px;height:28px;display:grid;place-items:center;font-size:14px}
@@ -32,7 +42,7 @@ ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:14p
 .gal .wide{grid-column:1/-1}
 .gal img{display:block;width:100%;height:auto}
 .gal figcaption{font-size:13px;font-weight:700;padding:8px 10px 10px}
-.word{background:var(--brown);color:#fff;border-radius:14px;padding:20px;text-align:center;margin-top:26px}
+.word{background:var(--brown);border:2px solid #c9973a;color:#fff;border-radius:14px;padding:20px;text-align:center;margin-top:26px}
 .word span{color:var(--yellow);font-weight:900;font-size:22px;display:block;font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif}
 .word p{font-size:13px;color:#e8dccb;margin-top:6px}
 .btn{display:block;text-align:center;background:#06c755;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:15px;margin-top:26px;font-size:16px}
@@ -43,14 +53,15 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 16px 30px}
 <body>
 <header class="top">
   <div class="brand">藤原アタッチメント塾</div>
-  <p class="gift">LINE登録のプレゼント</p>
-  <h1>アタッチメント・<br>グルーミング セミナー<small>誰がやっても、同じ仕上がりへ</small></h1>
+  <div class="ribbon">🎁 LINE登録プレゼント</div>
+  <h1>アタッチメントセミナー<span class="f"><span class="gold">フル動画</span><em>をお届け</em></span><small>誰がやっても、同じ仕上がりへ</small></h1>
+  <div class="medal"><b>60<small>分</small></b><span>まるごと</span></div>
 </header>
 <main>
   <video class="loop" src="cut_loop.mp4" poster="cut_loop.jpg" autoplay muted loop playsinline preload="metadata"></video>
   <p class="loopcap">場所ごとにミリ数を決めて、アタッチメントで刈る</p>
 
-  <h2>セミナー動画</h2>
+  <h2>セミナー動画（60分）</h2>
   <div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/FeG5IZp0NUs?rel=0" title="アタッチメント・グルーミング セミナー" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
   </div>
