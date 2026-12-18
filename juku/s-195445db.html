@@ -15,7 +15,9 @@ body{background:var(--cream);color:var(--ink);font-family:"Hiragino Sans","Noto 
 h1{font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif;font-weight:900;font-size:27px;line-height:1.45}
 h1 small{display:block;font-size:17px;font-weight:700;margin-top:8px;color:#efe6d8}
 main{max-width:720px;margin:0 auto;padding:0 16px 40px}
-.video{position:relative;margin:-18px 0 0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(35,26,23,.25);aspect-ratio:16/9}
+.loop{display:block;width:100%;max-width:330px;margin:-18px auto 0;border-radius:14px;box-shadow:0 10px 30px rgba(35,26,23,.25);background:#2a1b14}
+.loopcap{text-align:center;font-size:13px;color:var(--sub);margin-top:8px}
+.video{position:relative;margin:10px 0 0;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(35,26,23,.25);aspect-ratio:16/9}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .who{display:flex;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:16px;margin-top:22px}
 .who .mark{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brown);color:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:20px}
@@ -25,6 +27,11 @@ h2{font-size:18px;margin:30px 0 12px;padding-left:12px;border-left:5px solid var
 ol{list-style:none;counter-reset:n}
 ol li{counter-increment:n;position:relative;background:#fff;border-radius:12px;padding:14px 14px 14px 56px;margin-bottom:10px;font-size:15px}
 ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:14px;top:13px;font-weight:900;color:var(--brown);background:var(--yellow);border-radius:8px;width:32px;height:28px;display:grid;place-items:center;font-size:14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{background:#fff;border-radius:12px;overflow:hidden}
+.gal .wide{grid-column:1/-1}
+.gal img{display:block;width:100%;height:auto}
+.gal figcaption{font-size:13px;font-weight:700;padding:8px 10px 10px}
 .word{background:var(--brown);color:#fff;border-radius:14px;padding:20px;text-align:center;margin-top:26px}
 .word span{color:var(--yellow);font-weight:900;font-size:22px;display:block;font-family:"Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif}
 .word p{font-size:13px;color:#e8dccb;margin-top:6px}
@@ -40,6 +47,10 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 16px 30px}
   <h1>アタッチメント・<br>グルーミング セミナー<small>誰がやっても、同じ仕上がりへ</small></h1>
 </header>
 <main>
+  <video class="loop" src="cut_loop.mp4" poster="cut_loop.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  <p class="loopcap">場所ごとにミリ数を決めて、アタッチメントで刈る</p>
+
+  <h2>セミナー動画</h2>
   <div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/FeG5IZp0NUs?rel=0" title="アタッチメント・グルーミング セミナー" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
   </div>
@@ -47,6 +58,13 @@ footer{text-align:center;font-size:12px;color:var(--sub);padding:0 16px 30px}
   <div class="who">
     <div class="mark">藤原</div>
     <div><b>講師：藤原直英</b><p>JKC A級トリマー／FTA 代表／Dog salon OLLIE MAGIC オーナー</p></div>
+  </div>
+
+  <h2>アタッチメントで作る形</h2>
+  <div class="gal">
+    <figure class="wide"><img src="img1.jpg" alt="トイプードルの顔 刈る前・アタッチメント後・仕上げ" loading="lazy"><figcaption>トイプードルの顔：ミリ数を分けて、マッシュに</figcaption></figure>
+    <figure><img src="img2.jpg" alt="チワワの全身バリカン 毛流は頭から放射状" loading="lazy"><figcaption>チワワの全身：毛流は、頭から放射状</figcaption></figure>
+    <figure><img src="img3.jpg" alt="チワワの前肢 手根球は足の後ろ側" loading="lazy"><figcaption>チワワの前肢：手根球は、足の後ろ側</figcaption></figure>
   </div>
 
   <h2>見るときのヒント</h2>
