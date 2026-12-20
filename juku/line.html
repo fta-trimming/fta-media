@@ -21,6 +21,14 @@ h1{font-size:22px;margin:6px 0 4px;background:linear-gradient(90deg,#f6d77a,#c99
 .id{display:flex;gap:8px;align-items:center;margin:8px 0 4px}
 .id span{flex:1;background:#fff;color:#1d1b1c;font-weight:700;font-size:18px;padding:9px 12px;border-radius:8px}
 .id button{background:#e6c36a;color:#1d1b1c;border:0;font-weight:700;padding:11px 14px;border-radius:8px;font-size:14px}
+.tt{display:none;background:#fff;color:#1d1b1c;border-radius:14px;padding:18px 16px;margin-bottom:20px;text-align:left;font-size:15px;line-height:1.8;border-top:4px solid #c8102e}
+.tt h2{font-size:17px;color:#c8102e;margin-bottom:8px;text-align:center}
+.tt .step{background:#f6f1e6;border-radius:10px;padding:10px 12px;margin:8px 0}
+.tt .step b{color:#c8102e}
+.arrow{display:none;position:fixed;top:6px;right:10px;font-size:34px;color:#f6d77a;animation:b 1s infinite}
+@keyframes b{50%{transform:translateY(-6px)}}
+body.intt .tt,body.intt .arrow{display:block}
+body.intt .btn,body.intt .help{display:none}
 .qr{margin-top:20px;font-size:13px;color:#bbb}
 .qr img{width:150px;height:150px;background:#fff;padding:6px;border-radius:8px;margin-top:6px}
 </style>
@@ -32,6 +40,14 @@ h1{font-size:22px;margin:6px 0 4px;background:linear-gradient(90deg,#f6d77a,#c99
   <h1>藤原アタッチメント塾</h1>
   <p class="lead">JKC A級トリマー 藤原直英の公式LINEです。</p>
   <div class="gift">🎁 登録すると<br><b>アタッチメントセミナー フル動画（60分）</b><br>がすぐ届きます</div>
+  <div class="arrow">↗</div>
+  <div class="tt">
+    <h2>TikTokの中からは、LINEが開けません</h2>
+    <div class="step"><b>方法1</b>　右上の「…」を押して「ブラウザで開く」を選び、出てきた画面の緑のボタンを押してください。</div>
+    <div class="step"><b>方法2</b>　IDをコピーして、LINEアプリの「友だち追加」→「検索」→「ID」で探してください。
+      <div class="id"><span>@622delgk</span><button class="cp2" type="button">コピー</button></div>
+    </div>
+  </div>
   <a class="btn" href="https://lin.ee/9e08zge">LINEで友だち追加</a>
   <div class="help">
     <h2>ボタンで開かないときは</h2>
@@ -42,10 +58,12 @@ h1{font-size:22px;margin:6px 0 4px;background:linear-gradient(90deg,#f6d77a,#c99
   <div class="qr">パソコンで見ている方はQRコードで<br><img src="line_qr.png" alt="公式LINEのQRコード"></div>
 </div>
 <script>
-document.getElementById('cp').onclick=function(){var t='@622delgk',b=this;
+if(/BytedanceWebview|musical_ly|TikTok|trill|aweme/i.test(navigator.userAgent))document.body.classList.add('intt');
+function cpy(){var t='@622delgk',b=this;
 function ok(){b.textContent='コピーしました'}
 try{navigator.clipboard.writeText(t).then(ok,function(){fb()})}catch(e){fb()}
-function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}};
+function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}}
+document.querySelectorAll('#cp,.cp2').forEach(function(x){x.onclick=cpy});
 </script>
 </body>
 </html>
