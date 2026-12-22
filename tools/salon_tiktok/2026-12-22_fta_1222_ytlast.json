@@ -1,0 +1,53 @@
+{
+ "tts": "/tmp/claude-0/-home-claude-fta-media/7aa75f92-9b65-5a93-bf42-55ed8cf606b9/scratchpad/repo/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  720,
+  1280
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-22_1222_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "新規の次は、2回目につなぐ",
+   "bg": {
+    "kind": "image",
+    "file": "/tmp/claude-0/-home-claude-fta-media/7aa75f92-9b65-5a93-bf42-55ed8cf606b9/scratchpad/repo/tools/salon_tiktok/bg_theme/booking.png",
+    "zoom": 0
+   },
+   "voice": "新規の次は、2回目につなぎます。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "reel",
+  "cat": "new",
+  "kw": "流れ",
+  "word": "導線",
+  "head": "新規の次は、2回目につなぐ。"
+ },
+ "numTotal": 5
+}
