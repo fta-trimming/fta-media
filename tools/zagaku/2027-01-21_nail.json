@@ -1,0 +1,65 @@
+{
+ "out": "/home/claude/fta-media/cut/zagaku/2027-01-21.mp4",
+ "title": "トイプードルの爪｜嫌がる原因は爪切りだけじゃない",
+ "brand": "@naohide_fujiwara",
+ "voiceName": "aoyama",
+ "speed": 1.15,
+ "scenes": [
+  {
+   "kind": "illus",
+   "cap": "爪切りを<br><span class='y'>嫌がるのはなぜ？</span>",
+   "voice": "爪切りを、嫌がるのは、爪切りが、嫌いだから、でしょうか。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(420 470) scale(1.3)'><path d='M-150 -330 L40 -330 L60 -60 Q70 10 20 40 L-170 40 Q-200 0 -180 -80z' fill='#e3a56c'/><circle cx='60' cy='-20' r='36' fill='#e3a56c'/><circle cx='37' cy='-2' r='36' fill='#e3a56c'/><circle cx='-23' cy='9' r='36' fill='#e3a56c'/><circle cx='-97' cy='9' r='36' fill='#e3a56c'/><circle cx='-157' cy='-2' r='36' fill='#e3a56c'/><circle cx='-180' cy='-20' r='36' fill='#e3a56c'/><circle cx='-157' cy='-38' r='36' fill='#e3a56c'/><circle cx='-97' cy='-49' r='36' fill='#e3a56c'/><circle cx='-23' cy='-49' r='36' fill='#e3a56c'/><circle cx='37' cy='-38' r='36' fill='#e3a56c'/><path d='M-150 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><path d='M-90 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><path d='M-30 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><ellipse cx='-70' cy='52' rx='110' ry='30' fill='#4a3b36'/><path d='M20 0 Q95 -5 120 50 Q90 30 30 40z' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><line x1='-260' y1='90' x2='260' y2='90' stroke='#9b8b78' stroke-width='8' stroke-linecap='round' stroke-dasharray=''/></g><polygon points='608,146 652,146 600,194' fill='#fff' stroke='#2b1d16' stroke-width='5'/><rect x='560' y='40' width='310' height='110' rx='34' fill='#fff' stroke='#2b1d16' stroke-width='5'/><rect x='611' y='141' width='38' height='10' fill='#fff'/><text x='715.0' y='110.84' font-size='44' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>いやだ…</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "原因は<br><span class='y'>4つ</span>",
+   "voice": "原因は、4つ。慣れていない、トリマーの作業。道具の劣化。ワンコとの、いしそつう。そして、保定です。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='30' y='30' width='405' height='400' rx='18' fill='#fff' stroke='#c9a86a' stroke-width='5'/><circle cx='232' cy='170' r='80' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><text x='232' y='200' font-size='90' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>？</text><text x='232.5' y='404' font-size='38' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>慣れない作業</text><rect x='465' y='30' width='405' height='400' rx='18' fill='#fff' stroke='#c9a86a' stroke-width='5'/><g transform='translate(640 180) rotate(0) scale(0.9)'><path d='M0 0 L180 -40 L190 -20 L10 25z' fill='#b9c2ca' stroke='#2b1d16' stroke-width='5'/><path d='M0 25 L180 70 L170 90 L-5 45z' fill='#8f9aa5' stroke='#2b1d16' stroke-width='5'/><circle cx='-30' cy='28' r='46' fill='none' stroke='#2b1d16' stroke-width='12'/><circle cx='-30' cy='28' r='18' fill='#d99a00'/></g><g transform='translate(790 170) scale(0.7)'><polygon points='22,0 41,17 16,16 17,41 0,22 -17,41 -16,16 -41,17 -22,0 -41,-17 -16,-16 -17,-41 -0,-22 17,-41 16,-16 41,-17' fill='#ffd0c8' stroke='#d9402f' stroke-width='5'/></g><text x='667.5' y='404' font-size='38' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>道具の劣化</text><rect x='30' y='460' width='405' height='400' rx='18' fill='#fff' stroke='#c9a86a' stroke-width='5'/><polygon points='128,626 172,626 120,674' fill='#fff' stroke='#2b1d16' stroke-width='5'/><rect x='80' y='520' width='300' height='110' rx='34' fill='#fff' stroke='#2b1d16' stroke-width='5'/><rect x='131' y='621' width='38' height='10' fill='#fff'/><text x='230.0' y='593.0' font-size='50' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>……</text><text x='232.5' y='834' font-size='38' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>意思疎通</text><rect x='465' y='460' width='405' height='400' rx='18' fill='#fff' stroke='#c9a86a' stroke-width='5'/><g transform='translate(668 620) scale(0.8)'><rect x='-130' y='-40' width='260' height='80' rx='40' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='-120' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='-58' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='4' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='66' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/></g><text x='667.5' y='834' font-size='38' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>保定</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "刃が切れないと<br><span class='y'>押しつぶす</span>",
+   "voice": "刃が、切れないと、爪を、押しつぶして、切ることになります。劣化した刃は、すぐに、替えます。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(330 330) rotate(0) scale(1.4)'><path d='M0 0 L180 -40 L190 -20 L10 25z' fill='#b9c2ca' stroke='#2b1d16' stroke-width='5'/><path d='M0 25 L180 70 L170 90 L-5 45z' fill='#8f9aa5' stroke='#2b1d16' stroke-width='5'/><circle cx='-30' cy='28' r='46' fill='none' stroke='#2b1d16' stroke-width='12'/><circle cx='-30' cy='28' r='18' fill='#d99a00'/></g><g transform='translate(600 300) scale(1.2)'><polygon points='22,0 41,17 16,16 17,41 0,22 -17,41 -16,16 -41,17 -22,0 -41,-17 -16,-16 -17,-41 -0,-22 17,-41 16,-16 41,-17' fill='#ffd0c8' stroke='#d9402f' stroke-width='5'/></g><text x='450' y='680' font-size='50' font-weight='900' fill='#a8740a' text-anchor='middle' font-family='Noto Sans CJK JP'>劣化した刃は、すぐ替える</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "つい力が入ると<br><span class='y'>痛い保定に</span>",
+   "voice": "爪切りに、気を取られると、つい、力が入ります。重心が、ずれていないかも、意識します。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 330) scale(1.3)'><rect x='-130' y='-40' width='260' height='80' rx='40' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='-120' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='-58' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='4' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/><rect x='66' y='20' width='54' height='90' rx='26' fill='#f1c7a5' stroke='#b07a55' stroke-width='5'/></g><path d='M250 180 q20 -30 0 -60' fill='none' stroke='#d9402f' stroke-width='9' stroke-linecap='round'/><path d='M450 180 q20 -30 0 -60' fill='none' stroke='#d9402f' stroke-width='9' stroke-linecap='round'/><path d='M650 180 q20 -30 0 -60' fill='none' stroke='#d9402f' stroke-width='9' stroke-linecap='round'/><text x='450' y='680' font-size='46' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>力が入っていないか、意識する</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "慣れないうちは<br><span class='y'>慣れた子から</span>",
+   "voice": "慣れていない、トリマーは、爪切りに、慣れている、ワンコから、作業します。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 360) scale(1.0)'><path d='M-150 -330 L40 -330 L60 -60 Q70 10 20 40 L-170 40 Q-200 0 -180 -80z' fill='#e3a56c'/><circle cx='60' cy='-20' r='36' fill='#e3a56c'/><circle cx='37' cy='-2' r='36' fill='#e3a56c'/><circle cx='-23' cy='9' r='36' fill='#e3a56c'/><circle cx='-97' cy='9' r='36' fill='#e3a56c'/><circle cx='-157' cy='-2' r='36' fill='#e3a56c'/><circle cx='-180' cy='-20' r='36' fill='#e3a56c'/><circle cx='-157' cy='-38' r='36' fill='#e3a56c'/><circle cx='-97' cy='-49' r='36' fill='#e3a56c'/><circle cx='-23' cy='-49' r='36' fill='#e3a56c'/><circle cx='37' cy='-38' r='36' fill='#e3a56c'/><path d='M-150 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><path d='M-90 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><path d='M-30 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><ellipse cx='-70' cy='52' rx='110' ry='30' fill='#4a3b36'/><path d='M20 0 Q95 -5 120 50 Q90 30 30 40z' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><line x1='-260' y1='90' x2='260' y2='90' stroke='#9b8b78' stroke-width='8' stroke-linecap='round' stroke-dasharray=''/></g><text x='450' y='680' font-size='50' font-weight='900' fill='#a8740a' text-anchor='middle' font-family='Noto Sans CJK JP'>爪切りに慣れたワンコから</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "切る前と後まで<br><span class='y'>考えて切る</span>",
+   "voice": "切ることだけではなく、切る前、切った後、ワンコの気持ち、飼い主様の、満足度まで、考えると、爪切りの質が、上がります。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='80' y='90' width='360' height='200' rx='20' fill='#fff7dc' stroke='#d99a00' stroke-width='6'/><text x='260' y='210' font-size='40' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>切る前</text><rect x='460' y='90' width='360' height='200' rx='20' fill='#fff7dc' stroke='#d99a00' stroke-width='6'/><text x='640' y='210' font-size='40' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>切った後</text><rect x='80' y='320' width='360' height='200' rx='20' fill='#fff7dc' stroke='#d99a00' stroke-width='6'/><text x='260' y='440' font-size='40' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>ワンコの気持ち</text><rect x='460' y='320' width='360' height='200' rx='20' fill='#fff7dc' stroke='#d99a00' stroke-width='6'/><text x='640' y='440' font-size='40' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>飼い主様の満足度</text><text x='450' y='640' font-size='56' font-weight='900' fill='#a8740a' text-anchor='middle' font-family='Noto Sans CJK JP'>爪切りの「質」が上がる</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "保存して<br><span class='y'>次の爪切りの前に</span>",
+   "voice": "保存して、次の爪切りの前に、見返してね。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='310' y='170' width='280' height='280' rx='22' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='365' y='170' width='170' height='110' rx='6' fill='#cfd5da' stroke='none' stroke-width='0'/><rect x='470' y='186' width='40' height='78' rx='4' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='355' y='320' width='190' height='130' rx='6' fill='#fff' stroke='none' stroke-width='0'/><text x='450' y='580' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>フォローは @naohide_fujiwara</text><text x='450' y='650' font-size='34' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>次の爪切りの前に見返してね</text></svg>",
+   "min": 3.0,
+   "pad": 0.5
+  }
+ ]
+}

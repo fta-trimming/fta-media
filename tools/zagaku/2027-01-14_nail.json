@@ -1,0 +1,57 @@
+{
+ "out": "/home/claude/fta-media/cut/zagaku/2027-01-14.mp4",
+ "title": "トイプードルの爪｜クイックを切ると痛い理由",
+ "brand": "@naohide_fujiwara",
+ "voiceName": "aoyama",
+ "speed": 1.15,
+ "scenes": [
+  {
+   "kind": "illus",
+   "cap": "爪切りで<br><span class='y'>血が出た…</span>",
+   "voice": "爪切りで、血が出てしまった。爪の中には、何が、あるのでしょう。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(420 470) scale(1.3)'><path d='M-150 -330 L40 -330 L60 -60 Q70 10 20 40 L-170 40 Q-200 0 -180 -80z' fill='#e3a56c'/><circle cx='60' cy='-20' r='36' fill='#e3a56c'/><circle cx='37' cy='-2' r='36' fill='#e3a56c'/><circle cx='-23' cy='9' r='36' fill='#e3a56c'/><circle cx='-97' cy='9' r='36' fill='#e3a56c'/><circle cx='-157' cy='-2' r='36' fill='#e3a56c'/><circle cx='-180' cy='-20' r='36' fill='#e3a56c'/><circle cx='-157' cy='-38' r='36' fill='#e3a56c'/><circle cx='-97' cy='-49' r='36' fill='#e3a56c'/><circle cx='-23' cy='-49' r='36' fill='#e3a56c'/><circle cx='37' cy='-38' r='36' fill='#e3a56c'/><path d='M-150 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><path d='M-90 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><path d='M-30 30 q30 -40 60 0' fill='none' stroke='#cf8c52' stroke-width='6' stroke-linecap='round'/><ellipse cx='-70' cy='52' rx='110' ry='30' fill='#4a3b36'/><path d='M20 0 Q70 -2 88 22 L84 44 Q60 36 30 40z' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><line x1='-260' y1='90' x2='260' y2='90' stroke='#9b8b78' stroke-width='8' stroke-linecap='round' stroke-dasharray=''/></g><circle cx='545' cy='520' r='18' fill='#d9402f'/><path d='M545 540 q-12 30 0 44 q12 -14 0 -44z' fill='#d9402f'/><polygon points='608,146 652,146 600,194' fill='#fff' stroke='#d9402f' stroke-width='5'/><rect x='560' y='40' width='310' height='110' rx='34' fill='#fff' stroke='#d9402f' stroke-width='5'/><rect x='611' y='141' width='38' height='10' fill='#fff'/><text x='715.0' y='110.84' font-size='44' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>痛い！</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "爪の中には<br><span class='y'>クイック</span>",
+   "voice": "爪の中には、クイック、つまり、神経と、血管の、通り道が、あります。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(-20 150) scale(1.0)'><path d='M20 170 C120 120 250 120 330 170 L345 330 C250 380 120 380 20 350 Z' fill='#f3e3d3' stroke='#d9bfa6' stroke-width='4'/><ellipse cx='170' cy='390' rx='150' ry='55' fill='#4a3b36'/><path d='M300 150 C470 120 640 170 760 300 C830 380 860 470 850 560 C820 470 760 400 690 370 C600 330 470 320 330 330 Z' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><path d='M150 215 C240 200 330 205 410 225 C450 238 470 250 470 262 C460 275 420 285 360 290 C280 295 210 292 150 285 Z' fill='#e6e6ea' stroke='#a7a7b0' stroke-width='4'/><path d='M330 200 C450 190 560 215 630 280 C655 305 662 330 648 340 C600 325 520 312 440 305 C390 300 350 298 330 296 Z' fill='#e8737a' stroke='#c94b55' stroke-width='4'/><path d='M345 230 C450 225 540 245 620 300' stroke='#9c1f2e' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M345 262 C450 262 540 280 625 318' stroke='#f6d77a' stroke-width='4' fill='none' stroke-dasharray='10 8' stroke-linecap='round'/><line x1='560' y1='255' x2='610' y2='90' stroke='#c94b55' stroke-width='4' stroke-linecap='round' stroke-dasharray=''/><circle cx='560' cy='255' r='8' fill='#c94b55'/><text x='640' y='70' font-size='44' font-weight='900' fill='#c94b55' text-anchor='middle' font-family='Noto Sans CJK JP'>クイック</text><text x='640' y='118' font-size='32' font-weight='900' fill='#c94b55' text-anchor='middle' font-family='Noto Sans CJK JP'>（血管と神経）</text><line x1='790' y1='380' x2='820' y2='250' stroke='#8a7f6c' stroke-width='4' stroke-linecap='round' stroke-dasharray=''/><circle cx='790' cy='380' r='8' fill='#8a7f6c'/><text x='820' y='230' font-size='44' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>爪</text><line x1='260' y1='250' x2='230' y2='480' stroke='#7d7d88' stroke-width='4' stroke-linecap='round' stroke-dasharray=''/><circle cx='260' cy='250' r='8' fill='#7d7d88'/><text x='200' y='530' font-size='44' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>末節骨</text></g></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "末節骨は<br><span class='y'>人で言う指先</span>",
+   "voice": "クイックは、爪と、まっせつこつの、あいだにあります。まっせつこつは、人で言う、指先の骨です。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(-20 40) scale(0.9)'><path d='M20 170 C120 120 250 120 330 170 L345 330 C250 380 120 380 20 350 Z' fill='#f3e3d3' stroke='#d9bfa6' stroke-width='4'/><ellipse cx='170' cy='390' rx='150' ry='55' fill='#4a3b36'/><path d='M300 150 C470 120 640 170 760 300 C830 380 860 470 850 560 C820 470 760 400 690 370 C600 330 470 320 330 330 Z' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><path d='M150 215 C240 200 330 205 410 225 C450 238 470 250 470 262 C460 275 420 285 360 290 C280 295 210 292 150 285 Z' fill='#e6e6ea' stroke='#a7a7b0' stroke-width='4'/><path d='M330 200 C450 190 560 215 630 280 C655 305 662 330 648 340 C600 325 520 312 440 305 C390 300 350 298 330 296 Z' fill='#e8737a' stroke='#c94b55' stroke-width='4'/><path d='M345 230 C450 225 540 245 620 300' stroke='#9c1f2e' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M345 262 C450 262 540 280 625 318' stroke='#f6d77a' stroke-width='4' fill='none' stroke-dasharray='10 8' stroke-linecap='round'/></g><rect x='90' y='640' width='720' height='150' rx='24' fill='#fff7dc' stroke='#d99a00' stroke-width='6'/><text x='450' y='708' font-size='54' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>末節骨（まっせつこつ）</text><text x='450' y='766' font-size='36' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>＝人で言う指先の骨</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "皮膚で言うと<br><span class='y'>爪は角質層</span>",
+   "voice": "皮膚で例えると、しんぴそうの上の、かくしつそうが、爪になっています。クイックは、しんぴそうの部分です。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='110' y='120' width='680' height='140' rx='20' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><text x='450' y='205' font-size='44' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>角質層（かくしつそう）＝爪</text><rect x='110' y='290' width='680' height='160' rx='20' fill='#f6c6c8' stroke='#c94b55' stroke-width='5'/><text x='450' y='385' font-size='44' font-weight='900' fill='#c94b55' text-anchor='middle' font-family='Noto Sans CJK JP'>真皮層（しんぴそう）＝クイック</text><text x='450' y='620' font-size='48' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>神経と血管が通っている</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "切ってしまうと<br><span class='y'>激痛と出血</span>",
+   "voice": "クイックを、切ってしまうと、激痛と、出血を、ともないます。どこまで伸びているかを、知ってから、切ります。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(-20 80) scale(0.9)'><path d='M20 170 C120 120 250 120 330 170 L345 330 C250 380 120 380 20 350 Z' fill='#f3e3d3' stroke='#d9bfa6' stroke-width='4'/><ellipse cx='170' cy='390' rx='150' ry='55' fill='#4a3b36'/><path d='M300 150 C470 120 640 170 760 300 C830 380 860 470 850 560 C820 470 760 400 690 370 C600 330 470 320 330 330 Z' fill='#f4efe6' stroke='#b8ad9a' stroke-width='5'/><path d='M150 215 C240 200 330 205 410 225 C450 238 470 250 470 262 C460 275 420 285 360 290 C280 295 210 292 150 285 Z' fill='#e6e6ea' stroke='#a7a7b0' stroke-width='4'/><path d='M330 200 C450 190 560 215 630 280 C655 305 662 330 648 340 C600 325 520 312 440 305 C390 300 350 298 330 296 Z' fill='#e8737a' stroke='#c94b55' stroke-width='4'/><path d='M345 230 C450 225 540 245 620 300' stroke='#9c1f2e' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M345 262 C450 262 540 280 625 318' stroke='#f6d77a' stroke-width='4' fill='none' stroke-dasharray='10 8' stroke-linecap='round'/><line x1='560' y1='255' x2='610' y2='90' stroke='#c94b55' stroke-width='4' stroke-linecap='round' stroke-dasharray=''/><circle cx='560' cy='255' r='8' fill='#c94b55'/><text x='640' y='70' font-size='44' font-weight='900' fill='#c94b55' text-anchor='middle' font-family='Noto Sans CJK JP'>クイック</text><text x='640' y='118' font-size='32' font-weight='900' fill='#c94b55' text-anchor='middle' font-family='Noto Sans CJK JP'>（血管と神経）</text><line x1='790' y1='380' x2='820' y2='250' stroke='#8a7f6c' stroke-width='4' stroke-linecap='round' stroke-dasharray=''/><circle cx='790' cy='380' r='8' fill='#8a7f6c'/><text x='820' y='230' font-size='44' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>爪</text><line x1='260' y1='250' x2='230' y2='480' stroke='#7d7d88' stroke-width='4' stroke-linecap='round' stroke-dasharray=''/><circle cx='260' cy='250' r='8' fill='#7d7d88'/><text x='200' y='530' font-size='44' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>末節骨</text></g><line x1='560' y1='170' x2='560' y2='560' stroke='#d9402f' stroke-width='12' stroke-linecap='round' stroke-dasharray='24 18'/><text x='560' y='640' font-size='48' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>ここまで切らない</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "保存して<br><span class='y'>次の爪切りの前に</span>",
+   "voice": "保存して、次の爪切りの前に、見返してね。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='310' y='170' width='280' height='280' rx='22' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='365' y='170' width='170' height='110' rx='6' fill='#cfd5da' stroke='none' stroke-width='0'/><rect x='470' y='186' width='40' height='78' rx='4' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='355' y='320' width='190' height='130' rx='6' fill='#fff' stroke='none' stroke-width='0'/><text x='450' y='580' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>フォローは @naohide_fujiwara</text><text x='450' y='650' font-size='34' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>次の爪切りの前に見返してね</text></svg>",
+   "min": 3.0,
+   "pad": 0.5
+  }
+ ]
+}
