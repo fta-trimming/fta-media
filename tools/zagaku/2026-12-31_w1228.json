@@ -1,0 +1,57 @@
+{
+ "out": "/home/claude/fta-media/cut/zagaku/2026-12-31.mp4",
+ "title": "トイプードルの前肢｜手直しは、毛が落ちる下で出る",
+ "brand": "@naohide_fujiwara",
+ "voiceName": "aoyama",
+ "speed": 1.15,
+ "scenes": [
+  {
+   "kind": "illus",
+   "cap": "仕上げたのに<br><span class='y'>あとから手直し</span>",
+   "voice": "トイプードルの前肢。仕上げたのに、あとから、手直しが出ていませんか。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 170) scale(1.15)'><path d='M-80 0 Q-90 220 -95 380 L95 380 Q90 220 80 0z' fill='#e3a56c'/><ellipse cx='0' cy='392' rx='105' ry='30' fill='#cf8c52'/><path d='M-90 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M-60 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M-30 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M0 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M30 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M60 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M90 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/></g><polygon points='608,166 652,166 600,214' fill='#fff' stroke='#d9402f' stroke-width='5'/><rect x='560' y='60' width='300' height='110' rx='34' fill='#fff' stroke='#d9402f' stroke-width='5'/><rect x='611' y='161' width='38' height='10' fill='#fff'/><text x='710.0' y='132.28' font-size='48' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>また？</text><text x='450' y='820' font-size='44' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>下の毛が、あとから飛び出す</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "手直しが出るのは<br><span class='y'>毛が落ちる下の部分</span>",
+   "voice": "手直しが出やすいのは、毛が落ちやすい、下の部分です。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 150) scale(1.15)'><path d='M-80 0 Q-90 220 -95 380 L95 380 Q90 220 80 0z' fill='#e3a56c'/><ellipse cx='0' cy='392' rx='105' ry='30' fill='#cf8c52'/><path d='M-90 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M-60 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M-30 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M0 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M30 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M60 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M90 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/></g><rect x='250' y='520' width='400' height='150' rx='20' fill='none' stroke='#d9402f' stroke-width='8'/><text x='450' y='800' font-size='48' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>ここで出やすい</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "コームで<br><span class='y'>引き出せていない</span>",
+   "voice": "コームで、うまく毛を引き出せていないと、落ちてくる部分で、毛が揃いきりません。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='40' y='60' width='400' height='700' rx='20' fill='#fbe9e6' stroke='#d9402f' stroke-width='6'/><text x='240' y='130' font-size='40' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>引き出せていない</text><g transform='translate(240 200) scale(0.85)'><path d='M-80 0 Q-90 220 -95 380 L95 380 Q90 220 80 0z' fill='#e3a56c'/><ellipse cx='0' cy='392' rx='105' ry='30' fill='#cf8c52'/><path d='M-90 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M-60 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M-30 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M0 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M30 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M60 345 l-10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/><path d='M90 330 l10 60' stroke='#9a5f35' stroke-width='9' stroke-linecap='round'/></g><rect x='460' y='60' width='400' height='700' rx='20' fill='#e7f3ea' stroke='#1f8a4c' stroke-width='6'/><text x='660' y='130' font-size='40' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>しっかり引き出す</text><g transform='translate(660 200) scale(0.85)'><path d='M-80 0 Q-90 220 -95 380 L95 380 Q90 220 80 0z' fill='#e3a56c'/><ellipse cx='0' cy='392' rx='105' ry='30' fill='#cf8c52'/><line x1='-100' y1='385' x2='100' y2='385' stroke='#1f8a4c' stroke-width='9' stroke-linecap='round' stroke-dasharray='18 12'/></g><g transform='translate(560 160) rotate(0) scale(1)'><rect x='0' y='0' width='190' height='28' rx='8' fill='#3d5a80' stroke='none' stroke-width='0'/><rect x='8' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='26' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='44' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='62' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='80' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='98' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='116' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='134' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='152' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='170' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/></g></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "落ちる所を<br><span class='y'>意識して切る</span>",
+   "voice": "最後に毛が落ち着くところ、つまり、落ちるところがどこになるかを、意識します。そして、コームでしっかり引き出します。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(330 150) scale(1.0)'><path d='M-80 0 Q-90 220 -95 380 L95 380 Q90 220 80 0z' fill='#e3a56c'/><ellipse cx='0' cy='392' rx='105' ry='30' fill='#cf8c52'/><line x1='-100' y1='385' x2='100' y2='385' stroke='#1f8a4c' stroke-width='9' stroke-linecap='round' stroke-dasharray='18 12'/></g><g transform='translate(520 520) rotate(-20) scale(1.3)'><rect x='0' y='0' width='190' height='28' rx='8' fill='#3d5a80' stroke='none' stroke-width='0'/><rect x='8' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='26' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='44' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='62' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='80' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='98' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='116' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='134' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='152' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/><rect x='170' y='24' width='7' height='62' rx='3' fill='#8a939c' stroke='none' stroke-width='0'/></g><line x1='700' y1='300' x2='700.0' y2='542.0' stroke='#1f8a4c' stroke-width='12' stroke-linecap='round' stroke-dasharray=''/><polygon points='700,560 716,530 684,530' fill='#1f8a4c'/><text x='700' y='250' font-size='44' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>落ちる所</text><text x='450' y='840' font-size='44' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>コームで、しっかり引き出す</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "落ち着かせてから<br><span class='y'>最終チェック</span>",
+   "voice": "上げた毛を、最後にしっかり落ち着かせてから、最終チェック。仕上がりの崩れが無くなり、再現性、つまり、何度やっても同じ仕上がりに、近づきます。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='110' y='130' width='680' height='270' rx='24' fill='#fff7dc' stroke='#d99a00' stroke-width='6'/><text x='450' y='250' font-size='80' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>落ち着かせる</text><text x='450' y='340' font-size='44' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>→ それから最終チェック</text><g transform='translate(450 440) scale(0.7)'><path d='M-80 0 Q-90 220 -95 380 L95 380 Q90 220 80 0z' fill='#e3a56c'/><ellipse cx='0' cy='392' rx='105' ry='30' fill='#cf8c52'/><line x1='-100' y1='385' x2='100' y2='385' stroke='#1f8a4c' stroke-width='9' stroke-linecap='round' stroke-dasharray='18 12'/></g><text x='450' y='800' font-size='48' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>再現性（さいげんせい）</text><text x='450' y='860' font-size='38' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>＝何度やっても同じ仕上がり</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "保存して<br><span class='y'>次の仕上げで</span>",
+   "voice": "保存して、次の仕上げで、試してね。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='310' y='170' width='280' height='280' rx='22' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='365' y='170' width='170' height='110' rx='6' fill='#cfd5da' stroke='none' stroke-width='0'/><rect x='470' y='186' width='40' height='78' rx='4' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='355' y='320' width='190' height='130' rx='6' fill='#fff' stroke='none' stroke-width='0'/><text x='450' y='580' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>フォローは @naohide_fujiwara</text><text x='450' y='650' font-size='34' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>前肢・仕上げの最終チェック</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  }
+ ]
+}

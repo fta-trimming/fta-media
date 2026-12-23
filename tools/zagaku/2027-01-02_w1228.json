@@ -1,0 +1,57 @@
+{
+ "out": "/home/claude/fta-media/cut/zagaku/2027-01-02.mp4",
+ "title": "トイプードルの顔まわり｜カルテに「なぜ」まで書く",
+ "brand": "@naohide_fujiwara",
+ "voiceName": "aoyama",
+ "speed": 1.15,
+ "scenes": [
+  {
+   "kind": "illus",
+   "cap": "カルテに<br><span class='y'>「短く」だけ？</span>",
+   "voice": "トイプードルの顔まわり。カルテに、短く、とだけ書いていませんか。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 330) scale(1.0)'><circle cx='180' cy='-30' r='58' fill='#e3a56c'/><circle cx='171' cy='21' r='58' fill='#e3a56c'/><circle cx='146' cy='67' r='58' fill='#e3a56c'/><circle cx='106' cy='103' r='58' fill='#e3a56c'/><circle cx='56' cy='127' r='58' fill='#e3a56c'/><circle cx='0' cy='135' r='58' fill='#e3a56c'/><circle cx='-56' cy='127' r='58' fill='#e3a56c'/><circle cx='-106' cy='103' r='58' fill='#e3a56c'/><circle cx='-146' cy='67' r='58' fill='#e3a56c'/><circle cx='-171' cy='21' r='58' fill='#e3a56c'/><circle cx='-180' cy='-30' r='58' fill='#e3a56c'/><circle cx='-171' cy='-81' r='58' fill='#e3a56c'/><circle cx='-146' cy='-127' r='58' fill='#e3a56c'/><circle cx='-106' cy='-163' r='58' fill='#e3a56c'/><circle cx='-56' cy='-187' r='58' fill='#e3a56c'/><circle cx='-0' cy='-195' r='58' fill='#e3a56c'/><circle cx='56' cy='-187' r='58' fill='#e3a56c'/><circle cx='106' cy='-163' r='58' fill='#e3a56c'/><circle cx='146' cy='-127' r='58' fill='#e3a56c'/><circle cx='171' cy='-81' r='58' fill='#e3a56c'/><ellipse cx='0' cy='-30' rx='195' ry='180' fill='#e3a56c'/><rect x='-267' y='-90' width='124' height='340' rx='60' fill='#9a5f35'/><rect x='143' y='-90' width='124' height='340' rx='60' fill='#9a5f35'/><ellipse cx='0' cy='75' rx='112' ry='84' fill='#f3cfa2'/><ellipse cx='0' cy='42' rx='31' ry='23' fill='#2b1d16'/><path d='M0 65 v20 m0 0 q-22 20 -44 4 m44 -4 q22 20 44 4' fill='none' stroke='#2b1d16' stroke-width='6' stroke-linecap='round'/><circle cx='-88' cy='-50' r='28' fill='#2b1d16'/><circle cx='-79' cy='-59' r='8' fill='#fff'/><circle cx='88' cy='-50' r='28' fill='#2b1d16'/><circle cx='97' cy='-59' r='8' fill='#fff'/></g><rect x='210' y='640' width='480' height='150' rx='14' fill='#fff' stroke='#c9a86a' stroke-width='6'/><text x='250' y='735' font-size='52' font-weight='900' fill='#d9402f' text-anchor='start' font-family='Noto Sans CJK JP'>顔まわり：短く</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "どれだけ短く？<br><span class='y'>次の人は分からない</span>",
+   "voice": "短く、長め、だけでは、どれだけ短いのか、次の人には分かりません。書いた本人も、次の時には、忘れています。これが、属人化、つまり、その人しか分からない状態です。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='150' y='80' width='600' height='310' rx='14' fill='#fff' stroke='#c9a86a' stroke-width='6'/><text x='190' y='175' font-size='52' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>耳：揃える</text><text x='190' y='255' font-size='52' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>顔：短く</text><text x='190' y='335' font-size='52' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>頭：長め</text><text x='450' y='560' font-size='80' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>どれだけ？</text><text x='450' y='680' font-size='40' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>属人化（ぞくじんか）＝その人しか分からない</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "基準から<br><span class='y'>何cmかまで書く</span>",
+   "voice": "基準を決めて、そこから何センチかまで書きます。あごのラインを基準に、あごより1センチ上、のように。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 300) scale(0.95)'><circle cx='180' cy='-30' r='58' fill='#e3a56c'/><circle cx='171' cy='21' r='58' fill='#e3a56c'/><circle cx='146' cy='67' r='58' fill='#e3a56c'/><circle cx='106' cy='103' r='58' fill='#e3a56c'/><circle cx='56' cy='127' r='58' fill='#e3a56c'/><circle cx='0' cy='135' r='58' fill='#e3a56c'/><circle cx='-56' cy='127' r='58' fill='#e3a56c'/><circle cx='-106' cy='103' r='58' fill='#e3a56c'/><circle cx='-146' cy='67' r='58' fill='#e3a56c'/><circle cx='-171' cy='21' r='58' fill='#e3a56c'/><circle cx='-180' cy='-30' r='58' fill='#e3a56c'/><circle cx='-171' cy='-81' r='58' fill='#e3a56c'/><circle cx='-146' cy='-127' r='58' fill='#e3a56c'/><circle cx='-106' cy='-163' r='58' fill='#e3a56c'/><circle cx='-56' cy='-187' r='58' fill='#e3a56c'/><circle cx='-0' cy='-195' r='58' fill='#e3a56c'/><circle cx='56' cy='-187' r='58' fill='#e3a56c'/><circle cx='106' cy='-163' r='58' fill='#e3a56c'/><circle cx='146' cy='-127' r='58' fill='#e3a56c'/><circle cx='171' cy='-81' r='58' fill='#e3a56c'/><ellipse cx='0' cy='-30' rx='195' ry='180' fill='#e3a56c'/><rect x='-267' y='-90' width='124' height='340' rx='60' fill='#9a5f35'/><rect x='143' y='-90' width='124' height='340' rx='60' fill='#9a5f35'/><ellipse cx='0' cy='75' rx='112' ry='84' fill='#f3cfa2'/><ellipse cx='0' cy='42' rx='31' ry='23' fill='#2b1d16'/><path d='M0 65 v20 m0 0 q-22 20 -44 4 m44 -4 q22 20 44 4' fill='none' stroke='#2b1d16' stroke-width='6' stroke-linecap='round'/><circle cx='-88' cy='-50' r='28' fill='#2b1d16'/><circle cx='-79' cy='-59' r='8' fill='#fff'/><circle cx='88' cy='-50' r='28' fill='#2b1d16'/><circle cx='97' cy='-59' r='8' fill='#fff'/></g><line x1='150' y1='480' x2='750' y2='480' stroke='#1f8a4c' stroke-width='8' stroke-linecap='round' stroke-dasharray='18 12'/><line x1='150' y1='420' x2='750' y2='420' stroke='#d9402f' stroke-width='8' stroke-linecap='round' stroke-dasharray=''/><text x='450' y='610' font-size='44' font-weight='900' fill='#d9402f' text-anchor='middle' font-family='Noto Sans CJK JP'>赤の線＝あごより1cm上</text><text x='450' y='680' font-size='40' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>点線＝あごのライン（基準）</text><text x='450' y='820' font-size='56' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>基準 ＋ 何cm</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "もう1つ<br><span class='y'>「なぜ」を書く</span>",
+   "voice": "もう1つ、なぜ、も書きます。お手入れが難しくなってきたので短く。ボリュームがほしいので長めに。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='90' y='80' width='720' height='390' rx='14' fill='#fff' stroke='#c9a86a' stroke-width='6'/><text x='130' y='175' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>なぜ：お手入れが難しい</text><text x='130' y='255' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>　　→ 短く</text><text x='130' y='335' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>なぜ：ボリュームがほしい</text><text x='130' y='415' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='start' font-family='Noto Sans CJK JP'>　　→ 長めに</text><text x='450' y='640' font-size='44' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>カウンセリングで聞いた理由</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "なぜが分かると<br><span class='y'>カットの質が上がる</span>",
+   "voice": "なぜが分かると、飼い主さんの気持ちが分かり、カットの質も、上がります。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><g transform='translate(450 330) scale(1.0)'><circle cx='180' cy='-30' r='58' fill='#e3a56c'/><circle cx='171' cy='21' r='58' fill='#e3a56c'/><circle cx='146' cy='67' r='58' fill='#e3a56c'/><circle cx='106' cy='103' r='58' fill='#e3a56c'/><circle cx='56' cy='127' r='58' fill='#e3a56c'/><circle cx='0' cy='135' r='58' fill='#e3a56c'/><circle cx='-56' cy='127' r='58' fill='#e3a56c'/><circle cx='-106' cy='103' r='58' fill='#e3a56c'/><circle cx='-146' cy='67' r='58' fill='#e3a56c'/><circle cx='-171' cy='21' r='58' fill='#e3a56c'/><circle cx='-180' cy='-30' r='58' fill='#e3a56c'/><circle cx='-171' cy='-81' r='58' fill='#e3a56c'/><circle cx='-146' cy='-127' r='58' fill='#e3a56c'/><circle cx='-106' cy='-163' r='58' fill='#e3a56c'/><circle cx='-56' cy='-187' r='58' fill='#e3a56c'/><circle cx='-0' cy='-195' r='58' fill='#e3a56c'/><circle cx='56' cy='-187' r='58' fill='#e3a56c'/><circle cx='106' cy='-163' r='58' fill='#e3a56c'/><circle cx='146' cy='-127' r='58' fill='#e3a56c'/><circle cx='171' cy='-81' r='58' fill='#e3a56c'/><ellipse cx='0' cy='-30' rx='195' ry='180' fill='#e3a56c'/><rect x='-267' y='-90' width='124' height='340' rx='60' fill='#9a5f35'/><rect x='143' y='-90' width='124' height='340' rx='60' fill='#9a5f35'/><ellipse cx='0' cy='75' rx='112' ry='84' fill='#f3cfa2'/><ellipse cx='0' cy='42' rx='31' ry='23' fill='#2b1d16'/><path d='M0 65 v20 m0 0 q-22 20 -44 4 m44 -4 q22 20 44 4' fill='none' stroke='#2b1d16' stroke-width='6' stroke-linecap='round'/><circle cx='-88' cy='-50' r='28' fill='#2b1d16'/><circle cx='-79' cy='-59' r='8' fill='#fff'/><circle cx='88' cy='-50' r='28' fill='#2b1d16'/><circle cx='97' cy='-59' r='8' fill='#fff'/></g><polygon points='608,146 652,146 600,194' fill='#fff' stroke='#1f8a4c' stroke-width='5'/><rect x='560' y='40' width='320' height='110' rx='34' fill='#fff' stroke='#1f8a4c' stroke-width='5'/><rect x='611' y='141' width='38' height='10' fill='#fff'/><text x='720.0' y='110.84' font-size='44' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>うれしい</text><text x='450' y='800' font-size='46' font-weight='900' fill='#1f8a4c' text-anchor='middle' font-family='Noto Sans CJK JP'>飼い主さんの気持ちが分かる</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  },
+  {
+   "kind": "illus",
+   "cap": "保存して<br><span class='y'>次のカルテで</span>",
+   "voice": "保存して、次のカルテで、試してね。",
+   "illus": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900'><rect x='310' y='170' width='280' height='280' rx='22' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='365' y='170' width='170' height='110' rx='6' fill='#cfd5da' stroke='none' stroke-width='0'/><rect x='470' y='186' width='40' height='78' rx='4' fill='#4a4f55' stroke='none' stroke-width='0'/><rect x='355' y='320' width='190' height='130' rx='6' fill='#fff' stroke='none' stroke-width='0'/><text x='450' y='580' font-size='46' font-weight='900' fill='#2b1d16' text-anchor='middle' font-family='Noto Sans CJK JP'>フォローは @naohide_fujiwara</text><text x='450' y='650' font-size='34' font-weight='900' fill='#7a6a5a' text-anchor='middle' font-family='Noto Sans CJK JP'>カルテは 基準・何cm・なぜ</text></svg>",
+   "min": 3.5,
+   "pad": 0.5
+  }
+ ]
+}
