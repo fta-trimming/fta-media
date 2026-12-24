@@ -1,0 +1,62 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  1080,
+  1920
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-24_neage_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "値上げの前に、まず頭数をふやす",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/note.png",
+    "zoom": 0
+   },
+   "voice": "値上げの前に、まず頭数をふやす。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "biz",
+  "cat": "price",
+  "kw": "値上げ",
+  "word": "付加価値",
+  "head": "値上げは「何頭まで離れても大丈夫か」を先に決める。その前に、まず頭数をふやす。",
+  "gift": [
+   "neage_kit",
+   "値上げの前の 確かめシート"
+  ],
+  "footage": [
+   "IMG_3670.mp4",
+   1.0,
+   "お迎えのとき、受付でスタッフ（マスク）が飼い主さん（後ろ姿）に説明している場面（10/22 IMG_3670）"
+  ]
+ },
+ "numTotal": 5
+}
