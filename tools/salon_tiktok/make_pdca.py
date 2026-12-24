@@ -37,7 +37,7 @@ if __name__ == '__main__':
     W = sys.modules['make_w1130']; W.SRC = sys.argv[1] if len(sys.argv) > 1 else W.SRC
     base = json.load(open(os.path.join(HERE, '2026-12-09_fta_w1207.json')))
     sc = list(S); sc[0]['y'] = 600
-    sc.append(giftcard(len(sc), DATE, '今日の立ち位置 ふりかえりメモ', 'つづける', 'note'))
+    sc.append(giftcard(len(sc), DATE, '7日つづける ふりかえりフロー', 'つづける', 'note'))
     cfg = {k: v for k, v in base.items() if k not in ('scenes', 'meta', 'out')}
     cfg['size'] = [1080, 1920]; cfg['noAnim'] = True; cfg['tts'] = os.path.join(os.path.dirname(HERE), 'voicevox', 'tts_voices.py')
     cfg.update({'out': 'FTA_pdca.mp4', 'scenes': sc, 'meta': {'kw': 'つづける', 'word': 'PDCA', 'source': 'ideas/2026-12-24_pdca'}})
