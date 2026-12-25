@@ -1,0 +1,61 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  1080,
+  1920
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-25_w1221_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "負担がなければ、最後まで見守る",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/table.png",
+    "zoom": 0
+   },
+   "voice": "負担がなければ、最後まで見守る。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "reel",
+  "cat": "staff",
+  "kw": "見守る",
+  "word": "習慣化",
+  "gift": [
+   "mimamori_kit",
+   "最後まで見守る 手伝う所メモ"
+  ],
+  "footage": [
+   "IMG_4745.mov",
+   2.5,
+   "スタッフが一人でドライしている場面（11/29 IMG_4745・マスク・下を向いた横から）"
+  ]
+ },
+ "numTotal": 5
+}
