@@ -1,0 +1,147 @@
+// FTA 爪シリーズ用 3Dの足（トイプードル・前肢）。オリジナルのモデル。
+import * as THREE from 'three';
+
+export function makeRenderer(canvas, W, H){
+  const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+  r.setSize(W,H,false); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.0; r.outputColorSpace=THREE.SRGBColorSpace;
+  return r;
+}
+
+function rand(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+
+export function woodFloor(){
+  const wc=document.createElement('canvas');wc.width=1024;wc.height=1024;const w=wc.getContext('2d');const R=rand(7);
+  for(let i=0;i<8;i++){const y=i*128;const b=[112+((i*37)%26),70+((i*23)%16),42+((i*11)%10)];w.fillStyle=`rgb(${b})`;w.fillRect(0,y,1024,128);
+    for(let k=0;k<70;k++){w.strokeStyle=`rgba(40,22,10,${0.04+R()*0.12})`;w.lineWidth=1+R()*2;w.beginPath();const yy=y+R()*128;w.moveTo(0,yy);for(let x=0;x<=1024;x+=48)w.lineTo(x,yy+Math.sin(x/90+k)*3);w.stroke();}
+    w.fillStyle='rgba(20,10,5,.6)';w.fillRect(0,y,1024,3);}
+  const t=new THREE.CanvasTexture(wc);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:t,roughness:.85}));
+  m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/2;m.receiveShadow=true;return m;
+}
+
+// 先が細くなる、曲がった爪
+export function nailGeo(points, r0=0.085){
+  const curve=new THREE.CatmullRomCurve3(points);const N=48,M=20;const pos=[],idx=[];
+  const frames=curve.computeFrenetFrames(N,false);
+  for(let i=0;i<=N;i++){const t=i/N;const p=curve.getPointAt(t);const rr=r0*Math.pow(1-t,0.75)+0.006;
+    for(let j=0;j<=M;j++){const a=j/M*Math.PI*2;const n=frames.normals[i].clone().multiplyScalar(Math.cos(a)*rr*1.15).add(frames.binormals[i].clone().multiplyScalar(Math.sin(a)*rr*0.85));pos.push(p.x+n.x,p.y+n.y,p.z+n.z);}}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
+
+
+// 毛皮（シェル法）：少しずつ外にずらした層を重ねて、短いふわふわの毛に見せる
+let _furTex=null;
+function furTex(){ if(_furTex) return _furTex; const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const im=x.createImageData(512,512);const R=rand(99);
+  for(let i=0;i<512*512;i++){const v=Math.floor(R()*255);im.data[i*4]=v;im.data[i*4+1]=v;im.data[i*4+2]=v;im.data[i*4+3]=255;}x.putImageData(im,0,0);
+  _furTex=new THREE.CanvasTexture(c);_furTex.wrapS=_furTex.wrapT=THREE.RepeatWrapping;_furTex.magFilter=THREE.NearestFilter;_furTex.minFilter=THREE.NearestFilter;return _furTex;}
+export function furShell(geo, color, opts={}){
+  const layers=opts.layers??28, len=opts.len??0.09, rep=opts.rep??60;const grp=new THREE.Group();
+  const base=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(0.55),roughness:1}));base.castShadow=true;base.receiveShadow=true;grp.add(base);
+  for(let i=1;i<=layers;i++){const h=i/layers;
+    const m=new THREE.ShaderMaterial({transparent:true,depthWrite:i<3,side:THREE.FrontSide,
+      uniforms:{tex:{value:furTex()},h:{value:h},len:{value:len},rep:{value:rep},col:{value:new THREE.Color(color)},ldir:{value:new THREE.Vector3(3,7,6).normalize()},glowPos:{value:opts.glowPos||new THREE.Vector3(99,99,99)},glowR:{value:opts.glowR||0.0}},
+      vertexShader:`uniform float h;uniform float len;varying vec2 vUv;varying vec3 vN;varying vec3 vW;void main(){vUv=uv;vec3 p=position+normal*h*len;p.y-=h*h*len*0.35;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`,
+      fragmentShader:`uniform sampler2D tex;uniform float h;uniform float rep;uniform vec3 col;uniform vec3 ldir;uniform vec3 glowPos;uniform float glowR;varying vec2 vUv;varying vec3 vN;varying vec3 vW;
+        void main(){float n=texture2D(tex,vUv*rep).r;if(n<h*0.9+0.08)discard;float d=max(dot(vN,ldir),0.);float hemi=0.55+0.45*vN.y;
+          vec3 c=col*(0.5+0.5*h)*(0.62+0.5*d)*(0.85+0.3*hemi);
+          if(glowR>0.){float g=1.-smoothstep(0.,glowR,distance(vW,glowPos));c=mix(c,vec3(1.,0.28,0.16),g*0.75);}
+          gl_FragColor=vec4(pow(c,vec3(1./1.0)),1.);}`});
+    const sh=new THREE.Mesh(geo,m);sh.renderOrder=i;grp.add(sh);}
+  return grp;
+}
+
+export const COLORS={fur:0xd8a26c,furDark:0xb98250,nail:0xeee3cf,nailDark:0x2b2220,quick:0xd8485a};
+
+// ふわふわの毛（小さな玉をたくさん）
+function furBlobs(group, sampler, count, seed, sizeMin, sizeMax, color){
+  const R=rand(seed);const geo=new THREE.IcosahedronGeometry(1,2);
+  const mat=new THREE.MeshStandardMaterial({color,roughness:1});
+  const im=new THREE.InstancedMesh(geo,mat,count);im.castShadow=true;im.receiveShadow=true;
+  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),col=new THREE.Color();
+  for(let i=0;i<count;i++){const p=sampler(R);const s=sizeMin+R()*(sizeMax-sizeMin);sc.set(s,s*(0.85+R()*0.3),s);q.setFromEuler(new THREE.Euler(R()*6,R()*6,R()*6));m.compose(p,q,sc);im.setMatrixAt(i,m);
+    col.set(color).offsetHSL((R()-0.5)*0.02,(R()-0.5)*0.08,(R()-0.5)*0.12);im.setColorAt(i,col);}
+  group.add(im);return im;
+}
+
+// 足を作る。opt.nailLen: 0（短い）〜1（長い）、curl: 巻き爪、cut: 切った後、dark: 黒い爪、dewclaw: 狼爪、pads: 肉球
+export function makePaw(opt={}){
+  const nailLen=opt.nailLen??1, spread=opt.spread??0.2, push=opt.push??0;
+  const g=new THREE.Group();const C=opt.color??0xecc391;
+  const legG=new THREE.LatheGeometry([[0.0,0],[0.66,0.0],[0.7,0.35],[0.62,1.0],[0.56,2.2],[0.55,4.6],[0.0,4.6]].map(p=>new THREE.Vector2(p[0],p[1])),48);
+  const leg=furShell(legG,C,{len:0.1,rep:70});leg.position.set(0,0.55,-0.25);g.add(leg);
+  const base=furShell(new THREE.SphereGeometry(0.8,48,32),C,{len:0.08,rep:50});base.scale.set(1.05,0.55,0.95);base.position.set(0,0.62,0.0);g.add(base);
+  const padM=new THREE.MeshStandardMaterial({color:0x3d2c29,roughness:.55});
+  if(opt.pads){const mp=new THREE.Mesh(new THREE.SphereGeometry(0.42,32,20),padM);mp.scale.set(1.15,0.35,0.8);mp.position.set(0,0.14,-0.12);g.add(mp);}
+  const nailCol=opt.dark?COLORS.nailDark:COLORS.nail;
+  const nailMat=new THREE.MeshPhysicalMaterial({color:nailCol,roughness:.3,clearcoat:.7});
+  const toes=[];const xs=[-0.57,-0.19,0.19,0.57];
+  xs.forEach((x,i)=>{const sgn=x<0?-1:1;const out=(Math.abs(x)>0.3?1:0.4)*sgn;
+    const tg=new THREE.Group();tg.position.set(x*(1+spread*0.35),0.28,0.5);tg.rotation.y=out*spread*0.5;tg.rotation.x=-push*0.18;
+    const toe=furShell(new THREE.SphereGeometry(0.25,40,28),C,{len:0.07,rep:28});toe.scale.set(0.9,1.0,1.3);tg.add(toe);
+    if(opt.pads){const tp=new THREE.Mesh(new THREE.SphereGeometry(0.16,24,16),padM);tp.scale.set(1,0.45,1.1);tp.position.set(0,-0.2,0.06);tg.add(tp);}
+    let pts;
+    if(opt.curl){pts=[new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.06,0.6),new THREE.Vector3(0,-0.16,0.9),new THREE.Vector3(0,-0.45,0.86),new THREE.Vector3(0,-0.52,0.56),new THREE.Vector3(0,-0.4,0.4)];}
+    else{const L=0.12+0.42*nailLen;const drop=0.28*Math.min(1,0.4+nailLen*0.6);
+      pts=[new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.0,0.26+L*0.45),new THREE.Vector3(0,-drop*0.38,0.26+L*0.85),new THREE.Vector3(0,-drop,0.26+L)];}
+    const geo=nailGeo(pts,0.08);
+    if(opt.cut){ // 先を平らに切った形：長さを短くして先を太いまま止める
+      const c2=[new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.0,0.36),new THREE.Vector3(0,-0.04,0.44)];
+      const cg=nailGeoBlunt(c2,0.08);const n=new THREE.Mesh(cg,nailMat);n.castShadow=true;tg.add(n);tg.userData.tipLocal=c2[2].clone();
+    } else {const nail=new THREE.Mesh(geo,nailMat);nail.castShadow=true;tg.add(nail);tg.userData.tipLocal=pts[pts.length-1].clone();}
+    g.add(tg);toes.push(tg);
+  });
+  if(opt.dewclaw){const dg=new THREE.Group();dg.position.set(-0.62,1.05,0.15);dg.rotation.y=-0.9;
+    const dt=furShell(new THREE.SphereGeometry(0.16,32,20),C,{len:0.06,rep:20});dt.scale.set(0.9,1,1.2);dg.add(dt);
+    const dp=[new THREE.Vector3(0,0,0.14),new THREE.Vector3(0,0,0.34),new THREE.Vector3(0,-0.15,0.48),new THREE.Vector3(0,-0.3,0.42)];
+    const dn=new THREE.Mesh(nailGeo(dp,0.06),nailMat);dg.add(dn);dg.userData.tipLocal=dp[3].clone();g.add(dg);g.userData.dew=dg;}
+  g.userData.toes=toes;return g;
+}
+
+export function nailGeoBlunt(points,r0=0.08){
+  const curve=new THREE.CatmullRomCurve3(points);const N=24,M=20;const pos=[],idx=[];const frames=curve.computeFrenetFrames(N,false);
+  for(let i=0;i<=N;i++){const t=i/N;const p=curve.getPointAt(t);const rr=r0*(1-0.25*t);
+    for(let j=0;j<=M;j++){const a=j/M*Math.PI*2;const n=frames.normals[i].clone().multiplyScalar(Math.cos(a)*rr*1.15).add(frames.binormals[i].clone().multiplyScalar(Math.sin(a)*rr*0.85));pos.push(p.x+n.x,p.y+n.y,p.z+n.z);}}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;idx.push(a,b,a+1,b,b+1,a+1);}
+  // ふた
+  const end=curve.getPointAt(1);const ci=pos.length/3;pos.push(end.x,end.y,end.z);for(let j=0;j<M;j++){idx.push(ci,N*(M+1)+j,N*(M+1)+j+1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
+
+// 指1本の断面（横から）：透ける爪・中のクイック（赤）・末節骨
+export function makeToeSection(opt={}){
+  const len=opt.nailLen??0.5;const g=new THREE.Group();const C=opt.color??0xecc391;
+  // 指の肉（半分に切った形）
+  const toe=furShell(new THREE.SphereGeometry(0.9,48,32),C,{len:0.12,rep:40});toe.scale.set(0.85,1.0,1.25);toe.position.set(0,0.9,0);g.add(toe);
+  const pad=new THREE.Mesh(new THREE.SphereGeometry(0.6,32,20),new THREE.MeshStandardMaterial({color:0x3d2c29,roughness:.55}));pad.scale.set(1,0.4,1.1);pad.position.set(0,0.2,-0.1);g.add(pad);
+  // 骨
+  const bone=new THREE.Mesh(new THREE.CapsuleGeometry(0.16,0.9,8,24),new THREE.MeshStandardMaterial({color:0xece6dc,roughness:.5}));bone.rotation.x=Math.PI/2;bone.position.set(0,1.0,0.25);g.add(bone);
+  const L=0.6+1.6*len;const drop=0.55+0.5*len;
+  const pts=[new THREE.Vector3(0,1.1,0.9),new THREE.Vector3(0,1.12,0.9+L*0.45),new THREE.Vector3(0,1.1-drop*0.45,0.9+L*0.85),new THREE.Vector3(0,1.1-drop,0.9+L)];
+  const nail=new THREE.Mesh(nailGeo(pts,0.34),new THREE.MeshPhysicalMaterial({color:0xf3ebdd,roughness:.2,transparent:true,opacity:0.42,clearcoat:1,depthWrite:false}));nail.renderOrder=-1;g.add(nail);
+  // クイック：爪の長さに合わせて伸びる
+  const qL=0.35+0.55*(opt.quickLen??len);
+  const q=[new THREE.Vector3(0,1.08,0.55),new THREE.Vector3(0,1.1,0.9+L*0.45*qL),new THREE.Vector3(0,1.1-drop*0.45*qL,0.9+L*0.85*qL)];
+  const quick=new THREE.Mesh(nailGeo(q,0.2),new THREE.MeshStandardMaterial({color:0xd8485a,roughness:.4,emissive:0x5a0010,emissiveIntensity:.4}));g.add(quick);
+  g.userData={pts,q,quickTip:q[2].clone(),nailTip:pts[3].clone()};return g;
+}
+
+export function glowSprite(color='rgba(255,70,40,', size=0.5){
+  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const rg=x.createRadialGradient(64,64,0,64,64,64);
+  rg.addColorStop(0,color+'.9)');rg.addColorStop(.35,color+'.45)');rg.addColorStop(1,color+'0)');x.fillStyle=rg;x.fillRect(0,0,128,128);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true}));sp.scale.set(size,size,1);sp.renderOrder=999;return sp;
+}
+
+export function standardLights(s){
+  s.add(new THREE.HemisphereLight(0xfff1dd,0x3a2a22,0.85));
+  const key=new THREE.DirectionalLight(0xfff0e0,2.2);key.position.set(3,7,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+  Object.assign(key.shadow.camera,{left:-4,right:4,top:6,bottom:-3});key.shadow.radius=5;key.shadow.bias=-0.0005;s.add(key);
+  const rim=new THREE.DirectionalLight(0xffd9a0,1.3);rim.position.set(-4,3,-5);s.add(rim);
+}
+
+export function darkBg(s){
+  const bg=document.createElement('canvas');bg.width=4;bg.height=512;const g=bg.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2f2320');gr.addColorStop(.55,'#231a17');gr.addColorStop(1,'#140e0c');g.fillStyle=gr;g.fillRect(0,0,4,512);
+  s.background=new THREE.CanvasTexture(bg);s.background.colorSpace=THREE.SRGBColorSpace;
+}

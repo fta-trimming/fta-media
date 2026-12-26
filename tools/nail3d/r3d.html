@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1920px;overflow:hidden;background:#231a17;font-family:"Noto Sans CJK JP",sans-serif}
+#c,#ov{position:absolute;left:0;top:0;width:1920px;height:1920px}</style></head><body>
+<canvas id="c" width="1920" height="1920"></canvas><svg id="ov" viewBox="0 0 960 960"></svg>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {makeRenderer,woodFloor,makePaw,makeToeSection,glowSprite,standardLights,darkBg} from './paw.js';
+const S=window.SPEC||{view:'front',paw:{}};
+const W=1920,H=1920;const r=makeRenderer(document.getElementById('c'),W,H);
+const s=new THREE.Scene();darkBg(s);standardLights(s);if(S.floor!==false)s.add(woodFloor());
+const V={front:{p:[3.2,1.7,11.5],l:[0,0.6,0.45],f:16},close:{p:[4.6,1.5,5.2],l:[0,0.3,0.75],f:20},side:{p:[7.5,2.0,7.0],l:[0.25,0.5,0.9],f:17},
+ sole:{p:[0.6,-0.2,7.5],l:[0,0.7,0],f:24},section:{p:[9.0,1.5,2.6],l:[0,0.8,2.0],f:22},dew:{p:[-8.5,2.2,4.5],l:[0,0.9,0.3],f:22}};
+const cv=Object.assign({},V[S.view]||V.front,S.cam||{});
+const cam=new THREE.PerspectiveCamera(cv.f,1,0.1,100);cam.position.set(...cv.p);cam.lookAt(...cv.l);cam.updateMatrixWorld(true);cam.updateProjectionMatrix();
+const A={};
+const P=v=>{const q=v.clone().project(cam);return {x:(q.x+1)/2*960,y:(1-q.y)/2*960};};
+if(S.view==='section'){const t=makeToeSection(S.sec||{});s.add(t);t.updateMatrixWorld(true);
+  A.qtip=P(t.localToWorld(t.userData.quickTip.clone()));A.ntip=P(t.localToWorld(t.userData.nailTip.clone()));
+  A.bone=P(t.localToWorld(new THREE.Vector3(0,1.0,0.3)));A.nail=P(t.localToWorld(t.userData.pts[2].clone()));A.pad=P(t.localToWorld(new THREE.Vector3(0,0.15,-0.1)));
+} else {
+  const paw=makePaw(S.paw||{});if(S.lift){paw.rotation.x=S.lift;paw.position.y=S.liftY||0;}s.add(paw);paw.updateMatrixWorld(true);
+  paw.userData.toes.forEach((t,i)=>{const tip=t.localToWorld(t.userData.tipLocal.clone());const base=t.localToWorld(new THREE.Vector3(0,0.12,-0.05));A['tip'+i]=P(tip);A['base'+i]=P(base);A['toe'+i]=P(t.localToWorld(new THREE.Vector3(0,0,0)));
+    if(S.glow&&(S.glow==='all'||S.glow.includes(i))){const gl=glowSprite('rgba(230,20,10,',0.6);gl.position.copy(base);s.add(gl);}});
+  if(paw.userData.dew){const d=paw.userData.dew;A.dew=P(d.localToWorld(d.userData.tipLocal.clone()));A.dewb=P(d.localToWorld(new THREE.Vector3(0,0,0)));}
+  A.pad=P(paw.localToWorld(new THREE.Vector3(0,0.12,0.5)));A.leg=P(paw.localToWorld(new THREE.Vector3(0,1.8,0)));
+}
+r.render(s,cam);
+window.A=A;
+const ov=S.overlay||'';const fn=new Function('A','return `'+ov.replace(/`/g,'\\`')+'`;');
+document.getElementById('ov').innerHTML=`<defs><marker id="ah" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="2.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f6d77a"/></marker><marker id="ahr" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="2.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e0412f"/></marker></defs>`+fn(A);
+window.__done=true;
+</script></body></html>
