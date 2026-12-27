@@ -65,7 +65,7 @@ SC.s3=(t,T)=>{ // 1日1頭 → 25頭 → 15万円 → 180万円
   base();const pa=seg(t,0.02,0.3),pb=seg(t,0.34,0.6),pc=seg(t,0.64,0.94);
   const bsc=lerp(1,0.7,pb)*(1-seg(t,0.64,0.76));const bz=lerp(-0.6,-2.6,pb);
   if(bsc>0.01)s.add(board(25*pa,0,bz,bsc));
-  if(t<0.66&&t>0.04){const l=label('1日1頭 × 25日\n＝ 25頭',{bg:'#ffffff',stroke:'#3d6b4f',fs:90,h:1.5});l.position.set(0,1.8,bz-3.0*bsc);l.material.opacity=seg(t,0.16,0.26)*(1-seg(t,0.33,0.38));s.add(l);}
+  if(t<0.66&&t>0.04){const l=label('1日1頭 × 25日\n＝ 25頭',{bg:'#ffffff',stroke:'#3d6b4f',fs:90,h:1.5});l.position.set(0,1.8,bz-3.0*bsc);l.material.opacity=seg(t,0.05,0.12)*(1-seg(t,0.34,0.39));s.add(l);}
   if(t>0.36&&t<0.78){const n=15*seg(t,0.38,0.58);s.add(stack(n,0,2.6));
     const l=label('25頭 × 6,000円\n＝ 15万円',{bg:'#ffffff',stroke:'#3d6b4f',fs:90,h:1.5});l.position.set(0,3.4,3.2);l.material.opacity=seg(t,0.46,0.54)*(1-seg(t,0.64,0.7));s.add(l);}
   if(t>0.66){for(let m=0;m<12;m++){const st=0.68+m*0.016;const n=15*seg(t,st,st+0.08);const x=-2.6+(m%6)*1.04,z=(Math.floor(m/6))*2.5-0.7;if(n>0.01)s.add(stack(n,x,z));
