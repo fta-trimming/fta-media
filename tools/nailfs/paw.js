@@ -14,7 +14,8 @@ let _woodTex=null;
 export function woodFloor(){
   if(_woodTex){const m=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:_woodTex,roughness:.85}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/2;m.receiveShadow=true;return m;}
   const wc=document.createElement('canvas');wc.width=1024;wc.height=1024;const w=wc.getContext('2d');const R=rand(7);
-  for(let i=0;i<8;i++){const y=i*128;const b=[112+((i*37)%26),70+((i*23)%16),42+((i*11)%10)];w.fillStyle=`rgb(${b})`;w.fillRect(0,y,1024,128);
+  const BR=globalThis.STYLE==='bright';
+  for(let i=0;i<8;i++){const y=i*128;const b=BR?[214+((i*37)%18),182+((i*23)%14),142+((i*11)%10)]:[112+((i*37)%26),70+((i*23)%16),42+((i*11)%10)];w.fillStyle=`rgb(${b})`;w.fillRect(0,y,1024,128);
     for(let k=0;k<70;k++){w.strokeStyle=`rgba(40,22,10,${0.04+R()*0.12})`;w.lineWidth=1+R()*2;w.beginPath();const yy=y+R()*128;w.moveTo(0,yy);for(let x=0;x<=1024;x+=48)w.lineTo(x,yy+Math.sin(x/90+k)*3);w.stroke();}
     w.fillStyle='rgba(20,10,5,.6)';w.fillRect(0,y,1024,3);}
   const t=new THREE.CanvasTexture(wc);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.anisotropy=8;_woodTex=t;
@@ -38,7 +39,12 @@ let _furTex=null;
 function furTex(){ if(_furTex) return _furTex; const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');const im=x.createImageData(512,512);const R=rand(99);
   for(let i=0;i<512*512;i++){const v=Math.floor(R()*255);im.data[i*4]=v;im.data[i*4+1]=v;im.data[i*4+2]=v;im.data[i*4+3]=255;}x.putImageData(im,0,0);
   _furTex=new THREE.CanvasTexture(c);_furTex.wrapS=_furTex.wrapT=THREE.RepeatWrapping;_furTex.magFilter=THREE.NearestFilter;_furTex.minFilter=THREE.NearestFilter;return _furTex;}
+let _softBump=null;
+function softBump(){if(_softBump)return _softBump;const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,256,256);const R=rand(5);
+  for(let i=0;i<500;i++){const px=R()*256,py=R()*256,r=6+R()*14;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(128,128,128,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}
+  _softBump=new THREE.CanvasTexture(c);_softBump.wrapS=_softBump.wrapT=THREE.RepeatWrapping;_softBump.repeat.set(3,3);return _softBump;}
 export function furShell(geo, color, opts={}){
+  if(globalThis.STYLE==='bright'){const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:new THREE.Color(color===0xecc391?0xe2a86c:color),roughness:0.85,sheen:1.0,sheenRoughness:0.6,sheenColor:new THREE.Color(0xfff1df),bumpMap:softBump(),bumpScale:0.6}));m.castShadow=true;m.receiveShadow=true;const gr=new THREE.Group();gr.add(m);return gr;}
   const layers=opts.layers??(globalThis.FUR_LAYERS||28), len=opts.len??0.09, rep=opts.rep??60;const grp=new THREE.Group();
   const base=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(0.55),roughness:1}));base.castShadow=true;base.receiveShadow=true;grp.add(base);
   for(let i=1;i<=layers;i++){const h=i/layers;
@@ -157,14 +163,15 @@ export function makeToeSection(opt={}){
 
 const _glowTex={};
 export function glowSprite(color='rgba(255,70,40,', size=0.5){
-  if(_glowTex[color]){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex[color],blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true}));sp.scale.set(size,size,1);sp.renderOrder=999;return sp;}
+  const BLEND=globalThis.STYLE==='bright'?THREE.NormalBlending:THREE.AdditiveBlending;
+  if(_glowTex[color]){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex[color],blending:BLEND,depthWrite:false,depthTest:false,transparent:true}));sp.scale.set(size,size,1);sp.renderOrder=999;return sp;}
   const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const rg=x.createRadialGradient(64,64,0,64,64,64);
   rg.addColorStop(0,color+'.9)');rg.addColorStop(.35,color+'.45)');rg.addColorStop(1,color+'0)');x.fillStyle=rg;x.fillRect(0,0,128,128);
-  _glowTex[color]=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex[color],blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false,transparent:true}));sp.scale.set(size,size,1);sp.renderOrder=999;return sp;
+  _glowTex[color]=new THREE.CanvasTexture(c);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:_glowTex[color],blending:BLEND,depthWrite:false,depthTest:false,transparent:true}));sp.scale.set(size,size,1);sp.renderOrder=999;return sp;
 }
 
 export function standardLights(s){
-  s.add(new THREE.HemisphereLight(0xfff1dd,0x3a2a22,0.85));
+  const BRL=globalThis.STYLE==='bright';s.add(new THREE.HemisphereLight(0xfffaf2,BRL?0xcdb79c:0x3a2a22,BRL?1.5:0.85));
   const key=new THREE.DirectionalLight(0xfff0e0,2.2);key.position.set(3,7,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
   Object.assign(key.shadow.camera,{left:-4,right:4,top:6,bottom:-3});key.shadow.radius=5;key.shadow.bias=-0.0005;s.add(key);
   const rim=new THREE.DirectionalLight(0xffd9a0,1.3);rim.position.set(-4,3,-5);s.add(rim);
@@ -174,7 +181,7 @@ let _bgTex=null;
 export function darkBg(s){
   if(_bgTex){s.background=_bgTex;return;}
   const bg=document.createElement('canvas');bg.width=4;bg.height=512;const g=bg.getContext('2d');
-  const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2f2320');gr.addColorStop(.55,'#231a17');gr.addColorStop(1,'#140e0c');g.fillStyle=gr;g.fillRect(0,0,4,512);
+  const gr=g.createLinearGradient(0,0,0,512);if(globalThis.STYLE==='bright'){gr.addColorStop(0,'#fbf7f0');gr.addColorStop(.6,'#f3ede3');gr.addColorStop(1,'#e8dccb');}else{gr.addColorStop(0,'#2f2320');gr.addColorStop(.55,'#231a17');gr.addColorStop(1,'#140e0c');}g.fillStyle=gr;g.fillRect(0,0,4,512);
   _bgTex=new THREE.CanvasTexture(bg);_bgTex.colorSpace=THREE.SRGBColorSpace;s.background=_bgTex;
 }
 

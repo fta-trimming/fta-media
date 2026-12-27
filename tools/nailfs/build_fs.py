@@ -30,7 +30,7 @@ def wbox(word, sub, y=1440):
             f"<text x='540' y='{y+86}' font-size='60' font-weight='900' fill='{BR}' text-anchor='middle'>{word}</text>"
             f"<text x='540' y='{y+152}' font-size='40' font-weight='700' fill='#6b5a4f' text-anchor='middle'>{sub}</text>")
 def card(svg_inner):  # 前の絵（900の座標）を、クリーム色の札に入れて真ん中に
-    return (f"<rect x='90' y='620' width='900' height='900' rx='40' fill='{CR}' fill-opacity='.97'/>"
+    return (f"<rect x='90' y='620' width='900' height='900' rx='40' fill='#fffdf8' stroke='#e2d3bd' stroke-width='4'/>"
             f"<svg x='120' y='650' width='840' height='840' viewBox='0 0 900 900'>{svg_inner}</svg>")
 def dline_x(a, y1=560, y2=1480): return f"<line x1='${{A.{a}.x-12}}' y1='{y1}' x2='${{A.{a}.x-12}}' y2='{y2}' stroke='{Rc}' stroke-width='10' stroke-dasharray='28 18'/>"
 def rings(n=4): return ''

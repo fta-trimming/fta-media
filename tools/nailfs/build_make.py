@@ -2,10 +2,10 @@
 import json, os, subprocess, tempfile, shutil
 CSS = """*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;background:transparent;font-family:'Noto Sans CJK JP',sans-serif;overflow:hidden}
 .tag{position:absolute;top:150px;left:0;right:0;text-align:center}.tag span{background:#f6d77a;color:#231a17;font-weight:900;font-size:38px;padding:8px 26px;border-radius:999px;letter-spacing:2px}
-.st{position:absolute;top:222px;left:0;right:0;text-align:center;color:#f3ede3;font-size:30px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-.cap{position:absolute;top:300px;left:30px;right:30px;text-align:center;color:#fff;font-size:86px;font-weight:900;line-height:1.28;text-shadow:0 4px 16px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.9)}
-.cap .y{color:#f6d77a}.br{position:absolute;bottom:110px;left:0;right:0;text-align:center;color:#d8c8b4;font-size:30px;text-shadow:0 2px 6px rgba(0,0,0,.8)}
-.mk{position:absolute;bottom:60px;right:40px;color:#bfae9c;font-size:24px}"""
+.st{position:absolute;top:222px;left:0;right:0;text-align:center;color:#6b5a4f;font-size:30px;font-weight:700}
+.cap{position:absolute;top:300px;left:30px;right:30px;text-align:center;color:#231a17;font-size:86px;font-weight:900;line-height:1.28;text-shadow:0 3px 0 rgba(255,255,255,.7)}
+.cap .y{color:#231a17;background:linear-gradient(transparent 58%,#f6d77a 58%);padding:0 8px}.br{position:absolute;bottom:110px;left:0;right:0;text-align:center;color:#8a7563;font-size:30px}
+.mk{position:absolute;bottom:60px;right:40px;color:#a8957f;font-size:24px}"""
 
 def dur(f): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
 def sh(a): subprocess.run(a, check=True)

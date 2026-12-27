@@ -52,7 +52,7 @@ function build(spec,t){
   const c0=Object.assign({},CAMS[spec.cam||spec.view]||CAMS.front,spec.camA||{});const c1=Object.assign({},c0,spec.camB||{});const ct=ease(t);
   cam=new THREE.PerspectiveCamera(lerp(c0.f,c1.f,ct),W/H,0.1,100);cam.position.copy(V3(c0.p).lerp(V3(c1.p),ct));cam.lookAt(V3(c0.l).lerp(V3(c1.l),ct));cam.updateMatrixWorld(true);
 }
-globalThis.FUR_LAYERS=18;
+globalThis.FUR_LAYERS=18;globalThis.STYLE='bright';
 window.anchors=(spec,t)=>{build(spec,t);const out={};const P=v=>{const q=v.clone().project(cam);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H};};
  s.traverse(o=>{if(o.userData&&o.userData.toes){o.userData.toes.forEach((tg,i)=>{out['tip'+i]=P(tg.localToWorld(tg.userData.tipLocal.clone()));if(tg.userData.breakLocal)out.brk=P(tg.localToWorld(tg.userData.breakLocal.clone()));out['base'+i]=P(tg.localToWorld(new THREE.Vector3(0,0.12,-0.05)));});out.pad=P(o.localToWorld(new THREE.Vector3(0,0.12,0.5)));o.userData.toes.forEach((tg,i)=>{if(tg.userData.tpad)out['tpad'+i]=P(tg.userData.tpad.getWorldPosition(new THREE.Vector3()));});if(o.userData.mpad)out.mpad=P(o.userData.mpad.getWorldPosition(new THREE.Vector3()));if(o.userData.dew){const d=o.userData.dew;out.dew=P(d.localToWorld(d.userData.tipLocal.clone()));}}
   if(o.userData&&o.userData.quickTip){out.qtip=P(o.localToWorld(o.userData.quickTip.clone()));out.ntip=P(o.localToWorld(o.userData.nailTip.clone()));out.nail=P(o.localToWorld(o.userData.pts[2].clone()));}});if(s.userData.navel)out.navel=P(s.userData.navel);if(s.userData.joints)for(const k in s.userData.joints)out[k]=P(s.userData.joints[k]);return out;};
