@@ -4,7 +4,7 @@
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import {makeRenderer,woodFloor,makePaw,makeToeSection,glowSprite,standardLights,darkBg,makeHand} from './paw.js';
+import {makeRenderer,woodFloor,makePaw,makeToeSection,glowSprite,standardLights,darkBg,makeHand,makeDog} from './paw.js';
 const W=1080,H=1920;const r=makeRenderer(document.getElementById('c'),W,H);
 const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -12,7 +12,7 @@ const V3=a=>new THREE.Vector3(...a);
 const seg=(t,a,b)=>ease((t-a)/(b-a));
 const CAMS={front:{p:[2.4,1.4,10.0],l:[0,1.05,0.45],f:24},frontLow:{p:[1.6,0.55,6.6],l:[0,0.5,0.6],f:26},
  side:{p:[6.6,1.3,6.2],l:[0.2,0.75,0.8],f:22},close:{p:[2.8,0.7,4.2],l:[0,0.32,0.8],f:24},
- section:{p:[7.4,1.2,2.4],l:[0,0.95,1.8],f:26},dew:{p:[-7.0,1.8,4.0],l:[0,1.2,0.3],f:22},sole:{p:[4.2,2.9,7.4],l:[0,3.25,0.2],f:26},hold:{p:[-6.0,2.1,9.6],l:[-0.5,1.35,0],f:30}};
+ section:{p:[7.4,1.2,2.4],l:[0,0.95,1.8],f:26},dew:{p:[-7.0,1.8,4.0],l:[0,1.2,0.3],f:22},sole:{p:[4.2,2.9,7.4],l:[0,3.25,0.2],f:26},hold:{p:[-6.0,2.1,9.6],l:[-0.5,1.35,0],f:30},dog:{p:[2.2,3.4,18.5],l:[0.4,2.0,0],f:30}};
 let s,cam;
 function disposeScene(){if(!s)return;s.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});r.renderLists.dispose();}
 function lights(){disposeScene();s=new THREE.Scene();darkBg(s);standardLights(s);s.add(woodFloor());}
@@ -26,7 +26,15 @@ function build(spec,t){
   const k=spec.k?seg(t,spec.k[0],spec.k[1]):0;
   const mix=(a,b)=>{const o=JSON.parse(JSON.stringify(a||{}));for(const key in (b||{})){if(typeof b[key]==='number'&&typeof (a||{})[key]==='number')o[key]=lerp(a[key],b[key],k);else if(k>0.5)o[key]=b[key];}return o;};
   let hit=0;
-  if(spec.view==='section'){const S=mix(spec.from,spec.to);const o=makeToeSection(S);s.add(o);}
+  if(spec.view==='dog'){let P=mix(spec.from,spec.to);
+    if(spec.keys){const K=spec.keys;let j=0;while(j<K.length-2&&t>K[j+1][0])j++;const [ta,pa]=K[j],[tb,pb]=K[j+1];const u=ease((t-ta)/(tb-ta));P=JSON.parse(JSON.stringify(pa));for(const key in pb){if(typeof pb[key]==='number'&&typeof pa[key]==='number')P[key]=lerp(pa[key],pb[key],u);}}
+    const dg=makeDog();const lift=P.lift||0;dg.position.y=lift;dg.rotation.y=P.turn||0;s.add(dg);dg.updateMatrixWorld(true);
+    const nv=dg.localToWorld(dg.userData.navel.clone());
+    const gl=glowSprite('rgba(246,215,122,',0.55);gl.material.opacity=Math.min(1,P.navel||0);gl.position.copy(nv);s.add(gl);
+    const h=makeHand(P.grip||0);const hin=P.handIn??1;h.rotation.x=-Math.PI/2;h.rotation.z=Math.PI/2;h.position.set(nv.x+0.05,nv.y-0.3-(1-hin)*1.2,nv.z+0.1+(1-hin)*1.6);s.add(h);
+    s.userData.navel=nv;
+  }
+  else if(spec.view==='section'){const S=mix(spec.from,spec.to);const o=makeToeSection(S);s.add(o);}
   else{
     let P=mix(spec.from,spec.to);
     if(spec.keys){const K=spec.keys;let j=0;while(j<K.length-2&&t>K[j+1][0])j++;const [ta,pa]=K[j],[tb,pb]=K[j+1];const u=ease((t-ta)/(tb-ta));P=JSON.parse(JSON.stringify(pa));for(const key in pb){if(typeof pb[key]==='number'&&typeof pa[key]==='number')P[key]=lerp(pa[key],pb[key],u);else if(u>0.5)P[key]=pb[key];}}
@@ -43,7 +51,7 @@ function build(spec,t){
 globalThis.FUR_LAYERS=18;
 window.anchors=(spec,t)=>{build(spec,t);const out={};const P=v=>{const q=v.clone().project(cam);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H};};
  s.traverse(o=>{if(o.userData&&o.userData.toes){o.userData.toes.forEach((tg,i)=>{out['tip'+i]=P(tg.localToWorld(tg.userData.tipLocal.clone()));if(tg.userData.breakLocal)out.brk=P(tg.localToWorld(tg.userData.breakLocal.clone()));out['base'+i]=P(tg.localToWorld(new THREE.Vector3(0,0.12,-0.05)));});out.pad=P(o.localToWorld(new THREE.Vector3(0,0.12,0.5)));o.userData.toes.forEach((tg,i)=>{if(tg.userData.tpad)out['tpad'+i]=P(tg.userData.tpad.getWorldPosition(new THREE.Vector3()));});if(o.userData.mpad)out.mpad=P(o.userData.mpad.getWorldPosition(new THREE.Vector3()));if(o.userData.dew){const d=o.userData.dew;out.dew=P(d.localToWorld(d.userData.tipLocal.clone()));}}
-  if(o.userData&&o.userData.quickTip){out.qtip=P(o.localToWorld(o.userData.quickTip.clone()));out.ntip=P(o.localToWorld(o.userData.nailTip.clone()));out.nail=P(o.localToWorld(o.userData.pts[2].clone()));}});return out;};
+  if(o.userData&&o.userData.quickTip){out.qtip=P(o.localToWorld(o.userData.quickTip.clone()));out.ntip=P(o.localToWorld(o.userData.nailTip.clone()));out.nail=P(o.localToWorld(o.userData.pts[2].clone()));}});if(s.userData.navel)out.navel=P(s.userData.navel);return out;};
 window.renderFrame=(spec,t)=>{build(spec,t);r.render(s,cam);return document.getElementById('c').toDataURL('image/jpeg',0.92);};
 window.__ready=true;
 </script></body></html>

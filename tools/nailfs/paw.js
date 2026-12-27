@@ -195,10 +195,32 @@ export function makeHand(grip=0){
   const arm=new THREE.Mesh(armG,skin);g.add(arm);
   const slG=new THREE.CapsuleGeometry(0.38,1.4,8,24);slG.rotateZ(Math.PI/2);slG.scale(1,1,0.75);const sl=new THREE.Mesh(slG,sleeve);sl.position.set(2.6,-0.02,0);g.add(sl);
   const ys=[0.25,0.085,-0.085,-0.25];const lens=[[0.24,0.19,0.15],[0.27,0.21,0.16],[0.25,0.2,0.15],[0.2,0.16,0.13]];
-  ys.forEach((y,f)=>{let parent=new THREE.Group();parent.position.set(-0.3,y,0.12);parent.rotation.y=0.35-grip*0.55;g.add(parent);
+  ys.forEach((y,f)=>{let parent=new THREE.Group();parent.position.set(-0.3,y,0.12);parent.rotation.y=-0.15+grip*0.55;g.add(parent);
     lens[f].forEach((L,k)=>{const r=0.095-k*0.01;const seg=new THREE.Mesh(new THREE.CapsuleGeometry(r,L,6,16),skin);seg.rotation.z=Math.PI/2;seg.position.x=-L/2;parent.add(seg);
-      const nx=new THREE.Group();nx.position.x=-L-0.01;nx.rotation.y=-grip*(0.85+k*0.1);parent.add(nx);parent=nx;});});
-  let tp=new THREE.Group();tp.position.set(0.28,-0.18,0.16);tp.rotation.y=Math.PI-0.2+grip*0.5;tp.rotation.z=0.25;g.add(tp);
-  [0.24,0.19].forEach((L,k)=>{const seg=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,L,6,16),skin);seg.rotation.z=Math.PI/2;seg.position.x=-L/2;tp.add(seg);const nx=new THREE.Group();nx.position.x=-L-0.01;nx.rotation.y=grip*0.8;tp.add(nx);tp=nx;});
+      const nx=new THREE.Group();nx.position.x=-L-0.01;nx.rotation.y=grip*(0.85+k*0.1);parent.add(nx);parent=nx;});});
+  let tp=new THREE.Group();tp.position.set(0.28,-0.18,0.16);tp.rotation.y=Math.PI-0.2-grip*0.5;tp.rotation.z=0.25;g.add(tp);
+  [0.24,0.19].forEach((L,k)=>{const seg=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,L,6,16),skin);seg.rotation.z=Math.PI/2;seg.position.x=-L/2;tp.add(seg);const nx=new THREE.Group();nx.position.x=-L-0.01;nx.rotation.y=-grip*0.8;tp.add(nx);tp=nx;});
+  return g;
+}
+
+// 犬の全身（トイプードル・横向き・模式図）。頭は +x。navel＝おへその位置
+export function makeDog(opt={}){
+  const g=new THREE.Group();const C=opt.color??0xecc391;const L=opt.layers??16;
+  const add=(geo,pos,sc,rot)=>{const m=furShell(geo,C,{len:0.09,rep:50,layers:L});m.position.set(...pos);if(sc)m.scale.set(...sc);if(rot)m.rotation.set(...rot);g.add(m);return m;};
+  add(new THREE.SphereGeometry(1,48,32),[0,2.1,0],[1.45,0.82,0.78]);           // 胴
+  add(new THREE.SphereGeometry(0.62,40,28),[1.05,2.45,0],[1,1,0.95]);           // 胸
+  add(new THREE.SphereGeometry(0.62,40,28),[1.75,3.35,0],[1,0.95,0.92]);        // 頭
+  add(new THREE.SphereGeometry(0.42,32,24),[2.28,3.15,0],[1.05,0.78,0.8]);      // マズル
+  add(new THREE.SphereGeometry(0.38,32,24),[1.62,3.0,0.52],[0.6,1.25,0.5]);     // 耳
+  add(new THREE.SphereGeometry(0.38,32,24),[1.62,3.0,-0.52],[0.6,1.25,0.5]);
+  add(new THREE.CylinderGeometry(0.34,0.42,0.9,24),[1.4,2.85,0],null,[0,0,-0.7]); // 首
+  add(new THREE.SphereGeometry(0.32,28,20),[-1.6,2.85,0]);                      // しっぽ
+  const nose=new THREE.Mesh(new THREE.SphereGeometry(0.1,20,14),new THREE.MeshStandardMaterial({color:0x1a1210,roughness:.4}));nose.position.set(2.68,3.22,0);g.add(nose);
+  const eyeM=new THREE.MeshStandardMaterial({color:0x111111,roughness:.2});[0.3,-0.3].forEach(z=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,12),eyeM);e.position.set(2.15,3.5,z);g.add(e);});
+  // 脚（4本）
+  [[0.95,0.42],[0.95,-0.42],[-0.95,0.42],[-0.95,-0.42]].forEach(([x,z])=>{
+    add(new THREE.CylinderGeometry(0.24,0.28,1.75,24),[x,0.95,z]);
+    add(new THREE.SphereGeometry(0.3,28,20),[x+0.08,0.16,z],[1.2,0.55,1.0]);});
+  g.userData.navel=new THREE.Vector3(0.15,1.32,0);
   return g;
 }
