@@ -70,9 +70,11 @@ V[d] = ('爪のケア②', [
  sc(('長い爪は', '歩くたびに指を押す'), '長い爪は、歩くたびに、床に当たって、指を、押し返します。指が開いて、つけ根に、負担が、かかります。',
     S(dict(view='frontLow', from_=LONG, push=2, glow=[1, 1], rings=True, camA={'p': [2.4, 0.8, 7.6]}, camB={'p': [1.2, 0.5, 6.2]})), lab_at('base3', '指のつけ根が痛い', -80, -260), 0.5, 4.5),
  sc(C(d,1), VO(d,1), S(dict(view='side', from_={'nailLen': 1, 'pads': True}, camA={'p': [7.0, 1.4, 6.6]}, camB={'p': [5.4, 1.0, 5.0]})), burst_at('tip1') + band('折れる危険が高まる', '#ff8a70'), 0.4),
- sc(C(d,2), VO(d,2), S(dict(view='side', from_={'nailLen': 1, 'curlMix': 0, 'pads': True}, to={'nailLen': 1, 'curlMix': 1, 'pads': True}, k=[0.05, 0.7])), burst_at('tip2', 1.1) + band('巻いて刺さる', '#ff8a70'), 0.7),
+ sc(C(d,2), VO(d,2), dict(view='sole', sole=True, camA={'p': [4.8, 3.1, 8.2]}, camB={'p': [3.4, 2.7, 6.6]}, keys=[[0, {'nailLen': 0.3, 'curlMix': 0, 'pads': True, 'padRed': 0}], [0.35, {'nailLen': 1, 'curlMix': 0, 'pads': True, 'padRed': 0}], [0.75, {'nailLen': 1, 'curlMix': 1, 'pads': True, 'padRed': 0}], [0.88, {'nailLen': 1, 'curlMix': 1, 'pads': True, 'padRed': 1}], [1, {'nailLen': 1, 'curlMix': 1, 'pads': True, 'padRed': 1}]]),
+    lab_at('tpad2', '肉球に刺さる', 40, 230) + band('伸びて巻いて、肉球に刺さる', '#ff8a70', 1560), 0.8),
  sc(C(d,3), VO(d,3), S(bg_orbit('front', LONG)), card(ILL(d,3)), 0.0),
- sc(C(d,4), VO(d,4), S(dict(view='side', from_={'nailLen': 1, 'pads': True}, camA={'p': [5.0, 0.6, 7.6]}, camB={'p': [7.0, 1.2, 5.6]})), wbox('歩行障害（ほこうしょうがい）', '＝うまく歩けなくなること'), 0.4),
+ sc(C(d,4), VO(d,4), dict(view='sole', sole=True, camA={'p': [3.6, 2.9, 7.6]}, camB={'p': [4.6, 3.0, 7.0]}, keys=[[0, {'nailLen': 1, 'pads': True, 'padDeform': 0, 'padRed': 0}], [0.15, {'nailLen': 1, 'pads': True, 'padDeform': 0, 'padRed': 0}], [0.75, {'nailLen': 1, 'pads': True, 'padDeform': 1, 'padRed': 0.7}], [1, {'nailLen': 1, 'pads': True, 'padDeform': 1, 'padRed': 0.7}]]),
+    lab_at('mpad', '肉球が変形', 160, -40) + wbox('歩行障害（ほこうしょうがい）', '＝うまく歩けなくなること', 1520), 0.78),
  sc(('立ったとき', '爪が床に触れたら長い'), '立った姿勢で、爪が、床に、触れていたら、伸びすぎの、合図です。',
     S(dict(view='side', from_={'nailLen': 0.25, 'pads': True}, to={'nailLen': 1, 'pads': True}, k=[0.05, 0.55], rings=[0.55, 0.7])), band('床に触れたら、切りどき'), 0.6),
  sc(C(d,5), VO(d,5), S(bg_orbit()), card(ILL(d,5)), 0.0, 3.0)])

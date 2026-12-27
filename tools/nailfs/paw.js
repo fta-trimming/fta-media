@@ -75,18 +75,20 @@ export function makePaw(opt={}){
   const leg=furShell(legG,C,{len:0.1,rep:70});leg.position.set(0,0.55,-0.25);g.add(leg);
   const base=furShell(new THREE.SphereGeometry(0.8,48,32),C,{len:0.08,rep:50});base.scale.set(1.05,0.55,0.95);base.position.set(0,0.62,0.0);g.add(base);
   const padM=new THREE.MeshStandardMaterial({color:0x3d2c29,roughness:.55});
-  if(opt.pads){const mp=new THREE.Mesh(new THREE.SphereGeometry(0.42,32,20),padM);mp.scale.set(1.15,0.35,0.8);mp.position.set(0,0.14,-0.12);g.add(mp);}
+  if(opt.pads){const pd=opt.padDeform||0;const pm=padM.clone();pm.color.lerp(new THREE.Color(0x9a2b2b),(opt.padRed||0)*(pd>0?1:0));const mp=new THREE.Mesh(new THREE.SphereGeometry(0.36,32,20),pm);mp.scale.set(1.15+0.35*pd,0.35-0.08*pd,0.8+0.3*pd);mp.rotation.z=0.25*pd;mp.rotation.y=0.3*pd;mp.position.set(0.06*pd,0.14,-0.12-0.04*pd);g.add(mp);g.userData.mpad=mp;}
   const nailCol=opt.dark?COLORS.nailDark:COLORS.nail;
   const nailMat=new THREE.MeshPhysicalMaterial({color:nailCol,roughness:.3,clearcoat:.7});
   const toes=[];const xs=[-0.57,-0.19,0.19,0.57];
   xs.forEach((x,i)=>{const sgn=x<0?-1:1;const out=(Math.abs(x)>0.3?1:0.4)*sgn;
     const tg=new THREE.Group();tg.position.set(x*(1+spread*0.35),0.28,0.5);tg.rotation.y=out*spread*0.5;tg.rotation.x=-push*0.18;
     const toe=furShell(new THREE.SphereGeometry(0.25,40,28),C,{len:0.07,rep:28});toe.scale.set(0.9,1.0,1.3);tg.add(toe);
-    if(opt.pads){const tp=new THREE.Mesh(new THREE.SphereGeometry(0.16,24,16),padM);tp.scale.set(1,0.45,1.1);tp.position.set(0,-0.2,0.06);tg.add(tp);}
+    if(opt.pads){const pd=opt.padDeform||0;const pr=opt.padRed||0;const pm=padM.clone();pm.color.lerp(new THREE.Color(0x9a2b2b),pr*(i===2||pd>0?1:0.3));pm.emissive=new THREE.Color(0x600000);pm.emissiveIntensity=pr*(i===2||pd>0?0.8:0.2);
+      const tp=new THREE.Mesh(new THREE.SphereGeometry(0.17,24,16),pm);const uneven=[1.0,-0.6,0.8,-1.0][i];
+      tp.scale.set(1.0+0.5*pd,0.55-0.2*pd+0.12*pd*uneven,1.1+0.35*pd);tp.rotation.z=0.4*pd*uneven;tp.rotation.x=0.25*pd*uneven;tp.position.set(0.05*pd*uneven,-0.25-0.02*pd,0.04-0.05*pd);tg.add(tp);tg.userData.tpad=tp;}
     let pts;
     const L=0.12+0.42*nailLen;const drop=0.28*Math.min(1,0.4+nailLen*0.6);
     const longC=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.0,0.26+L*0.45),new THREE.Vector3(0,-drop*0.38,0.26+L*0.85),new THREE.Vector3(0,-drop,0.26+L)]);
-    const curlC=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.06,0.6),new THREE.Vector3(0,-0.16,0.9),new THREE.Vector3(0,-0.45,0.86),new THREE.Vector3(0,-0.52,0.56),new THREE.Vector3(0,-0.4,0.4)]);
+    const curlC=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.06,0.6),new THREE.Vector3(0,-0.16,0.9),new THREE.Vector3(0,-0.45,0.86),new THREE.Vector3(0,-0.46,0.5),new THREE.Vector3(0,-0.28,0.16)]);
     const cm=opt.curl===true?1:(opt.curlMix??0);
     pts=[];for(let j=0;j<=7;j++){const a=longC.getPointAt(j/7),b=curlC.getPointAt(j/7);pts.push(a.lerp(b,cm));}
     const geo=nailGeo(pts,0.08);

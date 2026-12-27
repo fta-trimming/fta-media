@@ -12,7 +12,7 @@ const V3=a=>new THREE.Vector3(...a);
 const seg=(t,a,b)=>ease((t-a)/(b-a));
 const CAMS={front:{p:[2.4,1.4,10.0],l:[0,1.05,0.45],f:24},frontLow:{p:[1.6,0.55,6.6],l:[0,0.5,0.6],f:26},
  side:{p:[6.6,1.3,6.2],l:[0.2,0.75,0.8],f:22},close:{p:[2.8,0.7,4.2],l:[0,0.32,0.8],f:24},
- section:{p:[7.4,1.2,2.4],l:[0,0.95,1.8],f:26},dew:{p:[-7.0,1.8,4.0],l:[0,1.2,0.3],f:22}};
+ section:{p:[7.4,1.2,2.4],l:[0,0.95,1.8],f:26},dew:{p:[-7.0,1.8,4.0],l:[0,1.2,0.3],f:22},sole:{p:[4.2,2.9,7.4],l:[0,3.25,0.2],f:26}};
 let s,cam;
 function disposeScene(){if(!s)return;s.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});r.renderLists.dispose();}
 function lights(){disposeScene();s=new THREE.Scene();darkBg(s);standardLights(s);s.add(woodFloor());}
@@ -28,9 +28,11 @@ function build(spec,t){
   let hit=0;
   if(spec.view==='section'){const S=mix(spec.from,spec.to);const o=makeToeSection(S);s.add(o);}
   else{
-    const P=mix(spec.from,spec.to);
+    let P=mix(spec.from,spec.to);
+    if(spec.keys){const K=spec.keys;let j=0;while(j<K.length-2&&t>K[j+1][0])j++;const [ta,pa]=K[j],[tb,pb]=K[j+1];const u=ease((t-ta)/(tb-ta));P=JSON.parse(JSON.stringify(pa));for(const key in pb){if(typeof pb[key]==='number'&&typeof pa[key]==='number')P[key]=lerp(pa[key],pb[key],u);else if(u>0.5)P[key]=pb[key];}}
     if(spec.push){const ph=(t*spec.push)%1;hit=Math.pow(Math.sin(ph*Math.PI),2);P.push=(P.push||0)+hit*0.5;P.spread=(P.spread||0.12)+hit*0.32;}
-    const o=makePaw(P);if(spec.lift){o.position.y=spec.lift*(1-hit);}s.add(o);o.updateMatrixWorld(true);
+    const o=makePaw(P);if(spec.lift){o.position.y=spec.lift*(1-hit);}if(spec.sole){o.rotation.x=-1.3;o.position.set(0,2.3,0);}s.add(o);o.updateMatrixWorld(true);
+    if(P.padRed>0.05){o.userData.toes.forEach((tg,i)=>{if(tg.userData.tpad&&(i===2||(P.padDeform||0)>0)){const sp=glowSprite('rgba(230,20,10,',0.55);sp.material.opacity=Math.min(1,P.padRed);sp.position.copy(tg.userData.tpad.getWorldPosition(new THREE.Vector3()));s.add(sp);}});}
     let g=spec.glow?lerp(spec.glow[0],spec.glow[1],spec.glowK?seg(t,spec.glowK[0],spec.glowK[1]):k):0;if(spec.push)g*=0.35+0.65*hit;addGlow(o,g);
     if(spec.rings)addRings(o,spec.push?hit:seg(t,spec.rings[0],spec.rings[1]));
   }
@@ -39,7 +41,7 @@ function build(spec,t){
 }
 globalThis.FUR_LAYERS=18;
 window.anchors=(spec,t)=>{build(spec,t);const out={};const P=v=>{const q=v.clone().project(cam);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H};};
- s.traverse(o=>{if(o.userData&&o.userData.toes){o.userData.toes.forEach((tg,i)=>{out['tip'+i]=P(tg.localToWorld(tg.userData.tipLocal.clone()));out['base'+i]=P(tg.localToWorld(new THREE.Vector3(0,0.12,-0.05)));});out.pad=P(o.localToWorld(new THREE.Vector3(0,0.12,0.5)));if(o.userData.dew){const d=o.userData.dew;out.dew=P(d.localToWorld(d.userData.tipLocal.clone()));}}
+ s.traverse(o=>{if(o.userData&&o.userData.toes){o.userData.toes.forEach((tg,i)=>{out['tip'+i]=P(tg.localToWorld(tg.userData.tipLocal.clone()));out['base'+i]=P(tg.localToWorld(new THREE.Vector3(0,0.12,-0.05)));});out.pad=P(o.localToWorld(new THREE.Vector3(0,0.12,0.5)));o.userData.toes.forEach((tg,i)=>{if(tg.userData.tpad)out['tpad'+i]=P(tg.userData.tpad.getWorldPosition(new THREE.Vector3()));});if(o.userData.mpad)out.mpad=P(o.userData.mpad.getWorldPosition(new THREE.Vector3()));if(o.userData.dew){const d=o.userData.dew;out.dew=P(d.localToWorld(d.userData.tipLocal.clone()));}}
   if(o.userData&&o.userData.quickTip){out.qtip=P(o.localToWorld(o.userData.quickTip.clone()));out.ntip=P(o.localToWorld(o.userData.nailTip.clone()));out.nail=P(o.localToWorld(o.userData.pts[2].clone()));}});return out;};
 window.renderFrame=(spec,t)=>{build(spec,t);r.render(s,cam);return document.getElementById('c').toDataURL('image/jpeg',0.92);};
 window.__ready=true;
