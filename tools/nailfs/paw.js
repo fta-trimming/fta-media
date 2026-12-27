@@ -182,11 +182,18 @@ export function darkBg(s){
 export function makeHand(grip=0){
   const g=new THREE.Group();const skin=new THREE.MeshStandardMaterial({color:0xe9b892,roughness:.5});
   const sleeve=new THREE.MeshStandardMaterial({color:0x3a2a24,roughness:.8});
-  const palm=new THREE.Mesh(new THREE.SphereGeometry(0.42,32,24),skin);palm.scale.set(1.0,0.95,0.4);g.add(palm);
-  // 手首から腕：段差の無い、なめらかな形（先が手のひらに埋まる）
-  const ap=[];for(let k=0;k<=30;k++){const z=k/30;const r=0.2+0.1*Math.min(1,z*1.6);ap.push(new THREE.Vector2(r,z*2.8));}ap.unshift(new THREE.Vector2(0,0));ap.push(new THREE.Vector2(0,2.8));
-  const armG=new THREE.LatheGeometry(ap,32);const arm=new THREE.Mesh(armG,skin);arm.rotation.x=-Math.PI/2;arm.rotation.y=0.0;arm.position.set(0.08,-0.04,-0.05);arm.rotateZ(0.0);g.add(arm);
-  const slG=new THREE.CapsuleGeometry(0.34,1.6,8,24);const sl=new THREE.Mesh(slG,sleeve);sl.rotation.x=Math.PI/2;sl.position.set(0.08,-0.04,-2.4);g.add(sl);
+  
+  // 手首から腕：手のひらの「指と反対側」からつながる、平たい楕円の1つの形（段差なし）
+  // 手のひらから腕まで、1つのなめらかな形（つなぎ目なし）
+  const ap=[];for(let k=0;k<=60;k++){const x=-0.4+k/60*3.4;let r;
+    if(x<-0.28){const u=(x+0.4)/0.12;r=0.37*Math.sin(Math.min(1,u)*Math.PI/2);}
+    else if(x<0.15){r=0.37;}else if(x<0.65){const u=(x-0.15)/0.5;r=0.37-0.08*(u*u*(3-2*u));}
+    else{r=0.29+0.06*Math.min(1,(x-0.65)/1.2);}
+    ap.push(new THREE.Vector2(Math.max(0.001,r),x+0.4));}
+  ap.unshift(new THREE.Vector2(0.0,0));ap.push(new THREE.Vector2(0.0,3.4));
+  const armG=new THREE.LatheGeometry(ap,48);armG.translate(0,-0.4,0);armG.rotateZ(-Math.PI/2);armG.scale(1,1.0,0.55);
+  const arm=new THREE.Mesh(armG,skin);g.add(arm);
+  const slG=new THREE.CapsuleGeometry(0.38,1.4,8,24);slG.rotateZ(Math.PI/2);slG.scale(1,1,0.75);const sl=new THREE.Mesh(slG,sleeve);sl.position.set(2.6,-0.02,0);g.add(sl);
   const ys=[0.25,0.085,-0.085,-0.25];const lens=[[0.24,0.19,0.15],[0.27,0.21,0.16],[0.25,0.2,0.15],[0.2,0.16,0.13]];
   ys.forEach((y,f)=>{let parent=new THREE.Group();parent.position.set(-0.3,y,0.12);parent.rotation.y=0.35-grip*0.55;g.add(parent);
     lens[f].forEach((L,k)=>{const r=0.095-k*0.01;const seg=new THREE.Mesh(new THREE.CapsuleGeometry(r,L,6,16),skin);seg.rotation.z=Math.PI/2;seg.position.x=-L/2;parent.add(seg);

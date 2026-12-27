@@ -103,9 +103,25 @@ V[d] = ('爪のケア④', [
  sc(C(d,5), VO(d,5), S(bg_orbit()), card(ILL(d,5)), 0.0, 3.0)])
 
 d = '2027-01-19'
-V[d] = ('爪のケア⑤', [sc(C(d,0), VO(d,0), S(dict(view='front', from_=SHORT, camA={'p': [3.0, 1.6, 11.0]}, camB={'p': [1.2, 1.2, 9.0]})), '', 0.9)] +
- [sc(C(d,i), VO(d,i), S(bg_orbit()), card(ILL(d,i)), 0.0) for i in range(1, 7)])
-V[d][1][-1]['min'] = 3.0
+H0 = {'nailLen': 0.12}
+def HK(*ks): return [[t, dict(H0, **p)] for t, p in ks]
+V[d] = ('爪のケア⑤', [
+ sc(C(d,0), VO(d,0), dict(view='hold', hand=True, camA={'p': [-6.6, 2.2, 10.4]}, camB={'p': [-5.4, 1.9, 9.0]},
+    keys=HK((0, {'grip': 0, 'handIn': 0, 'lift': 0, 'wiggle': 0}), (0.25, {'grip': 0, 'handIn': 1, 'lift': 0, 'wiggle': 0}), (0.4, {'grip': 0.6, 'handIn': 1, 'lift': 0.15, 'wiggle': 0.06}), (0.8, {'grip': 0.6, 'handIn': 1, 'lift': 0.15, 'wiggle': 0.06}), (1, {'grip': 0.3, 'handIn': 1, 'lift': 0.05, 'wiggle': 0.03}))), '', 0.9),
+ sc(C(d,1), VO(d,1), S(bg_orbit()), card(ILL(d,1)), 0.0),
+ sc(C(d,2), VO(d,2), dict(view='hold', hand=True, camA={'p': [-6.4, 2.2, 10.0]}, camB={'p': [-5.2, 1.9, 8.8]},
+    keys=HK((0, {'grip': 0, 'handIn': 0, 'lift': 0}), (0.15, {'grip': 0, 'handIn': 1, 'lift': 0}), (0.3, {'grip': 1, 'handIn': 1, 'lift': 0}), (0.48, {'grip': 1, 'handIn': 1, 'lift': 0.65}), (0.6, {'grip': 1, 'handIn': 1, 'lift': 0.65}), (0.78, {'grip': 1, 'handIn': 1, 'lift': 0}), (0.9, {'grip': 0, 'handIn': 1, 'lift': 0}), (1, {'grip': 0, 'handIn': 0.6, 'lift': 0}))),
+    band('握ってから上げる・着いてから離す'), 0.3),
+ sc(C(d,3), VO(d,3), dict(view='hold', hand=True, cam='front', camA={'p': [-1.6, 2.8, 15.5], 'l': [-0.9, 1.7, 0]}, camB={'p': [-1.0, 2.6, 14.5], 'l': [-0.9, 1.7, 0]},
+    keys=HK((0, {'grip': 1, 'handIn': 1, 'lift': 0.4, 'swing': 0}), (0.2, {'grip': 1, 'handIn': 1, 'lift': 0.4, 'swing': 0}), (0.45, {'grip': 1, 'handIn': 1, 'lift': 0.4, 'swing': -0.22}), (0.6, {'grip': 1, 'handIn': 1, 'lift': 0.4, 'swing': -0.22}), (0.85, {'grip': 1, 'handIn': 1, 'lift': 0.4, 'swing': -0.04}), (1, {'grip': 1, 'handIn': 1, 'lift': 0.4, 'swing': -0.04}))),
+    band('離しすぎると重心がくずれる → 胴体の近くで'), 0.45),
+ sc(C(d,4), VO(d,4), dict(view='hold', hand=True, camA={'p': [-6.0, 2.8, 9.6], 'l': [-0.4, 1.7, 0]}, camB={'p': [-5.0, 2.5, 8.4], 'l': [-0.4, 1.6, 0]},
+    keys=HK((0, {'grip': 0, 'handIn': 0, 'lift': 0, 'handY': 1.8}), (0.25, {'grip': 0, 'handIn': 1, 'lift': 0, 'handY': 1.8}), (0.45, {'grip': 1, 'handIn': 1, 'lift': 0, 'handY': 1.8}), (0.75, {'grip': 1, 'handIn': 1, 'lift': 0.35, 'handY': 1.8}), (1, {'grip': 1, 'handIn': 1, 'lift': 0.35, 'handY': 1.8}))),
+    card(ILL(d,4)).replace("y='620'", "y='1040'").replace("y='650'", "y='1070'").replace("height='900'", "height='520'").replace("height='840'", "height='480'"), 0.5),
+ sc(C(d,5), VO(d,5), dict(view='hold', hand=True, cam='front', camA={'p': [-1.0, 2.2, 12.5], 'l': [-0.6, 1.4, 0]}, camB={'p': [-1.6, 2.2, 12.5], 'l': [-1.0, 1.4, 0]},
+    keys=HK((0, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': 0}), (0.25, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': 0}), (0.6, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': -0.9}), (1, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': -0.9}))),
+    "<line x1='640' y1='1350' x2='300' y2='1350' stroke='#f6d77a' stroke-width='16' stroke-linecap='round'/><polygon points='270,1350 330,1315 330,1385' fill='#f6d77a'/>" + band('引っ張られたら、同じ方向へ'), 0.35),
+ sc(C(d,6), VO(d,6), S(bg_orbit()), card(ILL(d,6)), 0.0, 3.0)])
 
 d = '2027-01-21'
 V[d] = ('爪のケア⑥', [sc(C(d,0), VO(d,0), S(dict(view='front', from_=SHORT, camA={'p': [3.0, 1.6, 11.0]}, camB={'p': [1.2, 1.2, 9.0]})), '', 0.9),
