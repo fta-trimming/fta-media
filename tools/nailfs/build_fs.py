@@ -136,7 +136,7 @@ V[d] = ('爪のケア⑤', [
 
 d = '2027-01-21'
 V[d] = ('爪のケア⑥', [sc(C(d,0), VO(d,0), S(dict(view='front', from_=SHORT, camA={'p': [3.0, 1.6, 11.0]}, camB={'p': [1.2, 1.2, 9.0]})), '', 0.9),
- sc(C(d,1), VO(d,1), S(bg_orbit()), card(ILL(d,1)), 0.0), sc(C(d,2), VO(d,2), S(bg_orbit()), card(ILL(d,2)), 0.0), sc(C(d,3), VO(d,3), S(bg_orbit()), card(ILL(d,3)), 0.0),
+ sc(C(d,1), VO(d,1), S(bg_orbit()), card(ILL(d,1)), 0.0), sc(C(d,2), VO(d,2), S(bg_orbit()), card(ILL(d,2)), 0.0), sc(('押さえる', '力加減に注意'), '爪切りに、気を取られると、押さえる力が、強くなりがちです。押さえる、ちからかげんと、重心が、ずれていないかを、意識します。', S(bg_orbit()), card(ILL(d,3).replace('力が入っていないか、意識する','押さえる力加減を、意識する')), 0.0),
  sc(C(d,4), VO(d,4), S(dict(view='front', from_=SHORT, camA={'p': [-1.5, 1.4, 10.5]}, camB={'p': [2.4, 1.3, 9.5]})), band('爪切りに慣れたワンコから'), 0.4),
  sc(C(d,5), VO(d,5), S(bg_orbit()), card(ILL(d,5)), 0.0), sc(C(d,6), VO(d,6), S(bg_orbit()), card(ILL(d,6)), 0.0, 3.0)])
 

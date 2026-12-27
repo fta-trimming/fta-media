@@ -60,7 +60,7 @@ export function furShell(geo, color, opts={}){
   return grp;
 }
 
-export const COLORS={fur:0xd8a26c,furDark:0xb98250,nail:0xeee3cf,nailDark:0x2b2220,quick:0xd8485a};
+export const COLORS={fur:0xd8a26c,furDark:0xb98250,nail:0x8f8378,nailDark:0x2b2220,quick:0xd8485a};
 
 // ふわふわの毛（小さな玉をたくさん）
 function furBlobs(group, sampler, count, seed, sizeMin, sizeMax, color){
@@ -153,7 +153,7 @@ export function makeToeSection(opt={}){
   const bone=new THREE.Mesh(new THREE.CapsuleGeometry(0.16,0.9,8,24),new THREE.MeshStandardMaterial({color:0xece6dc,roughness:.5}));bone.rotation.x=Math.PI/2;bone.position.set(0,1.0,0.25);g.add(bone);
   const L=0.6+1.6*len;const drop=0.55+0.5*len;
   const pts=[new THREE.Vector3(0,1.1,0.9),new THREE.Vector3(0,1.12,0.9+L*0.45),new THREE.Vector3(0,1.1-drop*0.45,0.9+L*0.85),new THREE.Vector3(0,1.1-drop,0.9+L)];
-  const nail=new THREE.Mesh(nailGeo(pts,0.34),new THREE.MeshPhysicalMaterial({color:0xf3ebdd,roughness:.2,transparent:true,opacity:0.42,clearcoat:1,depthWrite:false}));nail.renderOrder=-1;g.add(nail);
+  const nail=new THREE.Mesh(nailGeo(pts,0.34),new THREE.MeshPhysicalMaterial({color:0xb3a79b,roughness:.2,transparent:true,opacity:0.5,clearcoat:1,depthWrite:false}));nail.renderOrder=-1;g.add(nail);
   // クイック：爪の長さに合わせて伸びる
   const qL=0.35+0.55*(opt.quickLen??len);
   const q=[new THREE.Vector3(0,1.08,0.55),new THREE.Vector3(0,1.1,0.9+L*0.45*qL),new THREE.Vector3(0,1.1-drop*0.45*qL,0.9+L*0.85*qL)];
