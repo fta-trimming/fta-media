@@ -106,6 +106,112 @@ SC.s5=(t,T)=>{ // まずは1週間、1頭ごとの時間を書く
   [body,tip,lead].forEach(m=>{m.castShadow=true;pen.add(m);});pen.position.set(px,0.62+0.08*Math.abs(Math.sin(T*9)),pz);pen.rotation.set(0.35,0,-0.55);if(t<0.9)g.add(pen);
   s.add(g);look([0,13.5,8.5-0.4*t],[0,1.6,-0.4]);
 };
+
+// ---- 人（オリジナルのシンプルな形） ----
+function person(col,o={}){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(0.34,0.55,8,20),M(col));b.position.y=0.62;b.castShadow=true;g.add(b);
+  const h=new THREE.Mesh(new THREE.SphereGeometry(0.3,28,20),M(0xf1d3b8));h.position.y=1.42;h.castShadow=true;g.add(h);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.31,28,20,0,Math.PI*2,0,Math.PI*0.5),M(0x3a2e28));hair.position.y=1.45;hair.rotation.x=-0.25;g.add(hair);return g;}
+function chk(ok,sz=0.7){return label(ok?'○':'×',{fg:ok?'#3d6b4f':'#c8700a',fs:150,pad:6,h:sz});}
+function shop(w=3.2,h=1.9,d=2.0){const g=new THREE.Group();const b=rbox(w,h,d,C.green);b.position.y=h/2;g.add(b);const roof=rbox(w+0.3,0.22,d+0.3,C.dark);roof.position.y=h+0.11;g.add(roof);
+  const door=rbox(0.75,1.2,0.06,C.cream);door.position.set(0,0.6,d/2+0.03);g.add(door);const sg=textPlane('お店',{fg:'#ffffff',fs:90,h:0.42});sg.position.set(0,h-0.35,d/2+0.02);g.add(sg);return g;}
+function paperRows(rows,t0,t,o={}){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.PlaneGeometry(o.w||4.2,o.h||3.4),new THREE.MeshStandardMaterial({color:C.cream,roughness:.9}));p.rotation.x=-Math.PI/2;p.position.y=0.02;p.receiveShadow=true;p.userData.noOutline=true;g.add(p);
+  const sh=rbox((o.w||4.2)+0.2,0.08,(o.h||3.4)+0.2,C.dark);sh.position.y=-0.03;g.add(sh);
+  rows.forEach((rw,i)=>{const a=seg(t,t0+i*0.1,t0+i*0.1+0.08);if(a<=0)return;const tp=textPlane(rw,{fs:84,pad:8,h:0.38,fg:'#24402f'});tp.rotation.x=-Math.PI/2;tp.position.set(-(o.w||4.2)/2+0.3+tp.geometry.parameters.width/2,0.05,-(o.h||3.4)/2+0.7+i*0.85);tp.material.opacity=a;g.add(tp);});return g;}
+function pencil(x,y,z,T){const pen=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,2.0,6),M(C.yellow));body.position.y=1.0;const tip=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.32,6),M(0xe9c9a0));tip.rotation.x=Math.PI;tip.position.y=-0.16;
+  [body,tip].forEach(m=>{m.castShadow=true;pen.add(m);});pen.position.set(x,y+0.08*Math.abs(Math.sin(T*9)),z);pen.rotation.set(0.35,0,-0.55);return pen;}
+// 1/1 育成：合う・合わない
+SC.a1=(t,T)=>{ // 環境で変わる：流される・進化する・埋もれる
+  base();const xs=[-1.8,0,1.8];
+  // 流される：動く床
+  const belt=rbox(1.3,0.12,3.2,0xcfdcd4);belt.position.set(xs[0],0.06,0.4);s.add(belt);
+  for(let k=0;k<5;k++){const ph=((T*0.6+k/5)%1);const st=rbox(1.2,0.03,0.08,0xa9bcb0);st.position.set(xs[0],0.14,-1.2+ph*3.2);s.add(st);}
+  const p1=person(0x8f9a94);p1.position.set(xs[0],0.12,lerp(-0.6,1.6,seg(t,0.15,0.95)));p1.rotation.z=0.12*Math.sin(T*3);s.add(p1);
+  // 進化する：階段をのぼる
+  for(let k=0;k<4;k++){const st=rbox(1.2,0.3*(k+1),0.7,C.pale);st.position.set(xs[1],0.15*(k+1),1.3-k*0.7);s.add(st);}
+  const up=seg(t,0.15,0.9)*3;const kk=Math.min(3,Math.floor(up));const fr=up-kk;const p2=person(C.green);p2.position.set(xs[1],0.3*(kk+1)+(kk<3?Math.sin(fr*Math.PI)*0.25+0.3*ease(fr):0),1.3-(kk+(kk<3?ease(fr):0))*0.7);s.add(p2);
+  // 埋もれる：箱の山にしずむ
+  const p3=person(C.orange);p3.position.set(xs[2],-1.3*seg(t,0.2,0.9),0.6);s.add(p3);
+  for(let k=0;k<7;k++){const bx=rbox(0.55,0.4,0.55,k%2?0xd9cbb0:0xe6d9bf);bx.position.set(xs[2]+(k%3-1)*0.45,0.2+Math.floor(k/3)*0.4*seg(t,0.1+k*0.05,0.3+k*0.05),0.6+((k*7)%3-1)*0.45);bx.scale.y=Math.max(0.01,seg(t,0.1+k*0.05,0.3+k*0.05));s.add(bx);}
+  const L=['流される','進化する','埋もれる'];xs.forEach((x,i)=>{const l=label(L[i],{bg:i==1?'#3d6b4f':'#ffffff',fg:i==1?'#ffffff':'#24402f',stroke:'#3d6b4f',fs:88,h:0.55});l.position.set(x,0.1,3.0);l.material.opacity=seg(t,0.1+i*0.08,0.2+i*0.08);s.add(l);});
+  look([0,13.5,12-0.6*t],[0,1.4,-0.6]);
+};
+SC.a2=(t,T)=>{ // 合う人を見きわめて採用
+  base();const sh=shop();sh.position.set(0,0,-1.6);s.add(sh);
+  const slot=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.06,10,40),new THREE.MeshBasicMaterial({color:C.yellow}));slot.position.set(0,2.4,-1.6);slot.userData.noOutline=true;s.add(slot);
+  const xs=[-1.6,0,1.6],ok=[false,true,false],cols=[0x8f9a94,C.green,0x8f9a94];
+  xs.forEach((x,i)=>{const p=person(cols[i]);const st=0.12+i*0.2;const a=seg(t,st,st+0.18);let z=lerp(3.2,0.4,a),xx=lerp(x,0,a*0.6);
+    if(!ok[i]&&t>st+0.18){const b=seg(t,st+0.18,st+0.32);z=lerp(0.4,2.6,b);xx=lerp(x*0.4,x*1.2,b);p.rotation.y=b*Math.PI;}
+    if(ok[i]&&t>st+0.18){const b=seg(t,st+0.18,st+0.3);z=lerp(0.4,-0.4,b);xx=0;}
+    p.position.set(xx,0,z);s.add(p);
+    if(t>st+0.2){const c=chk(ok[i],0.75);c.position.set(xx,2.3,z);c.material.opacity=seg(t,st+0.2,st+0.26);s.add(c);}});
+  if(t>0.78){const l=label('合う人を 見きわめる',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:96,h:0.85});l.scale.multiplyScalar(Math.max(0.01,back(seg(t,0.78,0.86))));l.position.set(0,0.3,3.6);s.add(l);}
+  look([0,12.5,11.5],[0,1.5,-0.6]);
+};
+SC.a3=(t,T)=>{ // 1人か2人から選ぶ → とりあえず採用 → 離職率が上がる
+  base();const sh=shop(2.6,1.8,1.8);sh.position.set(-0.9,0,-1.8);s.add(sh);
+  const cands=[[1.6,1.6],[2.6,1.6]];
+  const hire=seg(t,0.12,0.32),leave=seg(t,0.38,0.58);
+  // 1人目：とりあえず入る→出ていく
+  const p=person(0x8f9a94);let px,pz;if(leave<=0){px=lerp(1.6,-0.9,hire);pz=lerp(1.6,-0.6,hire);}else{px=lerp(-0.9,-2.2,leave);pz=lerp(-0.6,2.6,leave);p.rotation.y=Math.PI*0.8;}
+  if(!(hire>0.98&&leave<0.02))s.add(p);p.position.set(px,0,pz);
+  const p2=person(0x8f9a94);p2.position.set(2.6,0,1.6);if(t<0.66)s.add(p2);
+  if(t<0.36){const l=label('とりあえず 採用',{bg:'#ffffff',stroke:'#3d6b4f',fs:88,h:0.7});l.position.set(2.0,2.5,1.6);l.material.opacity=seg(t,0.06,0.12);s.add(l);}
+  if(t>0.42&&t<0.62){const l=label('すぐ辞める…',{bg:'#c8700a',fg:'#ffffff',fs:88,h:0.7});l.position.set(-1.0,2.6,2.2);l.material.opacity=seg(t,0.42,0.48);s.add(l);}
+  // 離職率のグラフ
+  if(t>0.6){const gx=1.8;const bars=[0.6,1.1,1.8];bars.forEach((hh,i)=>{const H=hh*seg(t,0.62+i*0.06,0.72+i*0.06);if(H>0.01){const b=rbox(0.55,H,0.55,i==2?C.orange:0x9fb8a8);b.position.set(gx-0.75+i*0.75,H/2,0.4);s.add(b);}});
+    const l=label('離職率 ↑',{bg:'#c8700a',fg:'#ffffff',fs:96,h:0.8});l.position.set(1.8,2.9,0.4);l.material.opacity=seg(t,0.8,0.86);s.add(l);
+    const l2=label('辞めていく人の割合',{fs:70,pad:10,h:0.42});l2.position.set(1.8,0,1.4);l2.material.opacity=seg(t,0.8,0.86);s.add(l2);}
+  look([0,12.5,11.5],[0,1.5,-0.6]);
+};
+SC.a4=(t,T)=>{ // 採用の前に3行で書く → 求人と面接で同じものを使う
+  base();const pg=paperRows(['① 大事にしていること','② 合う人','③ 合わない人'],0.06,t);pg.position.set(0,0.12,-0.6);s.add(pg);
+  if(t<0.45)s.add(pencil(lerp(-1.4,1.4,((t-0.06)/0.1*1)%1),0.3,lerp(-1.6,0.2,seg(t,0.06,0.4)),T));
+  if(t>0.48){['求人','面接'].forEach((n,i)=>{const x=i?1.4:-1.4;const a=back(seg(t,0.48+i*0.08,0.6+i*0.08));const c=rbox(2.2,0.1,1.5,i?C.dark:C.green);c.position.set(x,0.1,2.4);c.scale.setScalar(Math.max(0.01,a));s.add(c);
+      const l=textPlane(n,{fg:'#ffffff',fs:100,h:0.5});l.rotation.x=-Math.PI/2;l.position.set(x,0.17,2.4);l.scale.setScalar(Math.max(0.01,a));s.add(l);
+      // 同じ紙が飛んでいく
+      const f=seg(t,0.62+i*0.06,0.8+i*0.06);if(f>0&&f<1){const cp=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.95),new THREE.MeshStandardMaterial({color:C.cream,side:THREE.DoubleSide}));cp.userData.noOutline=true;cp.rotation.x=-Math.PI/2+f*0.6;cp.position.set(lerp(0,x,f),0.5+Math.sin(f*Math.PI)*1.6,lerp(-0.6,2.4,f));s.add(cp);}
+      if(t>0.8+i*0.06){const ck=chk(true,0.6);ck.position.set(x+0.8,0.9,2.0);s.add(ck);}});
+    const l=label('同じものを使う',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:92,h:0.8});l.position.set(0,0.4,4.0);l.material.opacity=seg(t,0.84,0.9);s.add(l);}
+  look([0,12.5,9.5],[0,1.5,-0.4]);
+};
+// 1/2 集客：次はこの週
+function weeks(n,o={}){const g=new THREE.Group();for(let i=0;i<n;i++){const x=(i-(n-1)/2)*(o.dx||1.15);const tile=rbox(0.95,0.14,1.4,o.fill&&o.fill(i)?C.yellow:C.white);tile.position.set(x,0.07,0);g.add(tile);
+    const l=textPlane(`${i+1}週目`,{fs:80,pad:8,h:0.3});l.rotation.x=-Math.PI/2;l.position.set(x,0.15,-0.45);g.add(l);}return g;}
+SC.b1=(t,T)=>{ // 先の予約が見えない
+  base();const g=weeks(4);g.position.set(0,0,-0.8);s.add(g);
+  const fog=new THREE.Mesh(new THREE.PlaneGeometry(5.2,2.2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.55*seg(t,0.1,0.4)}));fog.rotation.x=-Math.PI/2;fog.position.set(0,0.3,-0.8);fog.userData.noOutline=true;s.add(fog);
+  ['休み ？','シフト ？'].forEach((n,i)=>{const l=label(n,{bg:'#ffffff',stroke:'#c8700a',fg:'#c8700a',fs:88,h:0.7});l.position.set(i?1.3:-1.3,1.0+0.15*Math.sin(T*3+i),1.8);l.material.opacity=seg(t,0.3+i*0.12,0.42+i*0.12);s.add(l);});
+  const l=label('先が 見えない',{bg:'#ffffff',stroke:'#3d6b4f',fs:92,h:0.75});l.position.set(0,1.0,-2.6);l.material.opacity=seg(t,0.06,0.16);s.add(l);
+  look([0,11.5,10],[0,1.4,-0.5]);
+};
+SC.b2=(t,T)=>{ // お帰りのときに次の週を伝える（1か月に1回）
+  base();const desk=rbox(3.6,0.9,0.9,C.green);desk.position.set(0,0.45,-1.0);s.add(desk);
+  const st=person(C.dark);st.position.set(0,0,-2.2);s.add(st);const ow=person(0x9aa8c0);ow.position.set(0.9,0,0.4);ow.rotation.y=Math.PI;s.add(ow);
+  const dg=token();dg.position.set(-0.3,0.95,-0.9);dg.rotation.x=0.0;s.add(dg);
+  if(t>0.12){const l=label('次は、この週が\nおすすめです',{bg:'#ffffff',stroke:'#3d6b4f',fs:84,h:1.25});l.position.set(-1.3,2.3,-1.4);l.scale.multiplyScalar(Math.max(0.01,back(seg(t,0.12,0.24))));s.add(l);}
+  const g=weeks(4,{fill:i=>i==3&&t>0.45});g.position.set(0,0,2.4);g.scale.setScalar(0.9);s.add(g);
+  if(t>0.45){const ring=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.06,10,40),new THREE.MeshBasicMaterial({color:C.orange}));ring.rotation.x=-Math.PI/2;ring.position.set(1.55,0.2,2.4);ring.scale.setScalar(Math.max(0.01,back(seg(t,0.45,0.55))));ring.userData.noOutline=true;s.add(ring);}
+  if(t>0.6){const l=label('1か月に1回',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:92,h:0.8});l.position.set(0,0.3,4.2);l.material.opacity=seg(t,0.6,0.68);s.add(l);}
+  look([0,12,11],[0,1.5,-0.4]);
+};
+SC.b3=(t,T)=>{ // カレンダーに「次はこの週」の印 → 先が埋まっていく
+  base();const rows=3;for(let m=0;m<rows;m++){const g=weeks(4,{fill:i=>t>0.15+(m*4+i)*0.05});g.position.set(0.45,0,-2.2+m*1.9);g.scale.setScalar(0.92);s.add(g);
+    const ml=label(`${m+1}か月後`,{fs:70,pad:8,h:0.36});ml.position.set(-2.35,0.2,-2.2+m*1.9);s.add(ml);
+    for(let i=0;i<4;i++){const k=m*4+i;const a=seg(t,0.15+k*0.05,0.22+k*0.05);if(a<=0)continue;const pin=new THREE.Group();const stick=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.7,8),M(C.dark));stick.position.y=0.35;const fl=rbox(0.38,0.26,0.04,C.orange);fl.position.set(0.19,0.56,0);pin.add(stick);pin.add(fl);
+      pin.position.set(0.45+(i-1.5)*1.15*0.92,0.14+(1-ease(a))*1.5,-2.2+m*1.9+0.1);s.add(pin);}}
+  if(t>0.78){const l=label('先まで 埋まっていく',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:92,h:0.8});l.position.set(0,0.3,3.6);l.material.opacity=seg(t,0.78,0.86);s.add(l);}
+  look([0,12.5,10.5],[0,1.4,-0.6]);
+};
+SC.b4=(t,T)=>{ // 間隔がそろうと平準化
+  base();const N=6;const raw=[2.4,0.5,1.9,0.7,2.6,0.6];const lv=seg(t,0.3,0.6);
+  for(let i=0;i<N;i++){const H=Math.max(0.1,lerp(raw[i],1.5,lv))*seg(t,0.02+i*0.03,0.12+i*0.03);const over=H>1.9;const b=rbox(0.62,Math.max(0.01,H),0.62,lv<0.5&&(raw[i]>2||raw[i]<0.8)?C.orange:C.green);b.position.set(-2.4+i*0.96,H/2,0);s.add(b);
+    const l=label(`${i+1}週`,{fs:70,pad:8,h:0.34});l.position.set(-2.4+i*0.96,0.05,0.8);s.add(l);}
+  if(t>0.55){const line=new THREE.Mesh(new THREE.BoxGeometry(6.2,0.05,0.05),new THREE.MeshBasicMaterial({color:C.dark}));line.position.set(0,1.52,0.36);line.scale.x=seg(t,0.55,0.65);line.userData.noOutline=true;s.add(line);}
+  if(t<0.32){const l=label('忙しい週と ひまな週',{bg:'#ffffff',stroke:'#c8700a',fg:'#c8700a',fs:84,h:0.7});l.position.set(0,3.4,0);l.material.opacity=seg(t,0.08,0.14)*(1-seg(t,0.27,0.32));s.add(l);}
+  if(t>0.6){const l=label('平準化 ＝ 毎週ならす',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:92,h:0.8});l.position.set(0,3.0,0);l.material.opacity=seg(t,0.6,0.68);s.add(l);}
+  if(t>0.75){['休み ○','シフト ○'].forEach((n,i)=>{const l=label(n,{bg:'#3d6b4f',fg:'#ffffff',fs:84,h:0.7});l.position.set(i?1.4:-1.4,0.2,2.4);l.material.opacity=seg(t,0.75+i*0.06,0.81+i*0.06);s.add(l);});}
+  look([0,10.5,11],[0,1.6,-0.3]);
+};
 window.renderFrame=(spec,t)=>{const T=t*spec.secs;SC[spec.s](t,T);s.updateMatrixWorld(true);outlines(s);r.render(s,cam);
   s.traverse(o=>{if(o.geometry&&!o.userData.isOl)o.geometry.dispose();});return document.getElementById('c').toDataURL('image/jpeg',0.92);};
 document.fonts.load(`900 40px ${FONT}`).then(()=>{window.__ready=true;});
