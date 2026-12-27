@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {makeRenderer,woodFloor,makePaw,makeToeSection,glowSprite,standardLights,darkBg} from './paw.js';
+const W=1080,H=1920;const r=makeRenderer(document.getElementById('c'),W,H);
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const V3=a=>new THREE.Vector3(...a);
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const CAMS={front:{p:[2.4,1.4,10.0],l:[0,1.05,0.45],f:24},frontLow:{p:[1.6,0.55,6.6],l:[0,0.5,0.6],f:26},
+ side:{p:[6.6,1.3,6.2],l:[0.2,0.75,0.8],f:22},close:{p:[2.8,0.7,4.2],l:[0,0.32,0.8],f:24},
+ section:{p:[7.4,1.2,2.4],l:[0,0.95,1.8],f:26},dew:{p:[-7.0,1.8,4.0],l:[0,1.2,0.3],f:22}};
+let s,cam;
+function disposeScene(){if(!s)return;s.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});r.renderLists.dispose();}
+function lights(){disposeScene();s=new THREE.Scene();darkBg(s);standardLights(s);s.add(woodFloor());}
+function addGlow(obj,amt){if(amt<=0.01)return;obj.userData.toes.forEach(tg=>{const sp=glowSprite('rgba(230,20,10,',0.7);sp.material.opacity=Math.min(1,amt);sp.position.copy(tg.localToWorld(new THREE.Vector3(0,0.12,-0.05)));s.add(sp);});}
+function addRings(obj,amt){if(amt<=0.01)return;obj.userData.toes.forEach(tg=>{const tip=tg.localToWorld(tg.userData.tipLocal.clone());const sc=0.6+amt*1.2;
+  const rg=new THREE.Mesh(new THREE.RingGeometry(0.07,0.095,40),new THREE.MeshBasicMaterial({color:0xf6d77a,transparent:true,opacity:Math.min(1,amt*1.3),side:THREE.DoubleSide,depthTest:false}));rg.renderOrder=998;
+  rg.rotation.x=-Math.PI/2;rg.position.set(tip.x,0.01,tip.z);rg.scale.set(sc,sc,sc);s.add(rg);});}
+// spec.from / spec.to: 足の設定の始めと終わり。spec.k: [始, 終] の時間。spec.push: 歩くたびに押す
+function build(spec,t){
+  lights();
+  const k=spec.k?seg(t,spec.k[0],spec.k[1]):0;
+  const mix=(a,b)=>{const o=JSON.parse(JSON.stringify(a||{}));for(const key in (b||{})){if(typeof b[key]==='number'&&typeof (a||{})[key]==='number')o[key]=lerp(a[key],b[key],k);else if(k>0.5)o[key]=b[key];}return o;};
+  let hit=0;
+  if(spec.view==='section'){const S=mix(spec.from,spec.to);const o=makeToeSection(S);s.add(o);}
+  else{
+    const P=mix(spec.from,spec.to);
+    if(spec.push){const ph=(t*spec.push)%1;hit=Math.pow(Math.sin(ph*Math.PI),2);P.push=(P.push||0)+hit*0.5;P.spread=(P.spread||0.12)+hit*0.32;}
+    const o=makePaw(P);if(spec.lift){o.position.y=spec.lift*(1-hit);}s.add(o);o.updateMatrixWorld(true);
+    let g=spec.glow?lerp(spec.glow[0],spec.glow[1],spec.glowK?seg(t,spec.glowK[0],spec.glowK[1]):k):0;if(spec.push)g*=0.35+0.65*hit;addGlow(o,g);
+    if(spec.rings)addRings(o,spec.push?hit:seg(t,spec.rings[0],spec.rings[1]));
+  }
+  const c0=Object.assign({},CAMS[spec.cam||spec.view]||CAMS.front,spec.camA||{});const c1=Object.assign({},c0,spec.camB||{});const ct=ease(t);
+  cam=new THREE.PerspectiveCamera(lerp(c0.f,c1.f,ct),W/H,0.1,100);cam.position.copy(V3(c0.p).lerp(V3(c1.p),ct));cam.lookAt(V3(c0.l).lerp(V3(c1.l),ct));cam.updateMatrixWorld(true);
+}
+globalThis.FUR_LAYERS=18;
+window.anchors=(spec,t)=>{build(spec,t);const out={};const P=v=>{const q=v.clone().project(cam);return {x:(q.x+1)/2*W,y:(1-q.y)/2*H};};
+ s.traverse(o=>{if(o.userData&&o.userData.toes){o.userData.toes.forEach((tg,i)=>{out['tip'+i]=P(tg.localToWorld(tg.userData.tipLocal.clone()));out['base'+i]=P(tg.localToWorld(new THREE.Vector3(0,0.12,-0.05)));});out.pad=P(o.localToWorld(new THREE.Vector3(0,0.12,0.5)));if(o.userData.dew){const d=o.userData.dew;out.dew=P(d.localToWorld(d.userData.tipLocal.clone()));}}
+  if(o.userData&&o.userData.quickTip){out.qtip=P(o.localToWorld(o.userData.quickTip.clone()));out.ntip=P(o.localToWorld(o.userData.nailTip.clone()));out.nail=P(o.localToWorld(o.userData.pts[2].clone()));}});return out;};
+window.renderFrame=(spec,t)=>{build(spec,t);r.render(s,cam);return document.getElementById('c').toDataURL('image/jpeg',0.92);};
+window.__ready=true;
+</script></body></html>
