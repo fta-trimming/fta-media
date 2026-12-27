@@ -95,6 +95,18 @@ export function makePaw(opt={}){
     if(opt.cut){ // 先を平らに切った形：長さを短くして先を太いまま止める
       const c2=[new THREE.Vector3(0,0.02,0.24),new THREE.Vector3(0,0.0,0.36),new THREE.Vector3(0,-0.04,0.44)];
       const cg=nailGeoBlunt(c2,0.08);const n=new THREE.Mesh(cg,nailMat);n.castShadow=true;tg.add(n);tg.userData.tipLocal=c2[2].clone();
+    } else if(opt.breakIdx===i && (opt.breakT||0)>0.001){ // 折れる爪：途中で割れて、先が落ちる
+      const bt=opt.breakT;const SPL=0.55;const curve=new THREE.CatmullRomCurve3(pts);
+      const baseG=nailGeoRange(curve,0.08,0,SPL);const b=new THREE.Mesh(baseG,nailMat);b.castShadow=true;tg.add(b);
+      const sp=curve.getPointAt(SPL);
+      // ギザギザの割れ目
+      const shardM=new THREE.MeshStandardMaterial({color:0xf7f0e2,roughness:.6});
+      for(let k=0;k<5;k++){const sh=new THREE.Mesh(new THREE.ConeGeometry(0.018,0.06,6),shardM);const a=k/5*Math.PI*2;sh.position.set(sp.x+Math.cos(a)*0.035,sp.y+Math.sin(a)*0.03,sp.z+0.01);sh.rotation.x=Math.PI/2;tg.add(sh);}
+      const tipG=nailGeoRange(curve,0.08,SPL,1,sp);const tipM=new THREE.Mesh(tipG,nailMat);tipM.castShadow=true;
+      const piv=new THREE.Group();piv.position.copy(sp);piv.add(tipM);
+      const f=Math.min(1,Math.max(0,(bt-0.25)/0.75));const ff=f*f;
+      piv.rotation.x=0.25*Math.min(1,bt/0.25)+1.3*ff;piv.rotation.z=0.7*ff;piv.position.y=sp.y-ff*(sp.y+0.27);piv.position.z=sp.z+0.5*f;piv.position.x=sp.x+0.18*f;
+      tg.add(piv);tg.userData.tipLocal=sp.clone();tg.userData.breakLocal=sp.clone();
     } else {const nail=new THREE.Mesh(geo,nailMat);nail.castShadow=true;tg.add(nail);tg.userData.tipLocal=pts[pts.length-1].clone();}
     g.add(tg);toes.push(tg);
   });
@@ -105,6 +117,15 @@ export function makePaw(opt={}){
   g.userData.toes=toes;return g;
 }
 
+export function nailGeoRange(curve,r0,a,b,origin){
+  const N=30,M=20;const pos=[],idx=[];const frames=curve.computeFrenetFrames(60,false);
+  for(let i=0;i<=N;i++){const t=a+(b-a)*i/N;const p=curve.getPointAt(t);const fi=Math.min(60,Math.round(t*60));const rr=r0*Math.pow(1-t,0.75)+0.006;
+    for(let j=0;j<=M;j++){const an=j/M*Math.PI*2;const n=frames.normals[fi].clone().multiplyScalar(Math.cos(an)*rr*1.15).add(frames.binormals[fi].clone().multiplyScalar(Math.sin(an)*rr*0.85));let x=p.x+n.x,y=p.y+n.y,z=p.z+n.z;if(origin){x-=origin.x;y-=origin.y;z-=origin.z;}pos.push(x,y,z);}}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const q=i*(M+1)+j,w=q+M+1;idx.push(q,w,q+1,w,w+1,q+1);}
+  const c0=pos.length/3;const p0=curve.getPointAt(a);pos.push(p0.x-(origin?origin.x:0),p0.y-(origin?origin.y:0),p0.z-(origin?origin.z:0));for(let j=0;j<M;j++)idx.push(c0,j+1,j);
+  const c1=pos.length/3;const p1=curve.getPointAt(b);pos.push(p1.x-(origin?origin.x:0),p1.y-(origin?origin.y:0),p1.z-(origin?origin.z:0));for(let j=0;j<M;j++)idx.push(c1,N*(M+1)+j,N*(M+1)+j+1);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g;
+}
 export function nailGeoBlunt(points,r0=0.08){
   const curve=new THREE.CatmullRomCurve3(points);const N=24,M=20;const pos=[],idx=[];const frames=curve.computeFrenetFrames(N,false);
   for(let i=0;i<=N;i++){const t=i/N;const p=curve.getPointAt(t);const rr=r0*(1-0.25*t);
