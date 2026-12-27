@@ -15,9 +15,9 @@ export function woodFloor(){
   if(_woodTex){const m=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:_woodTex,roughness:.85}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/2;m.receiveShadow=true;return m;}
   const wc=document.createElement('canvas');wc.width=1024;wc.height=1024;const w=wc.getContext('2d');const R=rand(7);
   const BR=globalThis.STYLE==='bright';
-  for(let i=0;i<8;i++){const y=i*128;const b=BR?[214+((i*37)%18),182+((i*23)%14),142+((i*11)%10)]:[112+((i*37)%26),70+((i*23)%16),42+((i*11)%10)];w.fillStyle=`rgb(${b})`;w.fillRect(0,y,1024,128);
-    for(let k=0;k<70;k++){w.strokeStyle=`rgba(40,22,10,${0.04+R()*0.12})`;w.lineWidth=1+R()*2;w.beginPath();const yy=y+R()*128;w.moveTo(0,yy);for(let x=0;x<=1024;x+=48)w.lineTo(x,yy+Math.sin(x/90+k)*3);w.stroke();}
-    w.fillStyle='rgba(20,10,5,.6)';w.fillRect(0,y,1024,3);}
+  for(let i=0;i<8;i++){const y=i*128;const b=BR?[238+((i*37)%10),228+((i*23)%8),210+((i*11)%8)]:[112+((i*37)%26),70+((i*23)%16),42+((i*11)%10)];w.fillStyle=`rgb(${b})`;w.fillRect(0,y,1024,128);
+    for(let k=0;k<70;k++){w.strokeStyle=`rgba(40,22,10,${BR?0.02+R()*0.05:0.04+R()*0.12})`;w.lineWidth=1+R()*2;w.beginPath();const yy=y+R()*128;w.moveTo(0,yy);for(let x=0;x<=1024;x+=48)w.lineTo(x,yy+Math.sin(x/90+k)*3);w.stroke();}
+    w.fillStyle=BR?'rgba(120,90,60,.35)':'rgba(20,10,5,.6)';w.fillRect(0,y,1024,3);}
   const t=new THREE.CanvasTexture(wc);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3);t.anisotropy=8;_woodTex=t;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({map:t,roughness:.85}));
   m.rotation.x=-Math.PI/2;m.rotation.z=Math.PI/2;m.receiveShadow=true;return m;
@@ -44,7 +44,7 @@ function softBump(){if(_softBump)return _softBump;const c=document.createElement
   for(let i=0;i<500;i++){const px=R()*256,py=R()*256,r=6+R()*14;const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(128,128,128,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();}
   _softBump=new THREE.CanvasTexture(c);_softBump.wrapS=_softBump.wrapT=THREE.RepeatWrapping;_softBump.repeat.set(3,3);return _softBump;}
 export function furShell(geo, color, opts={}){
-  if(globalThis.STYLE==='bright'){const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:new THREE.Color(color===0xecc391?0xe2a86c:color),roughness:0.85,sheen:1.0,sheenRoughness:0.6,sheenColor:new THREE.Color(0xfff1df),bumpMap:softBump(),bumpScale:0.6}));m.castShadow=true;m.receiveShadow=true;const gr=new THREE.Group();gr.add(m);return gr;}
+  if(globalThis.STYLE==='bright'){const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:new THREE.Color(color===0xecc391?0xc98850:color),roughness:0.85,sheen:1.0,sheenRoughness:0.6,sheenColor:new THREE.Color(0xfff1df),bumpMap:softBump(),bumpScale:0.6}));m.castShadow=true;m.receiveShadow=true;const gr=new THREE.Group();gr.add(m);return gr;}
   const layers=opts.layers??(globalThis.FUR_LAYERS||28), len=opts.len??0.09, rep=opts.rep??60;const grp=new THREE.Group();
   const base=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:new THREE.Color(color).multiplyScalar(0.55),roughness:1}));base.castShadow=true;base.receiveShadow=true;grp.add(base);
   for(let i=1;i<=layers;i++){const h=i/layers;
@@ -181,7 +181,7 @@ let _bgTex=null;
 export function darkBg(s){
   if(_bgTex){s.background=_bgTex;return;}
   const bg=document.createElement('canvas');bg.width=4;bg.height=512;const g=bg.getContext('2d');
-  const gr=g.createLinearGradient(0,0,0,512);if(globalThis.STYLE==='bright'){gr.addColorStop(0,'#fbf7f0');gr.addColorStop(.6,'#f3ede3');gr.addColorStop(1,'#e8dccb');}else{gr.addColorStop(0,'#2f2320');gr.addColorStop(.55,'#231a17');gr.addColorStop(1,'#140e0c');}g.fillStyle=gr;g.fillRect(0,0,4,512);
+  const gr=g.createLinearGradient(0,0,0,512);if(globalThis.STYLE==='bright'){gr.addColorStop(0,'#fdf3d2');gr.addColorStop(.6,'#f9e9b8');gr.addColorStop(1,'#f3dc9c');}else{gr.addColorStop(0,'#2f2320');gr.addColorStop(.55,'#231a17');gr.addColorStop(1,'#140e0c');}g.fillStyle=gr;g.fillRect(0,0,4,512);
   _bgTex=new THREE.CanvasTexture(bg);_bgTex.colorSpace=THREE.SRGBColorSpace;s.background=_bgTex;
 }
 
@@ -236,3 +236,10 @@ export function makeDog(opt={}){
   g.userData.navel=new THREE.Vector3(0.15,1.32,0);
   return g;
 }
+
+// 明るい版：形のふちに細い茶色の線（背景・床と同化しないように）
+const _olMats={};
+function olMat(w){if(_olMats[w])return _olMats[w];const m=new THREE.MeshBasicMaterial({color:0x3a271d,side:THREE.BackSide});
+  m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed = position + normalize(normal) * '+w.toFixed(4)+';');};m.customProgramCacheKey=()=>'ol'+w;_olMats[w]=m;return m;}
+export function addOutlines(root,w=0.012){const list=[];root.traverse(o=>{if(!o.isMesh||o.userData.isOl||o.userData.ol||o.userData.noOutline)return;const g=o.geometry;if(!g||g.type==='PlaneGeometry'||!g.attributes.normal)return;const mt=Array.isArray(o.material)?o.material[0]:o.material;if(!mt||mt.transparent||mt.blending===THREE.AdditiveBlending)return;if(mt.clearcoat>0)return;if(mt.color){const c=mt.color;if(c.r+c.g+c.b>2.4)return;}list.push(o);});
+  for(const o of list){const sc=new THREE.Vector3();o.getWorldScale(sc);const ww=w/Math.max(1e-3,(sc.x+sc.y+sc.z)/3);const m=new THREE.Mesh(o.geometry,olMat(Math.round(ww*1000)/1000));m.userData.isOl=true;m.castShadow=false;m.receiveShadow=false;o.userData.ol=true;o.add(m);}}
