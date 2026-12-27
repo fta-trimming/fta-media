@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// 生産性研究部門の動くイラスト（緑＋黄色）。オリジナルの3D。
+import * as THREE from 'three';
+const W=1080,H=1920;
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H,false);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.NoToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const back=t=>{t=Math.min(1,Math.max(0,t));const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+const C={green:0x3d6b4f,dark:0x24402f,pale:0xe8f2ec,yellow:0xf6d77a,gold:0xf2c14e,white:0xffffff,orange:0xc8700a,cream:0xfbfaf4};
+const FONT='"Noto Sans CJK JP","Noto Sans CJK SC",sans-serif';
+let s,cam;
+// ---- 共通 ----
+const _tex={};
+function bgTex(){if(_tex.bg)return _tex.bg;const c=document.createElement('canvas');c.width=4;c.height=512;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#f7fbf8');gr.addColorStop(.5,'#e8f2ec');gr.addColorStop(1,'#d5e8db');g.fillStyle=gr;g.fillRect(0,0,4,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return _tex.bg=t;}
+function pawTex(){if(_tex.paw)return _tex.paw;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,256,256);g.fillStyle='#24402f';
+  g.beginPath();g.ellipse(128,160,46,38,0,0,Math.PI*2);g.fill();[[70,100],[105,72],[151,72],[186,100]].forEach(([x,y])=>{g.beginPath();g.ellipse(x,y,20,25,0,0,Math.PI*2);g.fill();});
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return _tex.paw=t;}
+function textTex(text,o={}){const key=JSON.stringify([text,o]);if(_tex[key])return _tex[key];const fs=o.fs||110,pad=o.pad??44;const c=document.createElement('canvas');const g=c.getContext('2d');g.font=`900 ${fs}px ${FONT}`;
+  const lines=text.split('\n');const w=Math.ceil(Math.max(...lines.map(l=>g.measureText(l).width))+pad*2),h=Math.ceil(lines.length*fs*1.25+pad*1.3);c.width=w;c.height=h;
+  if(o.bg){g.fillStyle=o.bg;const rr=o.r??h*0.3;g.beginPath();g.roundRect(4,4,w-8,h-8,rr);g.fill();if(o.stroke){g.lineWidth=8;g.strokeStyle=o.stroke;g.stroke();}}
+  g.font=`900 ${fs}px ${FONT}`;g.fillStyle=o.fg||'#24402f';g.textAlign='center';g.textBaseline='middle';lines.forEach((l,i)=>g.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*fs*1.25));
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.userData={w,h};return _tex[key]=t;}
+function label(text,o={}){const t=textTex(text,o);const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false}));const hh=o.h||0.6;m.scale.set(hh*t.userData.w/t.userData.h,hh,1);m.renderOrder=999;m.userData.noOutline=true;return m;}
+function textPlane(text,o={}){const t=textTex(text,o);const hh=o.h||0.4;const m=new THREE.Mesh(new THREE.PlaneGeometry(hh*t.userData.w/t.userData.h,hh),new THREE.MeshBasicMaterial({map:t,transparent:true}));m.userData.noOutline=true;return m;}
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55},o));
+function rbox(w,h,d,col,rad=0.08){const g=new THREE.BoxGeometry(w,h,d,2,2,2);const m=new THREE.Mesh(g,M(col));m.castShadow=m.receiveShadow=true;return m;}
+function token(){const top=new THREE.MeshStandardMaterial({map:pawTex(),roughness:.5});const side=M(C.white);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.16,40),[side,top,side]);m.castShadow=true;return m;}
+function coin(){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.12,40),M(C.gold,{metalness:.35,roughness:.35}));m.castShadow=true;return m;}
+const _olMats={};
+function olMat(w){if(_olMats[w])return _olMats[w];const m=new THREE.MeshBasicMaterial({color:0x1d3326,side:THREE.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed = position + normalize(normal) * '+w.toFixed(4)+';');};m.customProgramCacheKey=()=>'ol'+w;return _olMats[w]=m;}
+function outlines(root,w=0.02){const L=[];root.traverse(o=>{if(!o.isMesh||o.userData.isOl||o.userData.ol||o.userData.noOutline)return;const g=o.geometry;if(!g||g.type==='PlaneGeometry'||!g.attributes.normal)return;L.push(o);});
+  for(const o of L){const sc=new THREE.Vector3();o.getWorldScale(sc);const k=(sc.x+sc.y+sc.z)/3;if(k<0.02)continue;const m=new THREE.Mesh(o.geometry,olMat(Math.round(w/k*1000)/1000));m.userData.isOl=true;o.userData.ol=true;o.add(m);}}
+function base(){s=new THREE.Scene();s.background=bgTex();
+  s.add(new THREE.HemisphereLight(0xffffff,0xb7d3c0,1.45));const d=new THREE.DirectionalLight(0xffffff,1.7);d.position.set(4,11,7);d.castShadow=true;d.shadow.mapSize.set(2048,2048);const sc=d.shadow.camera;sc.left=-9;sc.right=9;sc.top=9;sc.bottom=-9;sc.near=1;sc.far=40;d.shadow.bias=-0.0005;d.shadow.radius=4;s.add(d);
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:0xeef6f0,roughness:.95}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
+  cam=new THREE.PerspectiveCamera(40,W/H,0.1,200);}
+function look(p,tg){cam.position.set(...p);cam.lookAt(...tg);}
+// 予約表（5×5）
+function board(fill,x0=0,z0=0,sc=1,dropT=null){const g=new THREE.Group();const b=rbox(4.3,0.22,4.9,C.green);b.position.y=0.11;g.add(b);
+  const hd=rbox(4.3,0.24,0.7,C.dark);hd.position.set(0,0.13,-2.1);g.add(hd);const tl=textPlane('予約表',{fg:'#ffffff',fs:90,h:0.5});tl.rotation.x=-Math.PI/2;tl.position.set(0,0.26,-2.1);g.add(tl);
+  const n=Math.floor(fill);for(let i=0;i<25;i++){const cx=(i%5-2)*0.8,cz=(Math.floor(i/5)-2)*0.8+0.35;const tile=rbox(0.68,0.06,0.68,C.pale);tile.position.set(cx,0.25,cz);g.add(tile);
+    if(i<n||(i===n&&fill>n)){const tk=token();const a=i<n?1:(fill-n);tk.position.set(cx,0.36+(1-back(a))*0+ (1-ease(a))*2.5,cz);tk.scale.setScalar(0.95);g.add(tk);}}
+  g.position.set(x0,0,z0);g.scale.setScalar(sc);return g;}
+function stack(n,x,z,frac=1){const g=new THREE.Group();const N=Math.floor(n);for(let i=0;i<N;i++){const c=coin();c.position.set(x+Math.sin(i*1.7)*0.03,0.06+i*0.125,z+Math.cos(i*2.3)*0.03);g.add(c);}
+  if(n>N){const c=coin();const a=n-N;c.position.set(x,0.06+N*0.125+(1-ease(a))*1.6,z);g.add(c);}return g;}
+// ---- 場面 ----
+const SC={};
+SC.s2=(t,T)=>{ // 予約は埋まっているのに、月末に残らない
+  base();const fill=25*seg(t,0.04,0.42);s.add(board(fill,0,-1.7,1));
+  const grow=12*seg(t,0.18,0.42);const leave=seg(t,0.5,0.86);const left=Math.max(1,grow-(grow-1)*leave);
+  s.add(stack(Math.min(grow,left),-1.3,2.7));
+  if(leave>0&&leave<1){for(let k=0;k<6;k++){const ph=(leave*3+k/6)%1;const c=coin();c.position.set(-1.3-ph*1.6,0.9+ph*1.5,2.7+ph*0.6);c.rotation.set(ph*6,ph*4,0);c.scale.setScalar(1-ph*0.7);s.add(c);}}
+  if(t>0.12){const l=label('予約は いっぱい',{bg:'#ffffff',stroke:'#3d6b4f',fs:96,h:0.95});l.position.set(0,0.7,-4.0);l.material.opacity=seg(t,0.12,0.2);s.add(l);}
+  if(t>0.52){const l=label('月末の残り…',{bg:'#c8700a',fg:'#ffffff',fs:96,h:0.95});l.position.set(1.4,0.8+0.4*(1-seg(t,0.52,0.62)),2.9);l.material.opacity=seg(t,0.52,0.6);s.add(l);}
+  look([0,13.5-0.6*t,11-0.8*t],[0,1.6,-0.6]);
+};
+SC.s3=(t,T)=>{ // 1日1頭 → 25頭 → 15万円 → 180万円
+  base();const pa=seg(t,0.02,0.3),pb=seg(t,0.34,0.6),pc=seg(t,0.64,0.94);
+  const bsc=lerp(1,0.7,pb)*(1-seg(t,0.64,0.76));const bz=lerp(-0.6,-2.6,pb);
+  if(bsc>0.01)s.add(board(25*pa,0,bz,bsc));
+  if(t<0.66&&t>0.04){const l=label('1日1頭 × 25日\n＝ 25頭',{bg:'#ffffff',stroke:'#3d6b4f',fs:90,h:1.5});l.position.set(0,1.8,bz-3.0*bsc);l.material.opacity=seg(t,0.16,0.26)*(1-seg(t,0.33,0.38));s.add(l);}
+  if(t>0.36&&t<0.78){const n=15*seg(t,0.38,0.58);s.add(stack(n,0,2.6));
+    const l=label('25頭 × 6,000円\n＝ 15万円',{bg:'#ffffff',stroke:'#3d6b4f',fs:90,h:1.5});l.position.set(0,3.4,3.2);l.material.opacity=seg(t,0.46,0.54)*(1-seg(t,0.64,0.7));s.add(l);}
+  if(t>0.66){for(let m=0;m<12;m++){const st=0.68+m*0.016;const n=15*seg(t,st,st+0.08);const x=-2.6+(m%6)*1.04,z=(Math.floor(m/6))*2.5-0.7;if(n>0.01)s.add(stack(n,x,z));
+    }
+    {const l=label('12か月分',{bg:'#ffffff',stroke:'#3d6b4f',fs:90,h:0.8});l.position.set(0,0.2,3.3);l.material.opacity=seg(t,0.72,0.8);s.add(l);}
+    if(t>0.84){const l=label('1年で 180万円',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:120,h:1.35});const k=back(seg(t,0.84,0.92));l.scale.multiplyScalar(Math.max(0.01,k));l.position.set(0,2.7,-2.4);s.add(l);}}
+  look([0,13.5,11.5],[0,1.7,-0.4]);
+};
+SC.s4=(t,T)=>{ // ボトルネック＝詰まり所（上から下へ流れる）
+  base();const zs=[-3.6,-1.2,1.2,3.6],names=['シャンプー','ドライ','カット','仕上げ'];
+  const lane=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.12,10.0),M(0xf7fbf8));lane.position.set(1.05,0.06,0);lane.receiveShadow=true;s.add(lane);
+  const hot=seg(t,0.35,0.5);
+  zs.forEach((z,i)=>{const b=rbox(2.2,1.0,1.5,i===1?new THREE.Color(C.green).lerp(new THREE.Color(C.orange),hot).getHex():C.green);b.position.set(-1.0,0.5,z);s.add(b);
+    const l=textPlane(names[i],{fg:'#ffffff',fs:90,h:0.42});l.rotation.x=-Math.PI/2;l.position.set(-1.0,1.02,z);s.add(l);});
+  const v=2.8,d0=0.5,D=1.5,gap=0.66,z0=-5.0,zq=-1.2-0.8,v2=3.2;const N=12;let prevR=-1e9;const rel=[];
+  for(let i=0;i<N;i++){const arr=i*d0+(zq-z0)/v;const ri=Math.max(arr,prevR+D)+0.3;rel.push(ri);prevR=ri;}
+  for(let i=0;i<N;i++){let z;if(T>=rel[i]){z=-1.2+v2*(T-rel[i]);}else{let ahead=0;for(let k=0;k<i;k++)if(T<rel[k])ahead++;z=Math.min(z0+v*(T-i*d0),zq-ahead*gap);}
+    if(z<z0-0.01||z>5.0)continue;const tk=token();tk.position.set(1.05,0.21,z);tk.scale.setScalar(1.05);s.add(tk);}
+  if(t>0.4){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.07,12,64),new THREE.MeshBasicMaterial({color:C.orange}));ring.rotation.x=-Math.PI/2;ring.position.set(0,0.14,-1.2);const p=1+0.06*Math.sin(T*7);ring.scale.setScalar(p*seg(t,0.4,0.5));ring.userData.noOutline=true;s.add(ring);
+    const l=label('ここが 詰まり所',{bg:'#c8700a',fg:'#ffffff',fs:96,h:0.95});l.position.set(0.2,2.0+0.3*(1-seg(t,0.42,0.52)),-3.4);l.material.opacity=seg(t,0.42,0.5);s.add(l);}
+  look([0,14.5,10.5-0.5*t],[0,1.6,-0.6]);
+};
+SC.s5=(t,T)=>{ // まずは1週間、1頭ごとの時間を書く
+  base();const g=new THREE.Group();const cb=rbox(5.0,0.18,6.2,C.dark);cb.position.y=0.09;g.add(cb);const clip=rbox(1.6,0.3,0.5,0x8aa596);clip.position.set(0,0.3,-3.0);g.add(clip);
+  const paper=new THREE.Mesh(new THREE.PlaneGeometry(4.6,5.8),new THREE.MeshStandardMaterial({color:C.cream,roughness:.9}));paper.rotation.x=-Math.PI/2;paper.position.y=0.19;paper.receiveShadow=true;paper.userData.noOutline=true;g.add(paper);
+  const ttl=textPlane('1週間 施術時間メモ',{fg:'#24402f',fs:96,h:0.5});ttl.rotation.x=-Math.PI/2;ttl.position.set(0,0.2,-2.3);g.add(ttl);
+  const days=['月','火','水','木','金','土','日'];days.forEach((dname,i)=>{const x=-1.95+i*0.65;const bx=rbox(0.52,0.06,0.52,C.pale);bx.position.set(x,0.22,-1.5);g.add(bx);const dl=textPlane(dname,{fs:80,pad:8,h:0.26});dl.rotation.x=-Math.PI/2;dl.position.set(x,0.26,-1.5);g.add(dl);
+    const a=seg(t,0.04+i*0.045,0.1+i*0.045);if(a>0){const ck=textPlane('✓',{fg:'#3d6b4f',fs:110,pad:4,h:0.5});ck.rotation.x=-Math.PI/2;ck.position.set(x+0.05,0.3,-1.52);ck.scale.setScalar(Math.max(0.01,back(a)));g.add(ck);}});
+  const rows=[['シャンプー',30],['ドライ',40],['カット',30]];rows.forEach(([n,m],i)=>{const z=-0.45+i*1.0;const nl=textPlane(n,{fs:84,pad:8,h:0.34});nl.rotation.x=-Math.PI/2;nl.position.set(-1.45,0.22,z);g.add(nl);
+    const full=2.2*(m/40);const L=full*seg(t,0.36+i*0.06,0.5+i*0.06);if(L>0.01){const bar=rbox(L,0.14,0.42,i===1?C.orange:C.green);bar.position.set(-0.5+L/2,0.27,z);g.add(bar);}
+    if(t>0.42+i*0.06){const ml=textPlane(m+'分',{fs:84,pad:8,h:0.32});ml.rotation.x=-Math.PI/2;ml.position.set(-0.5+full+0.45,0.22,z);g.add(ml);}});
+  if(t>0.64){const sh=new THREE.Shape();for(let k=0;k<10;k++){const rr=k%2?0.18:0.42;const a=k/10*Math.PI*2+Math.PI/2;k?sh.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):sh.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+    const st=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.12,bevelEnabled:true,bevelSize:0.03,bevelThickness:0.03,bevelSegments:2}),M(C.yellow,{emissive:0x6b5410,emissiveIntensity:0.3}));st.castShadow=true;
+    const k=back(seg(t,0.64,0.74));st.scale.setScalar(Math.max(0.01,k));st.rotation.set(-Math.PI/2+0.5,0,T*1.2);st.position.set(2.05,0.55+0.25*Math.sin(T*4)*seg(t,0.74,0.8),0.55);g.add(st);
+    const l=label('いちばん長い所に ★',{bg:'#f6d77a',fg:'#24402f',stroke:'#24402f',fs:92,h:0.85});l.position.set(0,1.4,3.6);l.material.opacity=seg(t,0.7,0.78);g.add(l);}
+  const pz=t<0.36?-1.5:lerp(-0.45,1.55,seg(t,0.36,0.62));const px=t<0.36?lerp(-1.95,2.0,seg(t,0.04,0.36)):lerp(-0.2,1.6,((t-0.36)/0.26*3)%1);
+  const pen=new THREE.Group();const body=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,2.0,6),M(C.yellow));body.position.y=1.0;const tip=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.32,6),M(0xe9c9a0));tip.rotation.x=Math.PI;tip.position.y=-0.16;const lead=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.1,6),M(C.dark));lead.rotation.x=Math.PI;lead.position.y=-0.3;
+  [body,tip,lead].forEach(m=>{m.castShadow=true;pen.add(m);});pen.position.set(px,0.62+0.08*Math.abs(Math.sin(T*9)),pz);pen.rotation.set(0.35,0,-0.55);if(t<0.9)g.add(pen);
+  s.add(g);look([0,13.5,8.5-0.4*t],[0,1.6,-0.4]);
+};
+window.renderFrame=(spec,t)=>{const T=t*spec.secs;SC[spec.s](t,T);s.updateMatrixWorld(true);outlines(s);r.render(s,cam);
+  s.traverse(o=>{if(o.geometry&&!o.userData.isOl)o.geometry.dispose();});return document.getElementById('c').toDataURL('image/jpeg',0.92);};
+document.fonts.load(`900 40px ${FONT}`).then(()=>{window.__ready=true;});
+</script></body></html>
