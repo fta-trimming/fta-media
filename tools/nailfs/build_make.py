@@ -15,11 +15,17 @@ def run_all(V, TITLE, only, HERE, FPS, wav):
 
 def run(V, TITLE, only, HERE, FPS, wav):
     tmp = tempfile.mkdtemp(prefix='fs_'); os.makedirs(f'{HERE}/video', exist_ok=True)
+    def OVS(s):
+        o = s['ov']
+        if not o: return []
+        if isinstance(o, list): return [dict(svg=x[0], at=x[1], end=(x[2] if len(x) > 2 else None)) for x in o]
+        return [dict(svg=o, at=s['at'], end=None)]
     # 1) 3Dの点を取る（重ねの位置）
     req = []
     for d in only:
         for i, s in enumerate(V[d][1]):
-            if s['ov'] and '${A.' in s['ov']: req.append({'key': f'{d}_{i}', 'spec': s['spec'], 't': max(s['at'], 0.0) if not s['spec'].get('still') else 0.0})
+            for k, o in enumerate(OVS(s)):
+                if '${A.' in o['svg']: req.append({'key': f'{d}_{i}_{k}', 'spec': s['spec'], 't': max(o['at'], 0.0) if not s['spec'].get('still') else 0.0})
     json.dump(req, open(f'{tmp}/req.json', 'w'), ensure_ascii=False)
     subprocess.run(['node', f'{HERE}/anchors.js', f'{tmp}/req.json', f'{tmp}/anc.json'], check=True)
     anc = json.load(open(f'{tmp}/anc.json'))
@@ -30,9 +36,8 @@ def run(V, TITLE, only, HERE, FPS, wav):
         for i, s in enumerate(sc):
             cap = f"<div class='tag'><span>{tag}</span></div><div class='st'>{TITLE[d]}</div><div class='cap'>{s['a']}<br><span class='y'>{s['b']}</span></div><div class='br'>@naohide_fujiwara</div><div class='mk'>模式図</div>"
             pages.append((f'{tmp}/c_{d}_{i}.png', f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{cap}</body></html>", None))
-            if s['ov']:
-                A = anc.get(f'{d}_{i}', {})
-                pages.append((f'{tmp}/o_{d}_{i}.png', s['ov'], A))
+            for k, o in enumerate(OVS(s)):
+                pages.append((f'{tmp}/o_{d}_{i}_{k}.png', o['svg'], anc.get(f'{d}_{i}_{k}', {})))
     js = ["const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'});const p=await b.newPage({viewport:{width:1080,height:1920}});"]
     for k, (png, html, A) in enumerate(pages):
         if A is None:
@@ -54,9 +59,10 @@ def run(V, TITLE, only, HERE, FPS, wav):
             else:
                 vin = ['-framerate', str(FPS), '-i', f'{HERE}/frames/{d}_{i}/f%04d.jpg']; vf0 = '[0:v]framerate=fps=30:interp_start=0:interp_end=255:scene=100,tpad=stop_mode=clone:stop_duration=1'
             ins = vin + ['-loop', '1', '-i', f'{tmp}/c_{d}_{i}.png']; fc = f"{vf0},scale=1080:1920[b];[b][1:v]overlay=0:0[v1]"; last = 'v1'; n = 2
-            if s['ov']:
-                ins += ['-loop', '1', '-i', f'{tmp}/o_{d}_{i}.png']; st = s['at'] * D
-                fc += f";[{n}:v]format=rgba,fade=in:st={st:.2f}:d=0.3:alpha=1[ov];[{last}][ov]overlay=0:0[v2]"; last = 'v2'; n += 1
+            for k, o in enumerate(OVS(s)):
+                ins += ['-loop', '1', '-i', f'{tmp}/o_{d}_{i}_{k}.png']; st = o['at'] * D
+                fo = f",fade=out:st={o['end']*D:.2f}:d=0.3:alpha=1" if o['end'] else ''
+                fc += f";[{n}:v]format=rgba,fade=in:st={st:.2f}:d=0.3:alpha=1{fo}[ov{k}];[{last}][ov{k}]overlay=0:0[w{k}]"; last = f'w{k}'; n += 1
             fd = 0.2; fin = '' if i == 0 else f'fade=in:0:{int(fd*30)},'
             fc += f";[{last}]{fin}fade=out:st={D-fd:.3f}:d={fd},trim=duration={D:.3f}[o];[{n}:a]apad,atrim=0:{D:.3f}[a]"
             seg = f'{tmp}/s_{d}_{i}.mp4'

@@ -217,10 +217,15 @@ export function makeDog(opt={}){
   add(new THREE.SphereGeometry(0.32,28,20),[-1.6,2.85,0]);                      // しっぽ
   const nose=new THREE.Mesh(new THREE.SphereGeometry(0.1,20,14),new THREE.MeshStandardMaterial({color:0x1a1210,roughness:.4}));nose.position.set(2.68,3.22,0);g.add(nose);
   const eyeM=new THREE.MeshStandardMaterial({color:0x111111,roughness:.2});[0.3,-0.3].forEach(z=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.075,16,12),eyeM);e.position.set(2.15,3.5,z);g.add(e);});
-  // 脚（4本）
-  [[0.95,0.42],[0.95,-0.42],[-0.95,0.42],[-0.95,-0.42]].forEach(([x,z])=>{
-    add(new THREE.CylinderGeometry(0.24,0.28,1.75,24),[x,0.95,z]);
-    add(new THREE.SphereGeometry(0.3,28,20),[x+0.08,0.16,z],[1.2,0.55,1.0]);});
+  // 脚（4本）：肩・腰を軸に動かせる。0＝前の手前、1＝前の奥、2＝後ろの手前、3＝後ろの奥
+  const legs=[];
+  [[0.95,0.42],[0.95,-0.42],[-0.95,0.42],[-0.95,-0.42]].forEach(([x,z],i)=>{
+    const lg=new THREE.Group();lg.position.set(x,1.82,z);g.add(lg);
+    const m1=furShell(new THREE.CylinderGeometry(0.24,0.28,1.75,24),C,{len:0.09,rep:50,layers:L});m1.position.set(0,-0.87,0);lg.add(m1);
+    const m2=furShell(new THREE.SphereGeometry(0.3,28,20),C,{len:0.09,rep:50,layers:L});m2.position.set(0.08,-1.66,0);m2.scale.set(1.2,0.55,1.0);lg.add(m2);
+    if(i===0)lg.rotation.x=-(opt.legOut||0);
+    legs.push(lg);});
+  g.userData.legs=legs;
   g.userData.navel=new THREE.Vector3(0.15,1.32,0);
   return g;
 }
