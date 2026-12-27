@@ -108,7 +108,7 @@ def HK(*ks): return [[t, dict(H0, **p)] for t, p in ks]
 V[d] = ('爪のケア⑤', [
  sc(C(d,0), VO(d,0), dict(view='hold', hand=True, camA={'p': [-6.6, 2.2, 10.4]}, camB={'p': [-5.4, 1.9, 9.0]},
     keys=HK((0, {'grip': 0, 'handIn': 0, 'lift': 0, 'wiggle': 0}), (0.25, {'grip': 0, 'handIn': 1, 'lift': 0, 'wiggle': 0}), (0.4, {'grip': 0.6, 'handIn': 1, 'lift': 0.15, 'wiggle': 0.06}), (0.8, {'grip': 0.6, 'handIn': 1, 'lift': 0.15, 'wiggle': 0.06}), (1, {'grip': 0.3, 'handIn': 1, 'lift': 0.05, 'wiggle': 0.03}))), '', 0.9),
- sc(C(d,1), VO(d,1), dict(view='dog', camA={'p': [3.0, 3.6, 19.0]}, camB={'p': [1.2, 3.2, 17.5]},
+ sc(C(d,1), '保定、つまり、体を支えて、動かないようにすること。基本は重心。重心は、おへそです。向きを変えるときは、お腹のあたりか、股のあいだを、支えます。', dict(view='dog', camA={'p': [3.0, 3.6, 19.0]}, camB={'p': [1.2, 3.2, 17.5]},
     keys=[[0, {'grip': 0, 'handIn': 0, 'lift': 0, 'navel': 0, 'turn': 0}], [0.25, {'grip': 0, 'handIn': 0, 'lift': 0, 'navel': 1, 'turn': 0}], [0.45, {'grip': 0, 'handIn': 1, 'lift': 0, 'navel': 1, 'turn': 0}],
           [0.62, {'grip': 0, 'handIn': 1, 'lift': 0.3, 'navel': 1, 'turn': 0}], [0.88, {'grip': 0, 'handIn': 1, 'lift': 0.3, 'navel': 1, 'turn': 0.55}], [1, {'grip': 0, 'handIn': 1, 'lift': 0.3, 'navel': 1, 'turn': 0.55}]]),
     lab_at('navel', 'おへそ＝重心', -120, 330, Yc, BR) + band('向きを変えるときは、お腹を支える', Yc, 1580), 0.3),
@@ -127,9 +127,11 @@ V[d] = ('爪のケア⑤', [
           [0.74, {'grip': 0.25, 'handIn': 0, 'hx': -0.85, 'hy': 1.9, 'hz': 0.5, 'ring': 0}], [0.75, {'grip': 0.25, 'handIn': 0, 'hx': -1.05, 'hy': 0.8, 'hz': 0.42, 'ring': 0}],
           [0.85, {'grip': 0.25, 'handIn': 1, 'hx': -1.05, 'hy': 0.8, 'hz': 0.42, 'ring': 1}], [1, {'grip': 0.25, 'handIn': 1, 'hx': -1.05, 'hy': 0.8, 'hz': 0.42, 'ring': 1}]]),
     [(lab_at('elbow', '肘（ひじ）', 60, -300, Yc, BR), 0.25, 0.5), (lab_at('thigh', '大腿（だいたい）', -120, -330, Yc, BR), 0.55, 0.74), (lab_at('hock', '飛節（ひせつ）', -60, 260, Yc, BR), 0.8)], 0.25),
- sc(C(d,5), VO(d,5), dict(view='hold', hand=True, cam='front', camA={'p': [-1.0, 2.2, 12.5], 'l': [-0.6, 1.4, 0]}, camB={'p': [-1.6, 2.2, 12.5], 'l': [-1.0, 1.4, 0]},
-    keys=HK((0, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': 0}), (0.25, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': 0}), (0.6, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': -0.9}), (1, {'grip': 1, 'handIn': 1, 'lift': 0.3, 'shiftX': -0.9}))),
-    "<line x1='640' y1='1350' x2='300' y2='1350' stroke='#f6d77a' stroke-width='16' stroke-linecap='round'/><polygon points='270,1350 330,1315 330,1385' fill='#f6d77a'/>" + band('引っ張られたら、同じ方向へ'), 0.35),
+ sc(('嫌がったら', 'ひと呼吸おく'), '嫌がったら、少し力をゆるめたり、離したりして、気持ちを、リセットしてから、また押さえます。ずっと押さえっぱなしだと、さらに嫌がることもあります。ひと呼吸おいてからやると、スムーズにいくこともあります。',
+    dict(view='hold', hand=True, camA={'p': [-6.4, 2.2, 10.0]}, camB={'p': [-5.4, 2.0, 9.0]},
+    keys=HK((0, {'grip': 1, 'handIn': 1, 'lift': 0.2, 'wiggle': 0.08}), (0.28, {'grip': 1, 'handIn': 1, 'lift': 0.2, 'wiggle': 0.08}), (0.4, {'grip': 0, 'handIn': 0.45, 'lift': 0, 'wiggle': 0.03}),
+            (0.6, {'grip': 0, 'handIn': 0.45, 'lift': 0, 'wiggle': 0}), (0.78, {'grip': 0, 'handIn': 1, 'lift': 0, 'wiggle': 0}), (0.88, {'grip': 1, 'handIn': 1, 'lift': 0.15, 'wiggle': 0}), (1, {'grip': 1, 'handIn': 1, 'lift': 0.15, 'wiggle': 0}))),
+    [(band('嫌がったら、少しゆるめる', '#ff8a70', 1580), 0.3, 0.6), (band('ひと呼吸おいて、また押さえる', Yc, 1580), 0.65)], 0.3, 4.0),
  sc(C(d,6), VO(d,6), S(bg_orbit()), card(ILL(d,6)), 0.0, 3.0)])
 
 d = '2027-01-21'
