@@ -71,11 +71,12 @@ function furBlobs(group, sampler, count, seed, sizeMin, sizeMax, color){
 export function makePaw(opt={}){
   const nailLen=opt.nailLen??1, spread=opt.spread??0.2, push=opt.push??0;
   const g=new THREE.Group();const C=opt.color??0xecc391;
-  const legG=new THREE.LatheGeometry([[0.0,0],[0.66,0.0],[0.7,0.35],[0.62,1.0],[0.56,2.2],[0.55,4.6],[0.0,4.6]].map(p=>new THREE.Vector2(p[0],p[1])),48);
-  const leg=furShell(legG,C,{len:0.1,rep:70});leg.position.set(0,0.55,-0.25);g.add(leg);
-  const base=furShell(new THREE.SphereGeometry(0.8,48,32),C,{len:0.08,rep:50});base.scale.set(1.05,0.55,0.95);base.position.set(0,0.62,0.0);g.add(base);
+  const prof=[];for(let k=0;k<=40;k++){const y=k/40*5.0;let r;if(y<0.5){const u=y/0.5;r=0.5+0.34*Math.sin(Math.acos(1-u));}else{const u=Math.min(1,(y-0.5)/1.3);r=0.84-(0.84-0.56)*(u*u*(3-2*u));}prof.push(new THREE.Vector2(Math.max(0.001,r),y));}
+  prof.unshift(new THREE.Vector2(0.0,0));prof.push(new THREE.Vector2(0.0,5.0));
+  const legG=new THREE.LatheGeometry(prof,56);legG.scale(1.08,1,0.92);
+  const leg=furShell(legG,C,{len:0.1,rep:70});leg.position.set(0,0.12,-0.12);g.add(leg);
   const padM=new THREE.MeshStandardMaterial({color:0x3d2c29,roughness:.55});
-  if(opt.pads){const pd=opt.padDeform||0;const pm=padM.clone();pm.color.lerp(new THREE.Color(0x9a2b2b),(opt.padRed||0)*(pd>0?1:0));const mp=new THREE.Mesh(new THREE.SphereGeometry(0.36,32,20),pm);mp.scale.set(1.15+0.35*pd,0.35-0.08*pd,0.8+0.3*pd);mp.rotation.z=0.25*pd;mp.rotation.y=0.3*pd;mp.position.set(0.06*pd,0.14,-0.12-0.04*pd);g.add(mp);g.userData.mpad=mp;}
+  if(opt.pads){const pd=opt.padDeform||0;const pm=padM.clone();pm.color.lerp(new THREE.Color(0x9a2b2b),(opt.padRed||0)*(pd>0?1:0));const mp=new THREE.Mesh(new THREE.SphereGeometry(0.36,32,20),pm);mp.scale.set(1.15+0.35*pd,0.35-0.08*pd,0.8+0.3*pd);mp.rotation.z=0.25*pd;mp.rotation.y=0.3*pd;mp.position.set(0.06*pd,0.06,-0.05-0.04*pd);g.add(mp);g.userData.mpad=mp;}
   const nailCol=opt.dark?COLORS.nailDark:COLORS.nail;
   const nailMat=new THREE.MeshPhysicalMaterial({color:nailCol,roughness:.3,clearcoat:.7});
   const toes=[];const xs=[-0.57,-0.19,0.19,0.57];
@@ -175,4 +176,22 @@ export function darkBg(s){
   const bg=document.createElement('canvas');bg.width=4;bg.height=512;const g=bg.getContext('2d');
   const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#2f2320');gr.addColorStop(.55,'#231a17');gr.addColorStop(1,'#140e0c');g.fillStyle=gr;g.fillRect(0,0,4,512);
   _bgTex=new THREE.CanvasTexture(bg);_bgTex.colorSpace=THREE.SRGBColorSpace;s.background=_bgTex;
+}
+
+// 人の手（模式図）：grip 0＝開く、1＝握る。足の横から回して持つ。
+export function makeHand(grip=0){
+  const g=new THREE.Group();const skin=new THREE.MeshStandardMaterial({color:0xe9b892,roughness:.5});
+  const sleeve=new THREE.MeshStandardMaterial({color:0x3a2a24,roughness:.8});
+  const palm=new THREE.Mesh(new THREE.SphereGeometry(0.42,32,24),skin);palm.scale.set(1.0,0.95,0.4);g.add(palm);
+  // 手首から腕：段差の無い、なめらかな形（先が手のひらに埋まる）
+  const ap=[];for(let k=0;k<=30;k++){const z=k/30;const r=0.2+0.1*Math.min(1,z*1.6);ap.push(new THREE.Vector2(r,z*2.8));}ap.unshift(new THREE.Vector2(0,0));ap.push(new THREE.Vector2(0,2.8));
+  const armG=new THREE.LatheGeometry(ap,32);const arm=new THREE.Mesh(armG,skin);arm.rotation.x=-Math.PI/2;arm.rotation.y=0.0;arm.position.set(0.08,-0.04,-0.05);arm.rotateZ(0.0);g.add(arm);
+  const slG=new THREE.CapsuleGeometry(0.34,1.6,8,24);const sl=new THREE.Mesh(slG,sleeve);sl.rotation.x=Math.PI/2;sl.position.set(0.08,-0.04,-2.4);g.add(sl);
+  const ys=[0.25,0.085,-0.085,-0.25];const lens=[[0.24,0.19,0.15],[0.27,0.21,0.16],[0.25,0.2,0.15],[0.2,0.16,0.13]];
+  ys.forEach((y,f)=>{let parent=new THREE.Group();parent.position.set(-0.3,y,0.12);parent.rotation.y=0.35-grip*0.55;g.add(parent);
+    lens[f].forEach((L,k)=>{const r=0.095-k*0.01;const seg=new THREE.Mesh(new THREE.CapsuleGeometry(r,L,6,16),skin);seg.rotation.z=Math.PI/2;seg.position.x=-L/2;parent.add(seg);
+      const nx=new THREE.Group();nx.position.x=-L-0.01;nx.rotation.y=-grip*(0.85+k*0.1);parent.add(nx);parent=nx;});});
+  let tp=new THREE.Group();tp.position.set(0.28,-0.18,0.16);tp.rotation.y=Math.PI-0.2+grip*0.5;tp.rotation.z=0.25;g.add(tp);
+  [0.24,0.19].forEach((L,k)=>{const seg=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,L,6,16),skin);seg.rotation.z=Math.PI/2;seg.position.x=-L/2;tp.add(seg);const nx=new THREE.Group();nx.position.x=-L-0.01;nx.rotation.y=grip*0.8;tp.add(nx);tp=nx;});
+  return g;
 }
