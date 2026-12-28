@@ -120,13 +120,12 @@ h2 em{font-style:normal;color:var(--gold2)}
 #book .bookbox b{display:block;font-size:16px;line-height:1.5;margin:8px 0 4px;color:#fff}
 #book .bookbox .by{font-size:12px;color:#e9dcc6}
 #book .bookbox .buy{display:block;margin-top:12px;text-align:center;background:linear-gradient(180deg,#fbe7a6,#e9bf55 55%,#c9973a);color:var(--ink);font-weight:900;border-radius:999px;padding:11px 6px;text-decoration:none;font-size:14px;box-shadow:0 4px 0 #7a5418}
-/* note cards with photo (12/29) */
-.notecard.photo{position:relative;padding:0;overflow:hidden;min-height:210px;color:#fff;background-size:cover;background-position:center}
-.notecard.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,26,23,.15) 0%,rgba(35,26,23,.55) 45%,rgba(35,26,23,.92) 100%)}
-.notecard.photo .in{position:relative;padding:96px 18px 18px}
-.notecard.photo .chip{display:inline-block;background:#fff;color:var(--ink);font-size:11px;font-weight:900;border-radius:6px;padding:1px 8px;letter-spacing:.1em}
-.notecard.photo b{display:block;color:#fff;font-size:18px;margin-top:6px}
-.notecard.photo .note{color:#eee2d0!important}
+/* note cards with header image (12/29 v2) */
+.notecard.photo{padding:0;overflow:hidden;background:#fff;border:2px solid var(--line)}
+.notecard.photo .hd{display:block;width:100%;aspect-ratio:2560/1340;background-size:cover;background-position:center}
+.notecard.photo .in{padding:14px 18px 18px}
+.notecard.photo .chip{display:inline-block;background:var(--ink);color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:1px 8px;letter-spacing:.1em}
+.notecard.photo b{display:block;font-size:17px;margin-top:6px}
 .notecard b{font-size:17px;color:var(--ink)}
 .notecard .cta{margin-top:12px}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
@@ -388,13 +387,13 @@ h2 em{color:var(--red)!important}
   <span class="eyebrow">NOTE</span>
   <h2>文章でじっくり読む</h2>
   <p style="text-align:center">リールでは話しきれないことを、noteにまとめています。</p>
-  <div class="card notecard photo" style="background-image:url(cut_loop.jpg)"><div class="in">
+  <div class="card notecard photo"><span class="hd" role="img" aria-label="カットのnoteの見出し画像" style="background-image:url(note_cut.jpg)"></span><div class="in">
     <span class="chip">note</span>
     <b>✂ カットの記事</b>
     <p class="note" style="color:var(--sub)">犬種×部位の刈り方。ミリ数と、アタッチメントの使い方。</p>
     <a class="cta" href="https://note.com/naohide_fujiwara" target="_blank" rel="noopener">カットのnoteを読む</a>
   </div></div>
-  <div class="card notecard photo" style="background-image:url(teacher.jpg)"><div class="in">
+  <div class="card notecard photo"><span class="hd" role="img" aria-label="サロン運営のnoteの見出し画像" style="background-image:url(note_salon.jpg)"></span><div class="in">
     <span class="chip">note</span>
     <b>🏠 サロンの育成・集客・経営の記事</b>
     <p class="note" style="color:var(--sub)">新人さんの教え方、段取り、リピートにつながる集客。</p>
