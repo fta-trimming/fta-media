@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='60 0 520 580' width='520' height='580'>
+<ellipse cx='320' cy='553' rx='235' ry='16' fill='#000' opacity='.16'/>
+<path d='M500,262 Q560,230 530,185 Q500,150 470,190' fill='none' stroke='#7a4518' stroke-width='34' stroke-linecap='round'/>
+<path d='M500,262 Q560,230 530,185 Q500,150 470,190' fill='none' stroke='#d98a3d' stroke-width='22' stroke-linecap='round'/>
+<path d='M520,200 Q505,175 485,195' fill='none' stroke='#fbf3e6' stroke-width='10' stroke-linecap='round'/>
+<rect x='237.5' y='390' width='49.5' height='154' rx='13.5' fill='#d98a3d' stroke='#7a4518' stroke-width='6'/>
+<rect x='240.5' y='500' width='43.5' height='41' rx='10' fill='#fbf3e6'/>
+<rect x='297.5' y='390' width='49.5' height='154' rx='13.5' fill='#d98a3d' stroke='#7a4518' stroke-width='6'/>
+<rect x='300.5' y='500' width='43.5' height='41' rx='10' fill='#fbf3e6'/>
+<rect x='410' y='390' width='49.5' height='154' rx='13.5' fill='#d98a3d' stroke='#7a4518' stroke-width='6'/>
+<rect x='413' y='500' width='43.5' height='41' rx='10' fill='#fbf3e6'/>
+<rect x='468.5' y='390' width='49.5' height='154' rx='13.5' fill='#d98a3d' stroke='#7a4518' stroke-width='6'/>
+<rect x='471.5' y='500' width='43.5' height='41' rx='10' fill='#fbf3e6'/>
+<rect x='230' y='250' width='286.5' height='159' rx='31.5' fill='#d98a3d' stroke='#7a4518' stroke-width='6'/>
+<path d='M233,358 L513.5,358 L513.5,381 Q513.5,408 486.5,408 L260,408 Q233,408 233,381 Z' fill='#fbf3e6' stroke='#7a4518' stroke-width='6'/>
+<polygon points='132,95 150,15 215,70' fill='#d98a3d' stroke='#7a4518' stroke-width='6' stroke-linejoin='round'/><polygon points='150,80 158,38 195,70' fill='#fbf3e6'/>
+<polygon points='343,95 325,15 260,70' fill='#d98a3d' stroke='#7a4518' stroke-width='6' stroke-linejoin='round'/><polygon points='325,80 317,38 280,70' fill='#fbf3e6'/>
+<rect x='119' y='55' width='237' height='251' rx='54' fill='#d98a3d' stroke='#7a4518' stroke-width='6'/>
+<path d='M150,200 Q237.5,170 325,200 L325,270 Q310,330 237.5,330 Q165,330 150,270 Z' fill='#fbf3e6'/>
+<circle cx='195.5' cy='162' r='10' fill='#111'/><circle cx='279.5' cy='162' r='10' fill='#111'/><circle cx='198' cy='159' r='3' fill='#fff'/><circle cx='282' cy='159' r='3' fill='#fff'/>
+<ellipse cx='237.5' cy='205' rx='20' ry='14' fill='#111'/><path d='M222,232 Q237.5,246 253,232' fill='none' stroke='#111' stroke-width='5' stroke-linecap='round'/>
+<circle cx='165' cy='225' r='13' fill='#f2b5b5' opacity='.85'/><circle cx='310' cy='225' r='13' fill='#f2b5b5' opacity='.85'/>
+</svg>
