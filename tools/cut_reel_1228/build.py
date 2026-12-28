@@ -50,7 +50,9 @@ def freeze(k,sec,out):
 def scene(s):
   k,_,_,_,_,src,mx=s; d=wl(k)+0.45+(1.2 if k=='11' else 0)
   if k in F:
-    f=F[k]; fs=f[1]; d=max(d,fs+1.8); parts=[]; n=freeze(k,fs,f'p{k}f.mp4')
+    f=F[k]; fs=f[1]; d=max(d,fs+1.8)
+    if k=='09': d=fs+4.6
+    parts=[]; n=freeze(k,fs,f'p{k}f.mp4')
     if f[0]=='b': r2=(d-fs)/2; n+=live(f[2],k,r2,1.25,f'p{k}1.mp4')+live(f[3],k,r2,1.25,f'p{k}2.mp4'); parts=['1','f','2']
     else: n+=live(f[2],k,d-fs,2.0 if k=='08' else 1.25,f'p{k}1.mp4'); parts=['f','1'] if f[0]=='a' else ['1','f']
     a=[]; [a.extend(['-i',f'p{k}{q}.mp4']) for q in parts]
