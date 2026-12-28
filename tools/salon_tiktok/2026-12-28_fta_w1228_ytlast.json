@@ -1,0 +1,63 @@
+{
+ "tts": "/home/claude/fta-media/tools/voicevox/tts_voices.py",
+ "voiceName": "aoyama",
+ "speed": 1.2,
+ "crf": 14,
+ "size": [
+  1080,
+  1920
+ ],
+ "brand": "FUJIWARA TRIMMING ACADEMY",
+ "tag": "トリミングサロンの生産性",
+ "color": {
+  "card": "rgba(36,64,47,.86)",
+  "pill": "rgba(61,107,79,.95)",
+  "lab": "#f6d77a",
+  "labfg": "#24402f",
+  "hl": "#f6d77a",
+  "hlfg": "#24402f"
+ },
+ "noAnim": true,
+ "out": "FTA_2026-12-28_w1228_ytlast.mp4",
+ "scenes": [
+  {
+   "type": "card",
+   "num": 5,
+   "y": 1070,
+   "lab": "💾 保存",
+   "text": "保存して<br>見返してね",
+   "sm": "「揃える」だけでなく、基準と何cmとなぜを書く",
+   "bg": {
+    "kind": "image",
+    "file": "/home/claude/fta-media/tools/salon_tiktok/bg_theme/booking.png",
+    "zoom": 0
+   },
+   "voice": "基準と、何センチと、なぜを書く。保存して、見返してね。",
+   "min": 3.6,
+   "pad": 0.8,
+   "pop": true,
+   "punch": true,
+   "iy": 290,
+   "ih": 720,
+   "numAt": 5
+  }
+ ],
+ "meta": {
+  "kind": "reel",
+  "cat": "staff",
+  "kw": "カルテ",
+  "word": "属人化",
+  "gift": [
+   "karte_kit",
+   "次の人が迷わない カルテの書き方メモ"
+  ],
+  "source": "ideas/2026-12-23_fj_karte",
+  "footage": [
+   "IMG_4862.mov",
+   1.5,
+   "耳まわりをハサミで整えている手元（11/29 IMG_4862・スタッフは横顔・マスク）",
+   "手元"
+  ]
+ },
+ "numTotal": 5
+}
