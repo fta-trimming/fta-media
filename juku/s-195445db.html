@@ -111,6 +111,22 @@ h2 em{font-style:normal;color:var(--gold2)}
 .price table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 .price td{border-top:1px solid var(--line);padding:8px 4px;text-align:left}
 .price td:last-child{text-align:right;font-weight:700}
+/* book (12/29) */
+#book .bookbox{display:flex;gap:16px;align-items:center;background:linear-gradient(160deg,#3a271d,#231a17);border:2px solid var(--gold2);border-radius:18px;padding:18px;box-shadow:0 10px 26px rgba(35,26,23,.25);color:#fff}
+#book .bookbox .cov{flex:0 0 42%;display:block;border-radius:6px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.5);transform:rotate(-2deg)}
+#book .bookbox .cov img{display:block;width:100%;height:auto}
+#book .bookbox .tx{flex:1;min-width:0}
+#book .bookbox .kind{display:inline-block;background:var(--goldL);color:var(--ink);font-size:11px;font-weight:900;border-radius:999px;padding:2px 10px;letter-spacing:.08em}
+#book .bookbox b{display:block;font-size:16px;line-height:1.5;margin:8px 0 4px;color:#fff}
+#book .bookbox .by{font-size:12px;color:#e9dcc6}
+#book .bookbox .buy{display:block;margin-top:12px;text-align:center;background:linear-gradient(180deg,#fbe7a6,#e9bf55 55%,#c9973a);color:var(--ink);font-weight:900;border-radius:999px;padding:11px 6px;text-decoration:none;font-size:14px;box-shadow:0 4px 0 #7a5418}
+/* note cards with photo (12/29) */
+.notecard.photo{position:relative;padding:0;overflow:hidden;min-height:210px;color:#fff;background-size:cover;background-position:center}
+.notecard.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,26,23,.15) 0%,rgba(35,26,23,.55) 45%,rgba(35,26,23,.92) 100%)}
+.notecard.photo .in{position:relative;padding:96px 18px 18px}
+.notecard.photo .chip{display:inline-block;background:#fff;color:var(--ink);font-size:11px;font-weight:900;border-radius:6px;padding:1px 8px;letter-spacing:.1em}
+.notecard.photo b{display:block;color:#fff;font-size:18px;margin-top:6px}
+.notecard.photo .note{color:#eee2d0!important}
 .notecard b{font-size:17px;color:var(--ink)}
 .notecard .cta{margin-top:12px}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
@@ -357,10 +373,14 @@ h2 em{color:var(--red)!important}
 <section id="book">
   <span class="eyebrow">BOOK</span>
   <h2>藤原の本</h2>
-  <div class="card notecard">
-    <b>📘 コミュ力ゼロの僕が<br>世界で挑戦できるトリマーへ転身</b>
-    <p class="note" style="color:var(--sub)">藤原直英 著（Kindle）</p>
-    <a class="cta" href="https://www.amazon.co.jp/dp/B0FW3V47CY/" target="_blank" rel="noopener">Amazonで見る</a>
+  <div class="bookbox">
+    <a class="cov" href="https://www.amazon.co.jp/dp/B0FW3V47CY/" target="_blank" rel="noopener"><img src="book_cover.jpg" alt="本の表紙「コミュ力ゼロの僕が世界で挑戦できるトリマーへ転身」" loading="lazy"></a>
+    <div class="tx">
+      <span class="kind">📘 Kindle</span>
+      <b>コミュ力ゼロの僕が<br>世界で挑戦できる<br>トリマーへ転身</b>
+      <span class="by">藤原直英 著</span>
+      <a class="buy" href="https://www.amazon.co.jp/dp/B0FW3V47CY/" target="_blank" rel="noopener">Amazonで見る →</a>
+    </div>
   </div>
 </section>
 
@@ -368,16 +388,18 @@ h2 em{color:var(--red)!important}
   <span class="eyebrow">NOTE</span>
   <h2>文章でじっくり読む</h2>
   <p style="text-align:center">リールでは話しきれないことを、noteにまとめています。</p>
-  <div class="card notecard">
+  <div class="card notecard photo" style="background-image:url(cut_loop.jpg)"><div class="in">
+    <span class="chip">note</span>
     <b>✂ カットの記事</b>
     <p class="note" style="color:var(--sub)">犬種×部位の刈り方。ミリ数と、アタッチメントの使い方。</p>
     <a class="cta" href="https://note.com/naohide_fujiwara" target="_blank" rel="noopener">カットのnoteを読む</a>
-  </div>
-  <div class="card notecard">
+  </div></div>
+  <div class="card notecard photo" style="background-image:url(teacher.jpg)"><div class="in">
+    <span class="chip">note</span>
     <b>🏠 サロンの育成・集客・経営の記事</b>
     <p class="note" style="color:var(--sub)">新人さんの教え方、段取り、リピートにつながる集客。</p>
     <a class="cta" href="https://note.com/fta_trimming" target="_blank" rel="noopener">サロン運営のnoteを読む</a>
-  </div>
+  </div></div>
 </section>
 
 <section id="profile">
