@@ -1,0 +1,46 @@
+<html><body style="margin:0"><style>
+*{box-sizing:border-box}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:'Noto Sans CJK JP';font-weight:900;color:#fff}
+.t{position:absolute;left:70px;width:940px;text-align:center;border-radius:8px;line-height:1}
+.s{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.e{position:absolute;left:90px;width:900px;display:flex;justify-content:center;align-items:center;text-align:center;transform-origin:50% 50%;white-space:nowrap}
+.card{background:#f4f2e8;color:#1d3527;border-radius:18px;font-size:84px;height:190px}
+.y{background:#f6d77a;color:#1d3527;border-radius:18px;font-size:92px;height:180px}
+.r{background:#e0524a;color:#fff;border-radius:18px;font-size:92px;height:180px}
+.sh{text-shadow:0 4px 18px #000a}
+</style>
+<div class="t" style="top:235px;height:138px;background:#f4f2e8;color:#1d3527;font-size:92px;line-height:134px">「このくらい」では</div>
+<div class="t" style="top:385px;height:158px;background:#f6d77a;color:#1d3527;font-size:112px;line-height:152px">新人に伝わらない</div>
+<div id="r"></div>
+<script>
+const P=(h,c,o=1)=>`<svg width="${h*.62}" height="${h}" viewBox="0 0 62 100" style="opacity:${o}"><circle cx="31" cy="21" r="19" fill="${c}"/><path d="M3 100V70Q3 46 31 46T59 70V100Z" fill="${c}"/></svg>`;
+const bars=(hs,c,lab)=>`<div style="display:flex;gap:70px;align-items:flex-end;height:330px">`+hs.map((h,i)=>`<div class="bar" data-h="${h}" style="width:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:330px"><div class="b" style="width:120px;background:${c};border-radius:12px 12px 0 0"></div><div style="height:0;width:190px;border-top:8px solid #fff"></div></div>`).join('')+`</div>`;
+// [始まりの文, 終わりの文(この文の始まりで消える), 上, html, 動き]
+const T=__T__,END=__E__;
+const at=i=>i>=T.length?END+1:T[i];
+const S=[
+[0,2,700,'<div class="e card">「このくらい切って」</div>',0],
+[1,2,960,'<div class="e" style="font-size:150px;color:#ff6a5f;border:14px solid #ff6a5f;border-radius:24px;left:300px;width:480px;height:230px;background:#0007">NG</div>',0,'stamp'],
+[2,5,640,`<div class="e sh" style="font-size:78px">Aさんの教え方</div>`],
+[2,5,770,'<div class="e card">「このくらい」</div>',.45],
+[3,4,1010,`<div class="e" style="gap:130px">${P(190,'#cfd8d2')}${P(190,'#cfd8d2')}${P(190,'#cfd8d2')}</div>`],
+[3,4,1240,'<div class="e sh" style="font-size:74px">受け取り方は 人それぞれ</div>',.35],
+[4,5,1020,`<div class="e">${bars([110,250,170],'#ff8a7f')}</div>`,0,'grow'],
+[4,5,1385,'<div class="e r" style="font-size:80px;height:140px;left:240px;width:600px">長さが バラバラ</div>',.5],
+[5,8,640,`<div class="e sh" style="font-size:78px;color:#f6d77a">Bさんの教え方</div>`],
+[5,8,770,'<div class="e y" style="height:190px;font-size:120px">「19mm」</div>',.45],
+[6,7,1010,`<div class="e" style="gap:130px">${P(190,'#f6d77a')}${P(190,'#f6d77a')}${P(190,'#f6d77a')}</div>`],
+[6,7,1240,'<div class="e sh" style="font-size:74px">だれが聞いても 同じ長さ</div>',.35],
+[7,8,1020,`<div class="e">${bars([180,180,180],'#f6d77a')}</div>`,0,'grow'],
+[7,8,1385,'<div class="e y" style="font-size:80px;height:140px;left:240px;width:600px">長さが そろう</div>',.5],
+[8,99,680,'<div class="e sh" style="font-size:88px;color:#c5cfc8">腕の差ではなく</div>',.1],
+[8,99,810,'<div class="e sh" style="font-size:132px">伝え方の差</div>',.95],
+[9,99,1060,'<div class="e y" style="font-size:104px;height:220px">感覚 → 数字</div>',.1],
+[10,99,1370,'<div class="e sh" style="font-size:66px">保存して、明日のサロンで</div>',0]];
+const R=document.getElementById('r');
+S.forEach(s=>{const d=document.createElement('div');d.innerHTML=s[3];s.el=d.firstElementChild;s.el.style.top=s[2]+'px';R.appendChild(d)});
+window.draw=t=>{S.forEach(s=>{const a=at(s[0])+(s[4]||0),z=at(s[1]);const on=t>=a-1e-6&&t<z-1e-6;s.el.style.visibility=on?'visible':'hidden';if(!on)return;
+ const p=Math.min(1,(t-a+1/30)/.2),e=1-Math.pow(1-p,3),bk=1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2);
+ s.el.style.opacity=Math.min(1,p*2);
+ s.el.style.transform=s[5]=='stamp'?`rotate(-8deg) scale(${1+1.2*(1-e)})`:s[5]=='grow'?'none':`scale(${.75+.25*bk})`;
+ if(s[5]=='grow')s.el.querySelectorAll('.bar').forEach((b,i)=>{const q=Math.max(0,Math.min(1,(t-a-i*.08)/.35));b.querySelector('.b').style.height=b.dataset.h*(1-Math.pow(1-q,3))+'px'})})};
+</script></body></html>
