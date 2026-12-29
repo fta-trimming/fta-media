@@ -1,0 +1,22 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='60 40 520 540' width='520' height='540'><!-- シュナちゃん（12月のnoteのミニチュアシュナウザー）12/1 藤原さん「今月はシュナちゃんで統一」 -->
+<ellipse cx='320' cy='553' rx='235' ry='16' fill='#000' opacity='.16'/>
+<path d='M494.0,259.2 Q526.2,225.5 516.5,182.8' fill='none' stroke='#55585e' stroke-width='25.5' stroke-linecap='round'/>
+<path d='M494.0,259.2 Q526.2,225.5 516.5,182.8' fill='none' stroke='#8b8e93' stroke-width='16.5' stroke-linecap='round'/>
+<rect x='237.5' y='390.5' width='49.5' height='153.75' rx='13.5' fill='#e7e5e1' stroke='#55585e' stroke-width='6'/>
+<rect x='297.5' y='390.5' width='49.5' height='153.75' rx='13.5' fill='#e7e5e1' stroke='#55585e' stroke-width='6'/>
+<rect x='410.0' y='390.5' width='49.5' height='153.75' rx='13.5' fill='#e7e5e1' stroke='#55585e' stroke-width='6'/>
+<rect x='468.5' y='390.5' width='49.5' height='153.75' rx='13.5' fill='#e7e5e1' stroke='#55585e' stroke-width='6'/>
+<rect x='230.0' y='250.2' width='286.5' height='159.0' rx='31.5' fill='#8b8e93' stroke='#55585e' stroke-width='6'/>
+<path d='M233.0,358.2 L513.5,358.2 L513.5,380.8 Q513.5,407.8 486.5,407.8 L260.0,407.8 Q233.0,407.8 233.0,380.8 Z' fill='#e7e5e1' stroke='#55585e' stroke-width='6'/>
+<rect x='119.0' y='55.2' width='237.0' height='251.25' rx='54.0' fill='#8b8e93' stroke='#55585e' stroke-width='6'/>
+<polygon points='125.0,95.8 158.0,130.2 125.0,163.2' fill='#6c6f74' stroke='#55585e' stroke-width='3'/>
+<polygon points='350.0,95.8 317.0,130.2 350.0,163.2' fill='#6c6f74' stroke='#55585e' stroke-width='3'/>
+<path d='M158.0,191.8 Q237.5,178.2 317.0,191.8 L317.0,289.2 Q305.0,355.2 237.5,355.2 Q170.0,355.2 158.0,289.2 Z' fill='#e7e5e1' stroke='#55585e' stroke-width='6'/>
+<path d='M159.5,130.2 Q192.5,107.8 224.0,127.2' fill='none' stroke='#e7e5e1' stroke-width='18.0' stroke-linecap='round'/>
+<path d='M251.0,127.2 Q282.5,107.8 315.5,130.2' fill='none' stroke='#e7e5e1' stroke-width='18.0' stroke-linecap='round'/>
+<circle cx='195.5' cy='161.8' r='9.75' fill='#111'/>
+<circle cx='279.5' cy='161.8' r='9.75' fill='#111'/>
+<ellipse cx='237.5' cy='188.8' rx='22.5' ry='15.75' fill='#111'/>
+<circle cx='161.0' cy='206.8' r='12.0' fill='#f2b5b5' opacity='.85'/>
+<circle cx='314.0' cy='206.8' r='12.0' fill='#f2b5b5' opacity='.85'/>
+</svg>
