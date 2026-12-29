@@ -1,0 +1,8 @@
+// node zr.js a|b test t1,t2..  /  node zr.js a|b start end fps
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const [,,w,m,...z]=process.argv;
+const srv=http.createServer((q,s)=>{const p=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(p)){s.writeHead(404);return s.end()}s.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.json':'application/json'}[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(s)}).listen(0,async()=>{const port=srv.address().port;
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const pg=await b.newPage({viewport:{width:1080,height:1920}});pg.on('pageerror',e=>console.log('E',e.message));pg.on('console',e=>e.type()=='error'&&console.log('C',e.text()));
+const go=async()=>{await pg.goto(`http://localhost:${port}/ze.html`);await pg.waitForFunction('window.__ready',{timeout:120000})};await go();const t0=Date.now();let n=0;
+if(m=='test'){for(const t of z[0].split(',')){const d=await pg.evaluate(([w,t])=>window.frame(w,t,'image/jpeg',.9),[w,+t]);fs.writeFileSync(`t_${w}_${t}.jpg`,Buffer.from(d.split(',')[1],'base64'));n++}}
+else{const [e,fps]=z.map(Number);fs.mkdirSync('fr_'+w,{recursive:true});for(let i=+m;i<e;i++){const f=`fr_${w}/f${String(i).padStart(4,'0')}.png`;if(fs.existsSync(f))continue;if(n&&n%60==0)await go();const d=await pg.evaluate(([w,t])=>window.frame(w,t),[w,i/fps]);fs.writeFileSync(f+'.t',Buffer.from(d.split(',')[1],'base64'));fs.renameSync(f+'.t',f);n++}}
+console.log('s/f',(Date.now()-t0)/n/1000,n);await b.close();srv.close()});
