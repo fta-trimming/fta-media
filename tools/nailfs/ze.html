@@ -6,7 +6,7 @@ import * as THREE from 'three';
 globalThis.STYLE='bright';
 import {makeRenderer,woodFloor,standardLights,darkBg,furShell,addOutlines,nailGeo} from './paw.js';
 const W=1080,H=1920,r=makeRenderer(document.getElementById('c'),W,H),cx=document.getElementById('o').getContext('2d');
-const JA=(await (await fetch('a.json')).json()),JB=(await (await fetch('b.json')).json());
+const JA=(await (await fetch('a.json')).json()),JB=(await (await fetch('b.json')).json()),JC=(await (await fetch('c.json')).json());
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=t=>{t=cl(t);return t*t*(3-2*t)},sg=(t,a,b)=>ez((t-a)/(b-a)),lp=(a,b,k)=>a+(b-a)*k,V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function rnd(s){return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
 const FUR=0xc98850,MZ=0xe9c39a,EAR=0xa86a3c;
@@ -51,7 +51,7 @@ function leg(p){ // stray:飛び出し comb:引き出し even:長さがそろう
  if(!GC.leg){const lg=new THREE.LatheGeometry(pr,150);
   // 縦の細かさを足す
   GC.leg=curls(fine(cv),1500,.36,.085,{seed:9,seam:170,hair:17000,len:.115,drop:1.3,keepY:y=>y<.7?.4:y<5?1:.25})}
- g.add(furMesh(GC.leg,0xd79a60,'l'));
+ g.add(furMesh(GC.leg,p.col||0xd79a60,'l'));
  for(let i=-1.5;i<=1.5;i++){const t=mesh(new THREE.SphereGeometry(.23,28,20),std(FUR));t.scale.set(.95,.85,1.25);t.position.set(i*.33,.19,.62-Math.abs(i)*.09);g.add(t)}
  PRF=pr;const out=[];const fz=p.fall||0;
  for(const h of ST){const c=h.c,front=Math.cos(c.a)<-.05||!p.frontOnly,cb=front?(p.comb||0):0,sr=(p.stray||0)*c.j,ord=(Math.sin(c.a)+1)/2,done=p.cut!==undefined&&front?cl((p.cut-(1-ord))*14):0,vis=Math.max(sr,cb,fz);if(vis<.02)continue;
@@ -152,6 +152,24 @@ function sceneB(t){const T=JB.T,i=which(JB,t),t0=i?T[i][0]-.21:0,u=t-t0;scene();
  else if(i==4){const g=hd(.6,0,3.0,0,1.0,Math.sin(u*3)*.12,{cut:{all:CUT}});g.rotation.z=Math.sin(u*3)*.06;const q=ez(u/3);setcam(V(0,3.6,lp(14.3,12.9,q)),V(0,3.25,0),30);ov=()=>{pop(t,T[4][0]+.4,840,640,()=>bub('うれしい'));[[200,850,1.5],[250,1240,1.1],[880,1180,1.3]].forEach((h,k)=>pop(t,T[4][0]+.8+k*.25,h[0],h[1]-Math.sin(u*3+k)*14,()=>heart(h[2])));pop(t,T[4][0]+1.0,540,1530,()=>lab('飼い主さんの気持ちが分かる',Y,BR,54),T[4][1]);pop(t,T[4][1]+.1,540,1530,()=>lab('カットの質も、上がる',BR,Y,64))}}
  else{hd(.6,0,3.25,-1.2,1.0,0,{cut:{all:CUT}});kt([['基準：あごのライン',1,'',80],['長さ：1cm上',1,'',80],['なぜ：お手入れが難しい',1,'#c23a28',76]],0,1.35,1.6);setcam(V(0,3.6,15.6),V(0,2.9,0),30);ov=()=>pop(t,T[5][0]+.05,540,1650,save)}
  return[i,u,CB[i],ov,'カルテの書き方','トイプードルの顔まわり｜カルテに「なぜ」まで書く']}
-window.frame=(w,t,ty='image/png',q)=>{const[i,u,c,ov,tag,sub]=(w=='a'?sceneA:sceneB)(t);s.updateMatrixWorld(true);addOutlines(s);r.render(s,cam);cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.drawImage(document.getElementById('c'),0,0);cap(tag,sub,c[0],c[1],i==0?1:u);ov();return document.getElementById('o').toDataURL(ty,q)};
+
+const CC=[['乾いてから','伸ばしていない？'],['毛は','毛先から乾く'],['乾く寸前に','根元から伸ばす'],['水素結合','＝毛の中の留め具'],['乾く瞬間の形で','カチッと決まる'],['保存して','次のブローで']];
+function dryer(x,y,z,ry){const g=new THREE.Group();const b=mesh(new THREE.CylinderGeometry(.42,.5,1.5,32),std(0xf2efe8));b.rotation.z=Math.PI/2;g.add(b);const n=mesh(new THREE.CylinderGeometry(.3,.42,.4,32),std(0x3a271d));n.rotation.z=Math.PI/2;n.position.x=-.9;g.add(n);const hd=mesh(new THREE.CylinderGeometry(.2,.22,1.3,20),std(0xf2efe8));hd.position.set(.3,-.8,0);g.add(hd);g.position.set(x,y,z);g.rotation.y=ry;s.add(g);return g}
+function drops(t,n,y0,R,seed){const q=rnd(seed);for(let i=0;i<n;i++){const a=q()*6.283,r=R*(.8+q()*.3),ph=(t*.9+q())%1,y=y0-ph*y0;const m=mesh(new THREE.SphereGeometry(.07,12,10),new THREE.MeshStandardMaterial({color:0x7fb9e0,transparent:true,opacity:.85*(1-ph*.6),roughness:.2}));m.scale.y=1.4;m.position.set(Math.sin(a)*r,y+.05,Math.cos(a)*r);m.userData.noOutline=true;s.add(m)}}
+function sceneC(t){const T=JC.T,i=which(JC,t),t0=i?T[i][0]-.21:0,u=t-t0;scene();let ov=()=>{};
+ const WET=0x7a4f2e,mk=(p,x=0,z=0)=>{const g=leg(p);g.position.set(x,0,z);s.add(g);return g};
+ const wc=k=>{const a=new THREE.Color(WET),b=new THREE.Color(0xd79a60);a.lerp(b,k);return a.getHex()};
+ if(i==0){mk({stray:0,col:WET});drops(t,14,2.4,1.25,3);const q=ez(u/3);setcam(V(lp(3.4,2.4,q),lp(3.0,2.4,q),lp(13.5,11.2,q)),V(0,1.7,0),30);ov=()=>{pop(t,T[0][1]+.3,540,1560,()=>lab('ずっと、乾いてから？',RD,'#fff',60))}}
+ else if(i==1){const k=sg(t,T[1][0]+.2,T[1][1]+1.5),kk=Math.round(k*8)/8;mk({stray:0,col:wc(kk*.85)});if(k<.7)drops(t,Math.round(10*(1-k)),2.4,1.25,5);dryer(2.3,2.7,2.2,-.6);setcam(V(3.0,3.2,12.6),V(.6,1.9,0),30);
+  ov=()=>{const a=P(V(1.5,2.7,2.0)),b=P(V(.8,2.0,.9));cx.strokeStyle='rgba(120,180,220,.7)';cx.lineWidth=8;for(let k=0;k<4;k++){const f=(t*1.4+k/4)%1;cx.globalAlpha=1-f;cx.beginPath();cx.moveTo(lp(a.x,b.x,f)+k*8,lp(a.y,b.y,f)-30+k*22);cx.lineTo(lp(a.x,b.x,f)-60+k*8,lp(a.y,b.y,f)-20+k*22);cx.stroke()}cx.globalAlpha=1;pop(t,T[1][0]+.4,540,1530,()=>lab('毛先から 乾いていく',Y,BR,60),T[1][1]);pop(t,T[1][1]+.1,540,1530,()=>lab('根元は まだ濡れて束のまま',RD,'#fff',54))}}
+ else if(i==2){const d=T[2][1];const cb=sg(t,d+.1,d+1.4);mk({stray:lp(.5,0,cb),comb:cb,frontOnly:true,col:wc(.9)});if(t>d-.3){const c=comb();const k=sg(t,d,d+1.4);c.position.set(0,lp(.35,.7,k),lp(1.5,2.05,k));c.rotation.x=lp(.25,-.1,k);c.position.z+=(1-sg(t,d-.3,d))*2;s.add(c)}const q=sg(t,d-.4,d+.6);setcam(V(lp(1.4,5.8,q),lp(1.9,2.7,q),lp(10.8,8.8,q)),V(0,1.4,0),30);
+  ov=()=>{pop(t,T[2][0]+.3,540,1530,()=>lab('毛先が ほぐれ始めたら',Y,BR,58),d-.05);pop(t,d+.3,540,1530,()=>lab('根元から 伸ばす',BR,Y,66))}}
+ else if(i==3){const off=sg(t,T[3][1]-.1,T[3][1]+.5)*(1-sg(t,T[3][2],T[3][2]+.6)),bendk=off;for(const e of[-1,1]){const g=new THREE.Group();for(let k=0;k<8;k++){const m=mesh(new THREE.CylinderGeometry(.13,.13,.62,18),std(0xd79a60));m.position.set(Math.sin(k*.4)*bendk*.32*e,.3+k*.58,0);m.rotation.z=Math.cos(k*.4)*bendk*.12*e;g.add(m)}g.position.x=e*.42;s.add(g)}
+  for(let k=0;k<5;k++){const y=.9+k*.85,m=mesh(new THREE.BoxGeometry(.5,.16,.22),std(0xe8862a));m.position.set(off*(k%2?1.6:-1.6),y-off*1.2,.1);s.add(m)}
+  setcam(V(0,3.0,11.5),V(0,2.5,0),30);ov=()=>{pop(t,T[3][0]+.2,540,1560,()=>box('水素結合（すいそけつごう）','＝毛の中の、留め具のようなつながり'),T[3][1]-.1);pop(t,T[3][1]+.2,540,1560,()=>lab('濡れると 外れる → 形を変えられる',RD,'#fff',50),T[3][2]-.05);pop(t,T[3][2]+.2,540,1560,()=>lab('乾くと 今の形で かかる',Y,BR,58))}}
+ else if(i==4){mk({stray:0});const a=sg(t,T[4][1]-.1,T[4][1]+.3);if(a>.02)s.add(ring(.4,1.5,0xf0b52e,a));const q=ez(u/3);setcam(V(lp(3.0,2.2,q),2.6,lp(12.5,11.0,q)),V(0,1.8,0),30);ov=()=>{pop(t,T[4][1]+.1,800,950,()=>check(1.35));pop(t,T[4][1]+.2,540,1560,()=>lab('乾く瞬間の形で、決まる',BR,Y,60))}}
+ else{mk({stray:0});const q=ez(u/3);setcam(V(lp(3.4,2.4,q),2.4,lp(12.5,11.4,q)),V(0,1.75,0),30);ov=()=>{pop(t,T[5][0]+.05,540,1500,save)}}
+ return[i,u,CC[i],ov,'ブローの基本','トイプードルのブロー｜乾く瞬間の形で決まる']}
+window.frame=(w,t,ty='image/png',q)=>{const[i,u,c,ov,tag,sub]=(w=='a'?sceneA:w=='c'?sceneC:sceneB)(t);s.updateMatrixWorld(true);addOutlines(s);r.render(s,cam);cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.drawImage(document.getElementById('c'),0,0);cap(tag,sub,c[0],c[1],i==0?1:u);ov();return document.getElementById('o').toDataURL(ty,q)};
 await document.fonts.ready;window.__ready=true;
 </script></body></html>

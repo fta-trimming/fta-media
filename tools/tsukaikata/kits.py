@@ -62,6 +62,15 @@ for d,k,kw in [('2026-12-28','karte','カルテ'),('2026-12-29','hitobun','1文'
     g=W.GW.G[d]; K[k]=dict(date=d,kw=kw,name=g['name'],file=g['file']+'_line',pages=[p for p in g['pages']])
 K['auhito']=dict(date='2027-01-01',kw='合う人',name='合う人を言葉にするシート',file='auhito_flow_line',pages=[au1,au2])
 K['yoyaku']=dict(date='2027-01-02',kw='カレンダー',name='次はこの週 予約カレンダー',file='yoyaku_nikukyu_line',pages=[yo1,yo2])
+
+# 1/4 の週（12/30 の「来週の分を先に作る」係）
+import gift_w0104 as W4
+for d,k,kw in [('2027-01-04','junban','順番'),('2027-01-05','iriguchi','入口'),('2027-01-06','zenkai','前回'),('2027-01-08','kata','型'),('2027-01-09','nikagetsu','2か月')]:
+    g=W4.GW.G[d]; K[k]=dict(date=d,kw=kw,name=g['name'],file=g['file']+'_line',pages=[p for p in g['pages']])
+# 1/7 PDCA（12/24 のシートは gift/2027-01-pdca/tsuzukeru_kit.pdf のまま。使い方動画のための同じ中身のページ）
+ts1=W.tag('🎁 7日つづける ふりかえりフロー')+"<h1>「できた」で終わると<br><span class='y'>そこで止まる</span></h1><p class='lead'>できた日も、できなかった日も、まず今の立ち位置を見る。そこから直す所を1つ決めて、また回します。</p>"+W.steps(['やってみる<br>今日の1頭で','見る<br>今の立ち位置','考える<br>直す所を1つ','次へ<br>明日ためす'])+B.checks(['今日やったことを書いた','今の立ち位置（時間・回数）を書いた','次に直す所を、1つだけ決めた','次にためす日を決めた'])+"<div class='hint'><b>PDCA、つまり継続的改善（よくすることを、ずっと続けること）。</b><br>できなかった日も、今の場所が分かれば前に進んでいます。</div>"+foot('2ページ目：7日スタンプ帳')
+ts2=W.tag('7日スタンプ帳')+"<h1>1日1回、<span class='y'>ぐるっと回せたら</span><br>丸をぬる</h1><p class='lead'>同じことを7日つづけます。うまくいかなかった日も、今の立ち位置を書けたら丸をぬってOKです。</p>"+B.table(['日','やってみたこと','今の立ち位置','次に直す所1つ','回せた ○'],['（例）','シャンプー','25分','すすぎの順番','○'],7,['12%','24%','20%','28%','16%'])+foot('保存して、7日間つづけてね')
+K['tsuzukeru']=dict(date='2027-01-07',kw='つづける',name='7日つづける ふりかえりフロー',file='tsuzukeru_kit_line',pages=[ts1,ts2])
 CSS=B.CSS+EX
 def page(k,i):
     ps=K[k]['pages']+[linepage(K[k]['kw'],K[k]['name'])]
