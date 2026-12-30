@@ -19,7 +19,7 @@ def end(ig):
 def html():
   o={}
   for k,_,t,sub,low,src,_2 in S:
-    if k=='00': o[k]='''<body><div class="sh" style="position:absolute;top:250px;width:100%;text-align:center;color:#fff"><div class="rb" style="text-shadow:none">✂ 時短術</div><div style="font-size:84px;margin-top:22px">トイプードルの後肢</div><div style="font-size:120px;line-height:1.15"><span style="color:#f6d77a">足先ふっくら</span></div><div style="font-size:76px;margin-top:10px">アタッチメントカット</div><div style="font-size:54px;margin-top:18px">10mm ＋ 16mm</div></div></body>'''
+    if k=='00': o[k]='''<body><div class="sh" style="position:absolute;top:1010px;width:100%;text-align:center;color:#fff"><div class="rb" style="text-shadow:none">✂ 時短術</div><div style="font-size:84px;margin-top:22px">トイプードルの後肢</div><div style="font-size:134px;line-height:1.15"><span style="color:#f6d77a">足先</span>ふっくら</div><div style="font-size:60px;margin-top:14px">10mm＋16mm アタッチメントカット</div></div></body>'''
     elif k=='08': o['08i']=end(1); o['08t']=end(0)
     else: o[k]=f'<body><div class="top"><b>{t}</b><span>{sub}</span></div><div class="low">'+''.join(f'<div><span>{x}</span></div>' for x in low)+'</div></body>'
   with sync_playwright() as p:
@@ -47,19 +47,19 @@ def anim():
 def freeze(k,sec,out):
   n=round(sec*30); run('-framerate','30','-i',f'fz_{k}_%02d.png','-vf','tpad=stop_mode=clone:stop_duration=6,setsar=1,format=yuv420p','-frames:v',n,*X,out); return n
 def scene(s):
-  k,_,_,_,_,src,mx=s; d=wl(k)+0.45+(1.2 if k=='08' else 0)
+  k,_,_,_,_,src,mx=s; d=wl(k)+0.12+(1.2 if k=='08' else 0)
   if k in F:
-    f=F[k]; fs=f[1]; d=max(d,fs+sum(y-x for _,x,y in f[2])/2.0)
+    f=F[k]; fs=f[1]; d=max(d,fs+sum(y-x for _,x,y in f[2])/3.0)
     parts=[]; n=freeze(k,fs,f'p{k}f.mp4')
     if f[0]=='b': r2=(d-fs)/2; n+=live(f[2],k,r2,1.25,f'p{k}1.mp4')+live(f[3],k,r2,1.25,f'p{k}2.mp4'); parts=['1','f','2']
-    else: n+=live(f[2],k,d-fs,2.0,f'p{k}1.mp4'); parts=['f','1'] if f[0]=='a' else ['1','f']
+    else: n+=live(f[2],k,d-fs,3.0,f'p{k}1.mp4'); parts=['f','1'] if f[0]=='a' else ['1','f']
     a=[]; [a.extend(['-i',f'p{k}{q}.mp4']) for q in parts]
     run(*a,'-filter_complex',''.join(f'[{i}:v]settb=1/30[y{i}];' for i in range(len(parts)))+''.join(f'[y{i}]' for i in range(len(parts)))+f'concat=n={len(parts)}:v=1:a=0,fps=30',*X,f'c{k}.mp4')
   elif src: n=live(src,k,max(d,sum(b-a for _,a,b in src)/mx),mx,f'c{k}.mp4')
   else:
     n=round(d*30)
     for z in 'it': run('-loop','1','-framerate','30','-i',f'ov{k}{z}.png','-vf','format=yuv420p','-frames:v',n,*X,f'c{k}{z}.mp4')
-  run('-i',f'v{k}.wav','-af',f'adelay=120,apad,atrim=0:{n/30:.4f}','-ar','48000','-ac','2',f'a{k}.wav')
+  run('-i',f'v{k}.wav','-af',f'adelay=60,apad,atrim=0:{n/30:.4f}','-ar','48000','-ac','2',f'a{k}.wav')
   N[k]=n
 anim()
 with ThreadPoolExecutor(2) as e: list(e.map(scene,S))

@@ -7,7 +7,7 @@ syn=Synthesizer(ort,OpenJtalk(V+'open_jtalk_dic_utf_8-1.11'))
 with VoiceModelFile.open(V+'0.vvm') as m: syn.load_voice_model(m)
 t=0
 for s in S:
-  q=syn.create_audio_query(s[1],2); q.speed_scale=1.15
+  q=syn.create_audio_query(s[1],2); q.speed_scale=1.25
   open(f'v{s[0]}.wav','wb').write(syn.synthesis(q,2))
   w=wave.open(f'v{s[0]}.wav'); d=w.getnframes()/w.getframerate(); t+=d
   src=sum(b-a for _,a,b in s[5]) if s[5] else 0
