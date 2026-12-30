@@ -13,7 +13,7 @@ CSS='''<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;f
 def end(ig):
   f='''<div style="margin:26px auto 0;background:#fff;border-radius:26px;width:640px;padding:20px 0;font-size:38px;line-height:1.4">フォローで続きも届きます<br><span style="font-size:42px;color:#8a5a12">@naohide_fujiwara</span></div>''' if ig else ''
   d=os.getcwd()
-  def cell(p,pos,l,y): return f'''<div style="position:relative;width:330px;height:700px;border-radius:24px;overflow:hidden;background:url(file://{d}/{p}) {pos}/cover"><div style="position:absolute;left:0;top:0;padding:8px 22px;border-radius:0 0 24px 0;font-size:36px;{'background:#f6d77a;color:#231a17' if y else 'background:#231a17;color:#fff'}">{l}</div></div>'''
+  def cell(p,pos,l,y): return f'''<div style="position:relative;width:330px;height:700px;border-radius:24px;overflow:hidden;background:url(file://{d}/{p}) {pos}/cover"><div style="position:absolute;left:0;top:0;padding:8px 18px;border-radius:0 0 24px 0;font-size:30px;white-space:nowrap;{'background:#f6d77a;color:#231a17' if y else 'background:#231a17;color:#fff'}">{l}</div></div>'''
   return f'''<body style="background:#f3ede3;color:#231a17;text-align:center;padding-top:200px"><div class="rb" style="background:#231a17;color:#f6d77a">✂ 足先ふっくらの後肢</div><div style="display:flex;gap:18px;justify-content:center;margin-top:30px">{cell('cand/1_3.4.png','40% 75%','刈る前',0)}{cell('cand/2_47.png','40% 75%','アタッチメント後',0)}{cell('cand/3_54.5.png','40% 75%','仕上げ',1)}</div>
   <div style="font-size:48px;margin-top:40px">保存して、次のカットで見返してね</div>{f}</body>'''
 def html():
