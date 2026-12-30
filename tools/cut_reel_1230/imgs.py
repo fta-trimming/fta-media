@@ -1,0 +1,21 @@
+import os
+from playwright.sync_api import sync_playwright
+D='file://'+os.getcwd()+'/'
+K='#231a17';Y='#f6d77a';C='#f3ede3'
+B=f'<meta charset=utf-8><style>*{{margin:0;padding:0;box-sizing:border-box}}body{{font-family:"Noto Sans CJK JP";font-weight:700;color:{K};position:relative;overflow:hidden}}.im{{background-size:cover;background-repeat:no-repeat}}</style>'
+J=[]
+T='text-shadow:0 0 14px #000,0 4px 10px #000,0 0 40px #000a'
+J.append(('story.jpg',1080,1920,2,f'<div class="im" style="width:1080px;height:1920px;background-image:url({D}cand/2_76f.jpg);background-position:50% 50%"><div style="position:absolute;top:300px;width:100%;text-align:center;color:#fff;{T}"><div style="font-size:74px;font-weight:900">トイプードルの後肢</div><div style="font-size:124px;font-weight:900;line-height:1.15"><span style="color:{Y}">足先ふっくら</span></div><div style="font-size:58px;font-weight:900;margin-top:8px">10mm ＋ 16mm アタッチメントカット</div></div><div style="position:absolute;left:60px;right:60px;top:1330px;text-align:center"><div style="display:inline-block;background:#3a271d;color:{Y};font-size:31px;font-weight:900;border-radius:20px;padding:8px 26px">⚠ ストーリーズへの返信ではなく、リールのコメント欄に</div></div><div style="position:absolute;left:60px;right:60px;top:1410px;background:{Y};border-radius:36px;text-align:center;padding:26px 0"><div style="font-size:60px;font-weight:900">リールに「足先」とコメント</div><div style="font-size:44px;line-height:1.5;margin-top:6px">足先ふっくらの刈り方シートを<br>DMでプレゼント中</div></div></div>'))
+lab=lambda f,y,t,w=1080,h=1200:f'<div class="im" style="width:{w}px;height:{h}px;background-image:url({D}{f});background-position:50% {y}%"><div style="position:absolute;left:24px;top:24px;background:{K};color:{Y};font-size:52px;font-weight:900;padding:10px 30px;border-radius:16px">{t}</div></div>'
+for i,(f,y,t) in enumerate([('an_02.jpg',40,'① ひざまで 10mm'),('cand/1_55.jpg',55,'② ひざからは 下へ流す'),('an_04.jpg',55,'③ 後ろ側 16mm しっかり'),('an_05.jpg',50,'④ 前側 16mm 浮かせて'),('cand/3_20.jpg',50,'⑤ ブレンダーでそろえる')],1):
+  J.append((f'note_1230_{i:02d}.jpg',1080,1200,1,lab(f,y,t)))
+cel=lambda f,l,k,w,h,fs:f'<div class="im" style="width:{w}px;height:{h}px;border-radius:20px;background-image:url({D}{f});background-position:40% 75%;position:relative;overflow:hidden"><span style="position:absolute;left:0;top:0;border-radius:0 0 20px 0;padding:{fs//4}px {fs//2}px;font-size:{fs}px;font-weight:900;background:{Y if k else K};color:{K if k else "#fff"}">{l}</span></div>'
+J.append(('note_1230_06.jpg',1800,1000,1,f'<div style="width:1800px;height:1000px;background:{C};padding-top:40px;display:flex;gap:24px;justify-content:center">'+cel('cand/1_3.4.jpg','刈る前',0,560,920,44)+cel('cand/2_47.jpg','アタッチメント後',0,560,920,44)+cel('cand/3_54.5.jpg','仕上げ',1,560,920,44)+'</div>'))
+J.append(('note_1230_00.jpg',1280,670,2,f'''<div style="width:1280px;height:670px;background:{K};color:#fff"><div style="position:absolute;left:70px;top:150px"><span style="background:{Y};color:{K};font-size:32px;font-weight:900;padding:6px 22px;border-radius:8px">アタッチメントカット</span><div style="font-size:52px;font-weight:900;margin-top:34px">トイプードルの後肢</div><div style="font-size:88px;font-weight:900;color:{Y};line-height:1.25">足先ふっくら</div><div style="font-size:36px;margin-top:14px">ひざまで10mm ＋ ひざから下16mm</div></div>
+<div style="position:absolute;right:44px;top:104px;display:flex;gap:18px">'''+''.join(f'<div style="text-align:center"><span style="font-size:26px;font-weight:900;padding:3px 20px;border-radius:20px;background:{b};color:{K}">{l}</span><div class="im" style="margin-top:10px;width:270px;height:420px;border-radius:14px;background-image:url({D}{f});background-position:40% 80%"></div></div>' for f,l,b in [('cand/1_3.4.jpg','BEFORE',C),('cand/3_54.5.jpg','AFTER',Y)])+'</div></div>'))
+for i,(f,y) in enumerate([('cand/1_3.4.jpg',62),('cand/1_36.png',55),('cand/2_47.jpg',62),('cand/3_54.5.jpg',62)],1):
+  J.append((f'real_{i}.jpg',1080,1350,1,f'<div class="im" style="width:1080px;height:1350px;background-image:url({D}{f});background-position:50% {y}%"></div>'))
+with sync_playwright() as p:
+  br=p.chromium.launch(args=['--allow-file-access-from-files'])
+  for nm,w,h,s,ht in J:
+    c=br.new_context(viewport={'width':w,'height':h},device_scale_factor=s); pg=c.new_page(); open('x.html','w').write(B+ht); pg.goto(D+'x.html'); pg.wait_for_timeout(250); pg.screenshot(path=nm,type='jpeg',quality=95); c.close()
