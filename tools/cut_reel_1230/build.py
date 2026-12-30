@@ -8,6 +8,11 @@ CSS='''<style>*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;f
 .top b{display:block;font-size:66px;line-height:1.25}.top span{display:inline-block;margin-top:8px;background:#231a17;color:#f6d77a;border-radius:30px;padding:6px 30px;font-size:40px}
 .low{position:absolute;bottom:400px;width:100%;text-align:center}.low div{margin-top:14px}.low span{display:inline-block;background:#231a17e6;color:#f6d77a;border-radius:40px;padding:12px 36px;font-size:46px;white-space:nowrap}
 .sh{text-shadow:0 0 14px #000,0 4px 10px #000,0 0 40px #000a}
+.rr{position:relative;display:inline-block;background:#d63434;color:#fff;font-size:58px;padding:8px 64px;text-shadow:none;z-index:1}.rr:before,.rr:after{content:'';position:absolute;top:18px;width:70px;height:100%;background:#961c1c;z-index:-1}.rr:before{left:-48px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)}.rr:after{right:-48px;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
+.rib{position:relative;display:inline-block;background:#d4483b;color:#fff;font-size:60px;font-weight:900;padding:12px 70px;line-height:1.2;text-shadow:none;z-index:1}
+.rib:before,.rib:after{content:'';position:absolute;top:22px;width:80px;height:100%;background:#a3302a;z-index:-1}
+.rib:before{left:-50px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,28% 50%)}
+.rib:after{right:-50px;clip-path:polygon(0 0,100% 0,72% 50%,100% 100%,0 100%)}
 .rb{display:inline-block;background:#f6d77a;color:#231a17;font-size:50px;padding:8px 50px;border-radius:12px}
 </style>'''
 def end(ig):
@@ -19,7 +24,7 @@ def end(ig):
 def html():
   o={}
   for k,_,t,sub,low,src,_2 in S:
-    if k=='00': o[k]='''<body><div class="sh" style="position:absolute;top:1010px;width:100%;text-align:center;color:#fff"><div class="rb" style="text-shadow:none">✂ 時短術</div><div style="font-size:84px;margin-top:22px">トイプードルの後肢</div><div style="font-size:134px;line-height:1.15"><span style="color:#f6d77a">足先</span>ふっくら</div><div style="font-size:60px;margin-top:14px">10mm＋16mm アタッチメントカット</div></div></body>'''
+    if k=='00': o[k]='''<body><div class="sh" style="position:absolute;top:1010px;width:100%;text-align:center;color:#fff"><div class="rr">✂ 時短術</div><div style="font-size:84px;margin-top:34px">トイプードルの後肢</div><div style="font-size:134px;line-height:1.15"><span style="color:#f6d77a">足先</span>ふっくら</div><div style="font-size:60px;margin-top:14px">10mm＋16mm アタッチメントカット</div></div></body>'''
     elif k=='08': o['08i']=end(1); o['08t']=end(0)
     else: o[k]=f'<body><div class="top"><b>{t}</b><span>{sub}</span></div><div class="low">'+''.join(f'<div><span>{x}</span></div>' for x in low)+'</div></body>'
   with sync_playwright() as p:
