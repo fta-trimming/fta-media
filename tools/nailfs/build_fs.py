@@ -87,9 +87,9 @@ V[d] = ('爪のケア③', [
  sc(C(d,1), VO(d,1), S(dict(view='section', from_={'nailLen': 0.7}, camA={'p': [9.0, 1.6, 3.8]}, camB={'p': [6.6, 1.1, 1.6]})), lab_at('qtip', 'クイック（血管と神経）', -260, -300, '#c94b55') + lab_at('nail', '爪', 40, 160, Yc, BR), 0.35),
  sc(C(d,2), VO(d,2), S(bg_orbit()), card(ILL(d,2)), 0.0),
  sc(C(d,3), VO(d,3), S(bg_orbit()), card(ILL(d,3)), 0.0),
- sc(C(d,4), VO(d,4), S(dict(view='section', from_={'nailLen': 0.7})), dline_x('qtip') + band('ここまで切らない', '#ff8a70'), 0.35),
- sc(('爪が伸びると', 'クイックも伸びる'), '爪が、伸びたままだと、クイックも、一緒に、伸びてきます。だから、一度に、短くせず、少しずつ、こまめに、切ります。',
-    S(dict(view='section', from_={'nailLen': 0.25, 'quickLen': 0.25}, to={'nailLen': 1.0, 'quickLen': 1.0}, k=[0.05, 0.6])), lab_at('qtip', 'クイックも伸びる', -260, -300, '#c94b55') + band('少しずつ、こまめに'), 0.62, 4.0),
+ sc(C(d,4), 'クイックを、切ってしまうと、激痛と、出血を、ともないます。どこまで、あるのかを、知ってから、切ります。', S(dict(view='section', from_={'nailLen': 0.7})), dline_x('qtip') + band('ここまで切らない', '#ff8a70'), 0.35),
+ sc(('伸びるのは爪', '血管は伸びない'), '伸びるのは、爪だけです。クイックは、基本的に、伸びないと、考えます。だから、血管の、手前まで、少しずつ、こまめに、切ります。',
+    S(dict(view='section', from_={'nailLen': 0.3}, to={'nailLen': 0.72}, k=[0.05, 0.6])), lab_at('qtip', 'クイックはそのまま', -330, -300, '#c94b55') + band('少しずつ、こまめに'), 0.5, 4.0),
  sc(C(d,5), VO(d,5), S(bg_orbit()), card(ILL(d,5)), 0.0, 3.0)])
 
 d = '2027-01-16'

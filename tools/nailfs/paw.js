@@ -155,9 +155,10 @@ export function makeToeSection(opt={}){
   const pts=[new THREE.Vector3(0,1.1,0.9),new THREE.Vector3(0,1.12,0.9+L*0.45),new THREE.Vector3(0,1.1-drop*0.45,0.9+L*0.85),new THREE.Vector3(0,1.1-drop,0.9+L)];
   const nail=new THREE.Mesh(nailGeo(pts,0.34),new THREE.MeshPhysicalMaterial({color:0xb3a79b,roughness:.2,transparent:true,opacity:0.5,clearcoat:1,depthWrite:false}));nail.renderOrder=-1;g.add(nail);
   // クイック：爪の長さに合わせて伸びる
-  const qL=0.35+0.55*(opt.quickLen??len);
-  const q=[new THREE.Vector3(0,1.08,0.55),new THREE.Vector3(0,1.1,0.9+L*0.45*qL),new THREE.Vector3(0,1.1-drop*0.45*qL,0.9+L*0.85*qL)];
-  const quick=new THREE.Mesh(nailGeo(q,0.2),new THREE.MeshStandardMaterial({color:0xd8485a,roughness:.4,emissive:0x5a0010,emissiveIntensity:.4}));g.add(quick);
+  // 12/30 藤原さん「血管は伸びない基本概念で」：クイックの長さは、爪の長さに関係なく同じ
+  const cvq=new THREE.CatmullRomCurve3(pts),atZ=z=>{for(let i=0;i<=400;i++){const p=cvq.getPointAt(i/400);if(p.z>=z)return p}return cvq.getPointAt(1)};
+  const q=[new THREE.Vector3(0,1.08,0.55),atZ(1.25),atZ(1.75)];
+  const quick=new THREE.Mesh(nailGeo(q,0.2),new THREE.MeshStandardMaterial({color:0xd8485a,roughness:.4,emissive:0x5a0010,emissiveIntensity:.4}));quick.userData.noOutline=true;g.add(quick);
   g.userData={pts,q,quickTip:q[2].clone(),nailTip:pts[3].clone()};return g;
 }
 
