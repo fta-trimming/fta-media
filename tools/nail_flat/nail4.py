@@ -33,12 +33,13 @@ def draw_poly(d,p,fill,outline,width=6):
     for g in geoms:
         if g.geom_type!='Polygon': continue
         d.polygon(list(g.exterior.coords),fill=fill,outline=outline,width=width)
+PADB=712   # 肉球の下の端（足を少し上げて、地面から浮かせる）
 def scene_base(d):
     d.rectangle([30,PADY,PW-30,PADY+8],fill=(200,185,160))
-    # toe and leg
-    d.rounded_rectangle([620,-40,980,460],120,fill=TOE)
-    d.ellipse([540,300,920,720],fill=TOE,outline=TOE_D,width=6)
-    d.ellipse([560,700,900,PADY+4],fill=PAD)
+    d.rounded_rectangle([620,-40,980,460],120,fill=TOE)                      # 足
+    d.rounded_rectangle([600,560,890,PADB],70,fill=PAD)                      # 肉球（指の下のクッション）
+    d.ellipse([540,290,920,672],fill=TOE,outline=TOE_D,width=6)              # 指
+    d.arc([640,PADB-60,850,PADB-14],20,160,fill=(105,88,80),width=5)              # 肉球のふち
 def clipper(d,cx,cy,ang,open_):
     # simple guillotine-like scissors: two blades rotating around pivot
     for sgn in (1,-1):
@@ -77,5 +78,5 @@ def render(t,steps,cap_fn=None):
         g=affinity.translate(affinity.rotate(piece,dt*120,origin='centroid'),vx*dt,600*dt*dt+40*dt)
         draw_poly(d,g,(246,215,122),NAIL_O,5)
     # redraw toe front over nail base
-    d.ellipse([560,320,900,700],fill=TOE)
+    d.ellipse([560,310,900,662],fill=TOE)
     return im,d

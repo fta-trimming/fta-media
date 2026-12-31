@@ -6,7 +6,7 @@ S={i:(o,l) for i,o,l,_ in W}
 T0=S[1][0]; T1=S[5][0]
 # step times (absolute)
 a1,a2,a3,a4=S[1][0],S[2][0],S[3][0],S[4][0]
-PADH=702  # 肉球の高さ（肉球の上の端）＝赤の点線
+PADH=PADB  # 12/31 15:06 藤原さん：赤の点線＝肉球の下の端。『パッドより少し短い』はこの線
 TC=0.6   # 12/31 14:59 藤原さん「血管の少し手前まで切って」（pad3.mp4 の形）：クイックの先(t=0.5)の少し手前で、爪の向きに直角に切る
 from nail4 import bez, band
 P=bez(TC); x2,y2=bez(TC+0.01); x1,y1=bez(TC-0.01); tx,ty=x2-x1,y2-y1; tn=math.hypot(tx,ty); tx,ty=tx/tn,ty/tn; nx,ny=-ty,tx
@@ -31,20 +31,19 @@ def frame(t):
     # step specific overlays
     if a1<=t<a2:
         lt=t-a1
-        # 肉球の高さ（赤の点線）はずっと出す
-        for x in range(80,740,40): d.line([(x,PADH),(x+22,PADH)],fill=R,width=6)
-        d.line([(910,PADH),(910,PADY)],fill=R,width=6); d.polygon([(898,PADH+18),(922,PADH+18),(910,PADH)],fill=R); d.polygon([(898,PADY-18),(922,PADY-18),(910,PADY)],fill=R)
-        label(d,780,PADH-100,"肉球の高さ",R,s=40)
+        # 肉球の高さ（赤の点線）＝肉球の下の端
+        for x in range(60,880,40): d.line([(x,PADH),(x+22,PADH)],fill=R,width=6)
+        label(d,860,PADH+22,"肉球の高さ",R,s=36)
         if lt<3.2:
             e1=(C1[0]+nx*50,C1[1]+ny*50); e2=(C2[0]-nx*50,C2[1]-ny*50)
             d.line([e1,e2],fill=(240,180,30),width=9)
-            label(d,150,CY-150,"ここを切る",Y,BR,s=40)
+            label(d,170,CY-230,"ここを切る",Y,BR,s=40); d.line([(170,CY-150),(P[0]-40,CY-10)],fill=(240,180,30),width=5)
         if 1.6<lt<3.6:
             o=1-ease((lt-2.4)/0.8); clipper(d,P[0],P[1],math.degrees(math.atan2(-ny,-nx)),o)
         if lt>=3.6:
-            bx=min(C1[0],C2[0])-30; by=max(C1[1],C2[1])
-            d.line([(bx,by+6),(bx,PADH-8)],fill=BR,width=5); d.polygon([(bx-10,PADH-22),(bx+10,PADH-22),(bx,PADH-6)],fill=BR)
-            label(d,300,PADH+40,"パッドより 少し短い",Y,BR,s=40)
+            by=max(C1[1],C2[1]); bx=(C1[0]+C2[0])/2-10
+            d.line([(bx,by+12),(bx,PADH-6)],fill=BR,width=5); d.polygon([(bx-11,by+26),(bx+11,by+26),(bx,by+8)],fill=BR); d.polygon([(bx-11,PADH-20),(bx+11,PADH-20),(bx,PADH-4)],fill=BR)
+            label(d,bx+40,PADH+22,"パッドより 少し短い",Y,BR,s=40)
     elif a2<=t<a3:
         lt=t-a2
         if lt<3.0:
