@@ -1,33 +1,47 @@
 #!/usr/bin/env python3
-# リールの最後に「使い方動画はLINE登録で見られます」を足す（声：VOICEVOX 青山龍星）
-# 使い方: python3 reel_end.py <fta|cut> <合言葉> <使い方動画.mp4> <リール.mp4> <出力.mp4> [始まりの秒=8]
-import sys,os,subprocess,html,re
-from playwright.sync_api import sync_playwright
-acc,kw,how,src,out=sys.argv[1:6]; ss=sys.argv[6] if len(sys.argv)>6 else '8'
-C={'fta':('#24402f','#f6d77a'),'cut':('#2a1b14','#f2d06b')}[acc]; e=html.escape
-X,Y,W,H=390,600,300,490; wav=out+'.wav'; png=out+'.png'; V=os.environ.get('VV','/tmp/vv/')
-from voicevox_core.blocking import Onnxruntime,OpenJtalk,Synthesizer,VoiceModelFile
-s=Synthesizer(Onnxruntime.load_once(filename=V+'voicevox_onnxruntime-linux-x64-1.17.3/lib/libvoicevox_onnxruntime.so.1.17.3'),OpenJtalk(V+'open_jtalk_dic_utf_8-1.11'))
-with VoiceModelFile.open(V+'15.vvm') as m: s.load_voice_model(m)
-q=s.create_audio_query('シートの使い方動画は、公式ライン、ふじわらとりみんぐどうの登録で見られます。',13); q.speed_scale=1.12
-print(''.join(m.text for p in q.accent_phrases for m in p.moras)); open(wav,'wb').write(s.synthesis(q,13))
-d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',wav])); n=round((d+1.0)*30); T=n/30
-def lufs(f): return float(re.findall(r'I:\s+(-[\d.]+) LUFS',subprocess.run(['ffmpeg','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr)[-1])
-gain=lufs(src)-lufs(wav)
-H_=f'''<meta charset=utf-8><style>*{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1920px;font-family:'Noto Sans CJK JP';color:#fff;position:relative;text-align:center}}
-.a{{position:absolute;left:80px;right:80px}}.f{{position:absolute;left:{X-12}px;top:{Y-12}px;width:{W+24}px;height:{H+24}px;border:12px solid #fff;border-radius:36px}}</style>
-<div class=a style="top:236px;font-size:48px;font-weight:700">プレゼントシートの</div>
-<div class=a style="top:318px;background:{C[1]};color:{C[0]};border-radius:26px;padding:16px 0 24px;white-space:nowrap;font-size:80px;font-weight:900;line-height:1.22">使い方動画は<br>LINE登録で見られます</div>
-<div class=f></div>
-<div class=a style="top:1146px;background:#fff;color:{C[0]};border-radius:34px;padding:28px 20px 32px">
-<div style="font-size:40px;font-weight:700">公式LINE「藤原とりみんぐ堂」を登録して</div>
-<div style="font-size:64px;font-weight:900;line-height:1.35;margin-top:4px">「<span style="background:linear-gradient(transparent 62%,{C[1]} 62%)">{e(kw)}</span>」と送る</div>
-<div style="font-size:34px;font-weight:500;margin-top:8px">LINEのID検索：@fujiwaratrim</div></div>'''
-with sync_playwright() as p:
-    x='/opt/pw-browsers/chromium'; b=p.chromium.launch(**({'executable_path':x} if os.path.isfile(x) else {})); g=b.new_page(viewport={'width':1080,'height':1920}); g.set_content(H_); g.evaluate('document.fonts.ready'); g.screenshot(path=png,omit_background=True); b.close()
-D=float(subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',src]).decode().strip().strip(','))
-fc=(f'[0:v]fps=30,setsar=1,format=yuv420p[v0];[0:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{D},asetpts=PTS-STARTPTS[a0];'
- f'color=c={C[0]}:s=1080x1920:r=30:d={T}[bg];[1:v]fps=30,scale={W}:-2:flags=lanczos,crop={W}:{H}:0:14,setsar=1[h];[bg][h]overlay={X}:{Y}[x];[x][2:v]overlay=0:0,trim=end_frame={n},fade=t=in:st=0:d=0.2,setsar=1,format=yuv420p[v1];'
- f'[3:a]volume={gain}dB,aresample=48000,aformat=channel_layouts=stereo,adelay=300|300,apad,atrim=0:{T}[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]')
-subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-ss',ss,'-t',str(T+1),'-i',how,'-i',png,'-i',wav,'-filter_complex',fc,'-map','[v]','-map','[a]','-c:v','libx264','-preset','slow','-crf','15','-pix_fmt','yuv420p','-x264-params','keyint=60:min-keyint=30','-c:a','aac','-b:a','192k','-movflags','+faststart',out],check=True)
-os.remove(png); os.remove(wav); print(out,'もと',D,'足した秒',T)
+# 【12/31 藤原さんの決定】リールの最後は「コメントに「合言葉」」を大きく出して終わる。
+# LINEの終わりの画面（使い方動画はLINE登録で…）は足さない（古い形は reel_end_line_old.py）。
+# 使い方（前と同じ引数）: python3 reel_end.py <fta|cut> <合言葉> <使わない> <リール.mp4> <出力.mp4>
+# ・最後の場面（プレゼントの場面）に、黄色の大きな札「コメントに「合言葉」と書くと、シートがDMで届きます」を重ねる
+# ・最後に1.2秒止める（合言葉を読む時間）。すでにLINEの暗い画面が付いている動画は、その画面を切り落とす
+import sys,subprocess,numpy as np
+from PIL import Image,ImageDraw,ImageFont
+acc,kw,_,src,out=sys.argv[1:6]
+G={'fta':(36,64,47,255),'cut':(35,26,23,255)}[acc]; Y=(246,215,122,255)
+def dur(f): return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]))
+d=dur(src); st=max(0,d-20)
+raw=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-ss',str(st),'-i',src,'-vf','fps=10,scale=54:96','-f','rawvideo','-pix_fmt','rgb24','-'])
+a=np.frombuffer(raw,np.uint8).reshape(-1,96,54,3).astype(float); m=a.mean(axis=(1,2,3)); n=len(m)
+i=n
+if acc=='fta':
+    while i>0 and m[i-1]<90: i-=1
+if i<n:
+    ref=np.median(m[max(0,i-30):i-10]); k=i
+    while k>1 and m[k-1]<ref-6: k-=1
+    k=max(1,k-2); lt=st+k/10
+else: lt=d; k=n
+diff=np.abs(a[1:]-a[:-1]).mean(axis=(1,2,3)); cut=None
+for j in range(k-2,0,-1):
+    if diff[j]>12: cut=j+1; break
+gs=round((st+cut/10 if cut else lt-6)+0.3,2)
+S=2;W,H=1080*S,1920*S; im=Image.new('RGBA',(W,H),(0,0,0,0)); dr=ImageDraw.Draw(im)
+B='/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'; Bd='/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+F=lambda p,s:ImageFont.truetype(p,s*S,index=3)
+x0,y0,x1,y1=60*S,1335*S,1020*S,1745*S
+dr.rounded_rectangle((x0+8*S,y0+10*S,x1+8*S,y1+10*S),40*S,fill=(0,0,0,70))
+dr.rounded_rectangle((x0,y0,x1,y1),40*S,fill=Y,outline=G,width=6*S)
+def ct(y,t,f):
+    w=dr.textlength(t,font=f); dr.text(((W-w)/2,y),t,font=f,fill=G)
+ct(y0+30*S,'コメントに',F(Bd,62))
+size=170
+while size>90 and dr.textlength('「'+kw+'」',font=F(B,size))>(x1-x0-80*S): size-=10
+f=F(B,size); t='「'+kw+'」'; bb=dr.textbbox((0,0),t,font=f)
+dr.text(((W-(bb[2]-bb[0]))/2-bb[0],y0+110*S+(200*S-(bb[3]-bb[1]))//2-bb[1]),t,font=f,fill=G)
+ct(y1-85*S,'と書くと、シートがDMで届きます',F(Bd,50))
+png=out+'.band.png'; im.resize((1080,1920),Image.LANCZOS).save(png)
+fc=(f"[0:v]trim=0:{lt},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1.2[v0];[1:v]format=rgba,fade=t=in:st={gs}:d=0.25:alpha=1[b];"
+    f"[v0][b]overlay=0:0:enable='gte(t,{gs})':shortest=1,format=yuv420p[v];[0:a]atrim=0:{lt},asetpts=PTS-STARTPTS,apad=pad_dur=1.2[a]")
+subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',src,'-loop','1','-i',png,'-filter_complex',fc,'-map','[v]','-map','[a]',
+ '-c:v','libx264','-preset','slow','-crf','14','-profile:v','high','-level','4.2','-tune','film','-x264-params','keyint=60:min-keyint=30',
+ '-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',str(lt+1.2),out],check=True)
+import os; os.remove(png); print(out,'もと',d,'切った所',lt,'札',gs)
