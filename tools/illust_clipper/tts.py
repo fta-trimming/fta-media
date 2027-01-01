@@ -15,6 +15,9 @@ print(t)
 
 import json
 T=[];x=0
-for k,pad in (('a',.55),('b',.75),('c',.75),('d',.75),('e',1.1)):
-  d=round((D[k]+pad)*30)/30; T.append(dict(k=k,t0=round(x,4),d=round(d,4))); x+=d
-json.dump(T,open('t.json','w')); print(x,round(x*30))
+for k,pad in (('a',.5),('c',.7),('b',.9),('s',.7),('x',.9),('d',.9),('e',1.3)):
+  D_=D[k]+(D['c2']+.25 if k=='c' else 0)
+  d=round((D_+pad)*30)/30; o=dict(k=k,t0=round(x,4),d=round(d,4))
+  if k=='c': o['m']=round(D['c']+.35,3)
+  T.append(o); x+=d
+json.dump(T,open('t.json','w')); print(x,round(x*30)); print(T)
