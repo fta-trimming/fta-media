@@ -15,7 +15,7 @@ print(t)
 
 import json
 T=[];x=0
-for k,pad in (('a',.5),('c',.7),('b',.9),('s',.7),('x',.9),('d',.9),('e',1.3)):
+for k,pad in (('a',.5),('c',.7),('b',.9),('s',.7),('x',.9),('d',.9),('h',.7),('g',1.1),('e',1.5)):
   D_=D[k]+(D['c2']+.25 if k=='c' else 0)
   d=round((D_+pad)*30)/30; o=dict(k=k,t0=round(x,4),d=round(d,4))
   if k=='c': o['m']=round(D['c']+.35,3)
