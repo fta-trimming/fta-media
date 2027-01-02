@@ -1,0 +1,20 @@
+import os,subprocess as sp
+from playwright.sync_api import sync_playwright
+K='#231a17';Y='#f6d77a';C='#f3ede3';D='file://'+os.getcwd()+'/'
+B=f'<meta charset=utf-8><style>@page{{margin:0;size:1240px 1754px}}*{{margin:0;box-sizing:border-box}}body{{font-family:"Noto Sans CJK JP";font-weight:700;color:{K};position:relative;overflow:hidden}}.im{{background-size:cover;background-position:50% 100%}}</style>'
+def pic(f,t,ok): return f'<div style="width:545px"><div class="im" style="height:628px;border-radius:22px;background-image:url({D}{f})"></div><div style="text-align:center;font-size:40px;font-weight:900;margin-top:10px"><span style="color:{"#c8860a" if ok else "#d8432f"};font-size:50px">{"○" if ok else "×"}</span> {t}</div></div>'
+b=lambda s:f'<b style="background:{Y};padding:0 12px;border-radius:6px">{s}</b>'
+def row(n,a,c): return f'<div style="display:flex;align-items:center;background:#fff;border:3px solid {K};border-radius:20px;height:174px;padding:0 34px;margin-top:24px"><div style="background:{K};color:{Y};width:78px;height:78px;border-radius:50%;font-size:48px;font-weight:900;text-align:center;line-height:74px">{n}</div><div style="font-size:44px;font-weight:900;margin-left:34px;width:440px">{a}</div><div style="font-size:54px;font-weight:900">{b(c)}</div></div>'
+SHEET=f'''<div style="width:1240px;height:1754px;background:{C}"><div style="background:{K};height:180px;padding:26px 60px"><div style="font-size:60px;color:{Y};font-weight:900;line-height:1.2">トイプードルの後肢 ストレート</div><div style="font-size:32px;color:{C};margin-top:8px">ひざ下が抉れない 3つの要点　　@naohide_fujiwara</div></div>
+<div style="display:flex;justify-content:space-between;padding:34px 60px 0">{pic('p_x.jpg','全部 しっかり → 抉れる',0)}{pic('p_o.jpg','前も 後ろも 真っ直ぐ',1)}</div>
+<div style="padding:8px 60px 0">{row(1,'座骨から ひざまで','しっかり')}{row(2,'ひざから 下','浮かせる')}{row(3,'足回り','最後に 揃える')}</div>
+<div style="margin:24px 60px 0;font-size:34px;line-height:1.6;text-align:center"><b>なぜ浮かせる？</b>　ひざから下は、骨格が真っ直ぐではないからです。</div><div style="font-size:22px;text-align:center;margin-top:14px">絵は模式図です。毛量・オーダーに合わせて調整してください。　藤原とりみんぐ堂</div></div>'''
+T='text-shadow:0 0 14px #000,0 4px 10px #000,0 0 40px #000a'
+STORY=f'<div style="width:1080px;height:1920px;background:{K} url({D}st.jpg) 0 0/1080px 1920px"><div style="position:absolute;top:210px;width:100%;text-align:center;color:#fff;{T}"><div style="font-size:74px;font-weight:900">トイプードルの後肢</div><div style="font-size:112px;font-weight:900;line-height:1.2">ひざ下は <span style="color:{Y}">浮かせる</span></div></div><div style="position:absolute;left:60px;right:60px;top:1330px;text-align:center"><div style="display:inline-block;background:#3a271d;color:{Y};font-size:31px;font-weight:900;border-radius:20px;padding:8px 26px">⚠ ストーリーズへの返信ではなく、リールのコメント欄に</div></div><div style="position:absolute;left:60px;right:60px;top:1410px;background:{Y};border-radius:36px;text-align:center;padding:26px 0"><div style="font-size:58px;font-weight:900">リールに「後肢」とコメント</div><div style="font-size:44px;line-height:1.5;margin-top:6px">後肢ストレートの要点シートを<br>DMでプレゼント中</div></div></div>'
+END=f'<div style="width:1080px;height:1920px;background:{K};color:#fff;text-align:center;padding-top:700px"><div style="font-size:60px;font-weight:900">真っ直ぐなら しっかり</div><div style="font-size:60px;font-weight:900;margin-top:20px;color:{Y}">抉れそうなら 浮かせる</div><div style="font-size:48px;margin-top:90px">保存して、次のカットで試してね</div><div style="font-size:34px;margin-top:40px;color:{C}">藤原とりみんぐ堂</div></div>'
+with sync_playwright() as p:
+    br=p.chromium.launch(args=['--allow-file-access-from-files'])
+    def shot(nm,w,h,s,ht):
+        c=br.new_context(viewport={'width':w,'height':h},device_scale_factor=s); g=c.new_page(); open('x.html','w').write(B+ht); g.goto(D+'x.html'); g.wait_for_timeout(400); g.screenshot(path=nm,type='jpeg',quality=95); c.close()
+    shot('sheet_1.jpg',1240,1754,2,SHEET); shot('story.jpg',1080,1920,1,STORY); shot('end.jpg',1080,1920,1,END)
+    g=br.new_page(viewport={'width':1240,'height':1754}); open('x.html','w').write(B+SHEET); g.goto(D+'x.html'); g.wait_for_timeout(500); g.pdf(path='youten_koushi_v1.pdf',width='1240px',height='1754px',print_background=True)
