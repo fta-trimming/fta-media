@@ -2,7 +2,7 @@ import subprocess as sp,wave,os,glob
 from playwright.sync_api import sync_playwright
 CSS=open('/tmp/cr_css.txt').read()
 def H(b): return '<meta charset=utf-8>'+CSS+b
-top='<div class="top" style="width:760px;height:215px;top:148px"><b>ひざ下の 前側</b><span>浮かせて 刈る</span></div>'
+top='<div class="top" style="width:760px;height:215px;top:148px;background:#f3ede3"><b>ひざ下の 前側</b><span>浮かせて 刈る</span></div>'
 ttl='<div class="sh" style="position:absolute;top:1010px;width:100%;text-align:center;color:#fff"><div class="rr">✂ アタッチメントカット</div><div style="font-size:84px;margin-top:34px">トイプードルの後肢</div><div style="font-size:134px;line-height:1.15">ひざ下が <span style="color:#f6d77a">抉れる</span></div><div style="font-size:60px;margin-top:14px">その理由と 当て方</div></div>'
 cta='<div style="position:absolute;left:60px;top:1290px;width:960px;height:410px;background:#f6d77a;border:6px solid #231a17;border-radius:40px;box-shadow:8px 10px 0 #0003;color:#231a17;text-align:center"><div style="font-size:60px;margin-top:22px">コメントに</div><div style="font-size:132px;line-height:1.3">「後肢」</div><div style="font-size:50px;margin-top:4px">と書くと、シートがDMで届きます</div></div>'
 with sync_playwright() as p:
